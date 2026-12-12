@@ -21,11 +21,22 @@ leaves the device.
   while recording and transcribing.
 - **Tray** — closing the window keeps the app running; quit from the tray.
 
+## Under the hood
+
+Speech-to-text runs in-process through
+[**transcribe.cpp**](https://github.com/handy-computer/transcribe.cpp) — a
+C/C++ speech-to-text library built on ggml — via its Rust bindings
+([`transcribe-cpp`](https://crates.io/crates/transcribe-cpp)). Models are
+GGUF checkpoints downloaded on demand; there is no separate transcriber
+process and no network access at runtime.
+
 ## Requirements
 
 - Linux with an **X11** session (Linux Mint / Ubuntu; Wayland is not
   supported).
 - PulseAudio or PipeWire with `pipewire-pulse` for microphone capture.
+- To build from source: a C++ toolchain and CMake (transcribe.cpp is
+  compiled as part of the build).
 
 ## Install
 
