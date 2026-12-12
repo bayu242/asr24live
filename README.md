@@ -7,6 +7,8 @@ transcript is typed into whatever input field has focus. Everything runs
 on your machine, in one app (window, tray and overlay HUD) — nothing
 leaves the device.
 
+**Website:** https://bayu242.github.io/asr24live/
+
 ## Features
 
 - **Push-to-talk with a global hotkey** — press, speak, press again; the
