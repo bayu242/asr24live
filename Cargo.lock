@@ -171,7 +171,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-audio"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "asr24live-core",
  "asr24live-transcribe",
@@ -181,7 +181,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "asr24live-gui",
  "clap",
@@ -189,7 +189,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "dirs",
@@ -201,7 +201,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-daemon"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "asr24live-audio",
  "asr24live-core",
@@ -213,7 +213,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-gui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "asr24live-audio",
  "asr24live-core",
@@ -234,7 +234,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-models"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "asr24live-core",
  "async-channel",
@@ -246,7 +246,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-transcribe"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "hound",
  "tempfile",
@@ -255,7 +255,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-x11"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "nix",
  "x11-keysymdef",

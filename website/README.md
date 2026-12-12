@@ -49,5 +49,6 @@ host, or enable GitHub Pages:
 2. **Build and deployment → Source: Deploy from a branch**.
 3. Branch `main`, folder `/website`, then save.
 
-The download buttons point at the `v0.1.0` release assets; update the URLs
-in `index.html` when a new release is cut.
+The download buttons point at the latest release assets (`v0.1.1` at the
+time of writing); update the URLs in `index.html` when a new release is
+cut.
