@@ -9,7 +9,18 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-256.png">
-<script>document.documentElement.classList.add('js');window.setTimeout(function(){if(!window.__revealReady){document.documentElement.classList.remove('js')}},1500)</script>
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") t = "dark";
+  document.documentElement.dataset.theme = t;
+  document.documentElement.classList.add("js");
+  window.setTimeout(function () {
+    if (!window.__revealReady) document.documentElement.classList.remove("js");
+  }, 1500);
+})();
+</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="asr24live — local speech-to-text for Linux">
 <meta property="og:description" content="Push-to-talk dictation that runs entirely on your machine. No cloud, no account, no upload.">
@@ -30,6 +41,10 @@
     <a href="#models">Models</a>
     <a href="#install">Install</a>
   </nav>
+  <button class="theme-icon-btn" type="button" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode">
+    <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.4A5.8 5.8 0 0 1 5.6 2.8 6 6 0 1 0 13.2 10.4Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 2v1.6M8 12.4V14M2 8h1.6M12.4 8H14M3.8 3.8l1.1 1.1M11.1 11.1l1.1 1.1M12.2 3.8l-1.1 1.1M4.9 11.1l-1.1 1.1"/><circle cx="8" cy="8" r="2.6"/></svg>
+  </button>
   <a class="btn-down" href="https://github.com/bayu242/asr24live/releases/latest">Download</a>
 </header>
 
@@ -62,6 +77,14 @@
     <div class="rail-foot">
       <a class="rail-link" href="https://github.com/bayu242/asr24live">GitHub ↗</a>
       <p class="rail-meta">v0.1.0 · MIT<br>Linux · X11</p>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">
+        <span class="theme-toggle-icon" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 10.4A5.8 5.8 0 0 1 5.6 2.8 6 6 0 1 0 13.2 10.4Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 2v1.6M8 12.4V14M2 8h1.6M12.4 8H14M3.8 3.8l1.1 1.1M11.1 11.1l1.1 1.1M12.2 3.8l-1.1 1.1M4.9 11.1l-1.1 1.1"/><circle cx="8" cy="8" r="2.6"/></svg>
+        </span>
+        <span class="theme-toggle-label">Dark mode</span>
+        <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+      </button>
     </div>
   </aside>
 

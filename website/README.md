@@ -16,7 +16,7 @@ python3 -m http.server -d website 8000
 |---|---|
 | `index.html` | The single landing page (hero, app preview, features, models, install, download). |
 | `styles.css` | Dark theme tokens, layout and motion, based on `DESIGN-threads.md`. |
-| `script.js` | Staggered scroll reveals via IntersectionObserver; disabled for reduced motion. |
+| `script.js` | Theme toggle (dark default, persisted) and staggered scroll reveals; reduced motion is respected. |
 | `assets/` | App icon, reused from the project root. |
 
 The dark theme is the live direction; the light FigCraft frames remain on the
@@ -32,6 +32,8 @@ desktop app's light theme — the website is dark, the product preview is not.
 
 ## Motion
 
+- Theme: dark by default; the toggle sits in the left rail after the version
+  and in the compact top bar, and the choice is stored in `localStorage`.
 - Page load / scroll: 16px rise + fade, 450ms, 70ms stagger.
 - HUD: waveform loop 900ms, record-dot pulse 1.6s.
 - Hover: 1px lift, lime glow, chevron slide — 160ms ease-out.
