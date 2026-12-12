@@ -1,0 +1,17 @@
+[package]
+name = "asr24live-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Shared helpers: config, state, pid, transcript log, notifications (port of Python core.py)"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+dirs.workspace = true
+chrono.workspace = true
+notify-rust.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

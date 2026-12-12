@@ -1,0 +1,15 @@
+[package]
+name = "asr24live-audio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Microphone capture and source enumeration via libpulse (port of parec/pactl subprocesses)"
+
+[dependencies]
+asr24live-core = { path = "../asr24live-core" }
+libpulse-binding = "2"
+libpulse-simple-binding = "2"
+
+[dev-dependencies]
+asr24live-transcribe = { path = "../asr24live-transcribe" }

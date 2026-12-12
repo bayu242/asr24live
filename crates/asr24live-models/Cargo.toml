@@ -1,0 +1,21 @@
+[package]
+name = "asr24live-models"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Model library: embedded transcribe.cpp catalog, download manager (resume + cancel), XDG model storage"
+
+[dependencies]
+asr24live-core = { path = "../asr24live-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# Downloads: rustls (no OpenSSL system dependency), `blocking` because the
+# GUI drives it from a worker thread — the app has no tokio reactor to
+# service an async client (workspace feature set).
+reqwest = { workspace = true }
+# Progress events from the download thread → the GUI's iced stream bridge.
+async-channel = { workspace = true }
+
+[dev-dependencies]
+tempfile.workspace = true

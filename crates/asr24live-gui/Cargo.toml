@@ -1,0 +1,26 @@
+[package]
+name = "asr24live-gui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "asr24live Home + Settings screens (iced) — the app's control surface"
+
+[dependencies]
+asr24live-core = { path = "../asr24live-core" }
+asr24live-audio = { path = "../asr24live-audio" }
+asr24live-daemon = { path = "../asr24live-daemon" }
+asr24live-transcribe = { path = "../asr24live-transcribe" }
+asr24live-x11 = { path = "../asr24live-x11" }
+asr24live-models = { path = "../asr24live-models" }
+iced.workspace = true
+x11rb.workspace = true
+chrono.workspace = true
+dirs.workspace = true
+serde_json.workspace = true
+ksni.workspace = true
+async-channel.workspace = true
+smol.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

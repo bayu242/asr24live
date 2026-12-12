@@ -1,0 +1,16 @@
+[package]
+name = "asr24live-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "asr24live entry point: bare invocation opens the GUI (Phase 10 — no subcommands)"
+
+# The single binary install.sh ships: `cargo build --release` → target/release/asr24live
+[[bin]]
+name = "asr24live"
+path = "src/main.rs"
+
+[dependencies]
+asr24live-gui = { path = "../asr24live-gui" }
+clap = { version = "4", features = ["derive"] }

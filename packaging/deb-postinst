@@ -1,0 +1,13 @@
+#!/bin/sh
+# Post-install note for the .deb: a per-user install made with
+# ./install.sh lives in ~/.local and shadows /usr/bin/asr24live (PATH
+# order) and /usr/share/applications (XDG data order). Say so once.
+set -e
+
+for f in /home/*/.local/bin/asr24live; do
+    [ -e "$f" ] || continue
+    echo "asr24live: note: $f shadows /usr/bin/asr24live." >&2
+    echo "asr24live: note: remove the old per-user copy (the repo's ./uninstall.sh)." >&2
+done
+
+exit 0

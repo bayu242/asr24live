@@ -1,0 +1,15 @@
+[package]
+name = "asr24live-daemon"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Push-to-talk service in-process: global hotkey -> record -> transcribe -> type (port of Python daemon.py)"
+
+[dependencies]
+asr24live-core = { path = "../asr24live-core" }
+asr24live-audio = { path = "../asr24live-audio" }
+asr24live-transcribe = { path = "../asr24live-transcribe" }
+asr24live-x11 = { path = "../asr24live-x11" }
+x11rb.workspace = true
+chrono.workspace = true

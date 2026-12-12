@@ -1,0 +1,71 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/asr24live-core",
+    "crates/asr24live-transcribe",
+    "crates/asr24live-audio",
+    "crates/asr24live-x11",
+    "crates/asr24live-daemon",
+    "crates/asr24live-gui",
+    "crates/asr24live-models",
+    "crates/asr24live-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+dirs = "6"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+notify-rust = "4"
+tempfile = "3"
+# x11rb: `xtest` drives XTest fake key events (Typer); `shape` lets the HUD
+# tests verify the click-through input region; `shape` also covers Phase 5.
+x11rb = { version = "0.14", features = ["xtest", "shape", "randr"] }
+x11-keysymdef = "0.2"
+nix = { version = "0.30", features = ["poll"] }
+# HUD + Phase 7/8 GUI: software renderer (`tiny-skia`, no GPU needed), X11
+# only (plan scope), `smol` executor — it is the one that provides
+# `iced::time::every` (the thread-pool backend ships no timers), `image`
+# for the logo widget + `window::icon::from_file_data` (window icon).
+iced = { version = "0.14", default-features = false, features = ["tiny-skia", "x11", "smol", "image"] }
+# Phase 7 GUI: system tray (StatusNotifierItem, blocking API — runs on
+# its own thread, no async runtime needed in the app) + native file
+# dialogs (xdg-portal backend, no GTK) + a channel for tray → GUI msgs.
+ksni = { version = "0.3", features = ["blocking"] }
+async-channel = "2"
+smol = "2"
+# Phase 8 model downloads: rustls (no OpenSSL system dependency),
+# `blocking` because downloads run on worker threads, not an async
+# runtime. Feature set kept minimal — no default TLS backends.
+reqwest = { version = "0.12", default-features = false, features = [
+    "rustls-tls",
+    "blocking",
+] }
+
+# Vendored fixes for upstream rendering bugs (iced_tiny_skia 0.14.1,
+# latest as of 2026-12). `.iced-patch/iced_tiny_skia/engine.rs` is the
+# only file changed; the rest is byte-identical to the crates.io tarball.
+#
+# 1. `Engine::draw_quad` drew the drop shadow's pixmap with a `None` clip
+#    mask, so on damage-limited repaints the shadow re-accumulated over
+#    pixels outside the repainted rect — every such frame multiplied
+#    untouched areas by (1 - 0.5 * shadow.a), which showed up as the
+#    Model-library modal progressively dimming after each interaction
+#    (0.9 per event for the 20 % modal shadow).
+# 2. `Engine::draw_text` (the cached glyph variant) skipped the clip mask
+#    whenever the widget's clip rect sat inside the damage ∩ layer rect.
+#    For a scrollable that damage covers entirely — iced's pick-list menu,
+#    whose adjacent row rects group into one — half-scrolled rows were
+#    drawn *outside* the popup layer and stuck there as ghost text above
+#    and below it (nothing repaints outside the layer). Text is now
+#    always clipped to damage ∩ layer ∩ widget clip.
+#
+# Drop this patch when iced ships fixes for both.
+[patch.crates-io]
+iced_tiny_skia = { path = ".iced-patch/iced_tiny_skia" }

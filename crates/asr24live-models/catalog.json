@@ -1,0 +1,5558 @@
+{
+  "schema": "asr24live-catalog-v1",
+  "source": "transcribe.cpp/catalog",
+  "variants": [
+    {
+      "variant": "voxtral-small-24b-2507",
+      "display_name": "voxtral-small-24b-2507",
+      "family": "voxtral",
+      "params": 24261827088,
+      "published_repo": "handy-computer/Voxtral-Small-24B-2507-gguf",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "es",
+        "it",
+        "pt",
+        "nl",
+        "hi"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": true,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "Voxtral-Small-24B-2507-BF16.gguf",
+          "size_bytes": 48537285088
+        },
+        {
+          "quant": "F16",
+          "filename": "Voxtral-Small-24B-2507-F16.gguf",
+          "size_bytes": 48548098528
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "Voxtral-Small-24B-2507-Q8_0.gguf",
+          "size_bytes": 25810383328
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "Voxtral-Small-24B-2507-Q6_K.gguf",
+          "size_bytes": 19936473568
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "Voxtral-Small-24B-2507-Q5_K_M.gguf",
+          "size_bytes": 17138659808
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "Voxtral-Small-24B-2507-Q4_K_M.gguf",
+          "size_bytes": 14302261728
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "Voxtral-Small-24B-2507-Q4_K_M.gguf",
+        "size_bytes": 14302261728
+      }
+    },
+    {
+      "variant": "voxtral-mini-3b-2507",
+      "display_name": "voxtral-mini-3b-2507",
+      "family": "voxtral",
+      "params": 4676297232,
+      "published_repo": "handy-computer/Voxtral-Mini-3B-2507-gguf",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "es",
+        "it",
+        "pt",
+        "nl",
+        "hi"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": true,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "Voxtral-Mini-3B-2507-BF16.gguf",
+          "size_bytes": 9365764768
+        },
+        {
+          "quant": "F16",
+          "filename": "Voxtral-Mini-3B-2507-F16.gguf",
+          "size_bytes": 9376578208
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "Voxtral-Mini-3B-2507-Q8_0.gguf",
+          "size_bytes": 5000084128
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "Voxtral-Mini-3B-2507-Q6_K.gguf",
+          "size_bytes": 3869489824
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "Voxtral-Mini-3B-2507-Q5_K_M.gguf",
+          "size_bytes": 3464182432
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "Voxtral-Mini-3B-2507-Q4_K_M.gguf",
+          "size_bytes": 2984721056
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "Voxtral-Mini-3B-2507-Q4_K_M.gguf",
+        "size_bytes": 2984721056
+      }
+    },
+    {
+      "variant": "voxtral-mini-4b-realtime-2602",
+      "display_name": "voxtral-mini-4b-realtime-2602",
+      "family": "voxtral_realtime",
+      "params": 4429707024,
+      "published_repo": "handy-computer/Voxtral-Mini-4B-Realtime-2602-gguf",
+      "languages": [
+        "en",
+        "fr",
+        "es",
+        "de",
+        "ru",
+        "zh",
+        "ja",
+        "it",
+        "pt",
+        "nl",
+        "ar",
+        "hi",
+        "ko"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": true,
+        "timestamps": false,
+        "streaming": true,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "Voxtral-Mini-4B-Realtime-2602-BF16.gguf",
+          "size_bytes": 8868301088
+        },
+        {
+          "quant": "F16",
+          "filename": "Voxtral-Mini-4B-Realtime-2602-F16.gguf",
+          "size_bytes": 8879114528
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "Voxtral-Mini-4B-Realtime-2602-Q8_0.gguf",
+          "size_bytes": 4731791648
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "Voxtral-Mini-4B-Realtime-2602-Q6_K.gguf",
+          "size_bytes": 3661018912
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "Voxtral-Mini-4B-Realtime-2602-Q5_K_M.gguf",
+          "size_bytes": 3281439008
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "Voxtral-Mini-4B-Realtime-2602-Q4_K_M.gguf",
+          "size_bytes": 2830493984
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "Voxtral-Mini-4B-Realtime-2602-Q4_K_M.gguf",
+        "size_bytes": 2830493984
+      }
+    },
+    {
+      "variant": "canary-qwen-2.5b",
+      "display_name": "canary-qwen-2.5b",
+      "family": "canary_qwen",
+      "params": 2533757456,
+      "published_repo": "handy-computer/canary-qwen-2.5b-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "canary-qwen-2.5b-BF16.gguf",
+          "size_bytes": 5076107136
+        },
+        {
+          "quant": "F16",
+          "filename": "canary-qwen-2.5b-F16.gguf",
+          "size_bytes": 5076972928
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "canary-qwen-2.5b-Q8_0.gguf",
+          "size_bytes": 2797548928
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "canary-qwen-2.5b-Q6_K.gguf",
+          "size_bytes": 2208697728
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "canary-qwen-2.5b-Q5_K_M.gguf",
+          "size_bytes": 1983729024
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "canary-qwen-2.5b-Q4_K_M.gguf",
+          "size_bytes": 1737575808
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "canary-qwen-2.5b-Q4_K_M.gguf",
+        "size_bytes": 1737575808
+      }
+    },
+    {
+      "variant": "granite-4.0-1b-speech",
+      "display_name": "granite-4.0-1b-speech",
+      "family": "granite_speech",
+      "params": 2313228092,
+      "published_repo": "handy-computer/granite-4.0-1b-speech-gguf",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "es",
+        "pt",
+        "ja"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "granite-4.0-1b-speech-BF16.gguf",
+          "size_bytes": 4631640064
+        },
+        {
+          "quant": "F16",
+          "filename": "granite-4.0-1b-speech-F16.gguf",
+          "size_bytes": 4632623104
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "granite-4.0-1b-speech-Q8_0.gguf",
+          "size_bytes": 2559878848
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "granite-4.0-1b-speech-Q6_K.gguf",
+          "size_bytes": 2024967936
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "granite-4.0-1b-speech-Q5_K_M.gguf",
+          "size_bytes": 1829704544
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "granite-4.0-1b-speech-Q4_K_M.gguf",
+          "size_bytes": 1602904800
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "granite-4.0-1b-speech-Q4_K_M.gguf",
+        "size_bytes": 1602904800
+      }
+    },
+    {
+      "variant": "granite-speech-4.1-2b",
+      "display_name": "granite-speech-4.1-2b",
+      "family": "granite_speech",
+      "params": 2313228092,
+      "published_repo": "handy-computer/granite-speech-4.1-2b-gguf",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "es",
+        "pt",
+        "ja"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "granite-speech-4.1-2b-BF16.gguf",
+          "size_bytes": 4631640064
+        },
+        {
+          "quant": "F16",
+          "filename": "granite-speech-4.1-2b-F16.gguf",
+          "size_bytes": 4632623104
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "granite-speech-4.1-2b-Q8_0.gguf",
+          "size_bytes": 2559878848
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "granite-speech-4.1-2b-Q6_K.gguf",
+          "size_bytes": 2024967936
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "granite-speech-4.1-2b-Q5_K_M.gguf",
+          "size_bytes": 1829704544
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "granite-speech-4.1-2b-Q4_K_M.gguf",
+          "size_bytes": 1602904800
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "granite-speech-4.1-2b-Q4_K_M.gguf",
+        "size_bytes": 1602904800
+      }
+    },
+    {
+      "variant": "granite-speech-4.1-2b-nar",
+      "display_name": "granite-speech-4.1-2b-nar",
+      "family": "granite_speech_nar",
+      "params": 2254656316,
+      "published_repo": "handy-computer/granite-speech-4.1-2b-nar-gguf",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "es",
+        "pt"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "granite-speech-4.1-2b-nar-BF16.gguf",
+          "size_bytes": 4514736032
+        },
+        {
+          "quant": "F16",
+          "filename": "granite-speech-4.1-2b-nar-F16.gguf",
+          "size_bytes": 4515792768
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "granite-speech-4.1-2b-nar-Q8_0.gguf",
+          "size_bytes": 2498105472
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "granite-speech-4.1-2b-nar-Q6_K.gguf",
+          "size_bytes": 1977417568
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "granite-speech-4.1-2b-nar-Q5_K_M.gguf",
+          "size_bytes": 1782089344
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "granite-speech-4.1-2b-nar-Q4_K_M.gguf",
+          "size_bytes": 1560008832
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "granite-speech-4.1-2b-nar-Q4_K_M.gguf",
+        "size_bytes": 1560008832
+      }
+    },
+    {
+      "variant": "granite-speech-4.1-2b-plus",
+      "display_name": "granite-speech-4.1-2b-plus",
+      "family": "granite_speech",
+      "params": 2111899452,
+      "published_repo": "handy-computer/granite-speech-4.1-2b-plus-gguf",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "es",
+        "pt"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": true,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "granite-speech-4.1-2b-plus-BF16.gguf",
+          "size_bytes": 4228988768
+        },
+        {
+          "quant": "F16",
+          "filename": "granite-speech-4.1-2b-plus-F16.gguf",
+          "size_bytes": 4229971808
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "granite-speech-4.1-2b-plus-Q8_0.gguf",
+          "size_bytes": 2345973152
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "granite-speech-4.1-2b-plus-Q6_K.gguf",
+          "size_bytes": 1859821504
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "granite-speech-4.1-2b-plus-Q5_K_M.gguf",
+          "size_bytes": 1691297088
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "granite-speech-4.1-2b-plus-Q4_K_M.gguf",
+          "size_bytes": 1489663424
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "granite-speech-4.1-2b-plus-Q4_K_M.gguf",
+        "size_bytes": 1489663424
+      }
+    },
+    {
+      "variant": "cohere-transcribe-03-2026",
+      "display_name": "cohere-transcribe-03-2026",
+      "family": "cohere_asr",
+      "params": 2049026832,
+      "published_repo": "handy-computer/cohere-transcribe-03-2026-gguf",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "es",
+        "it",
+        "pt",
+        "nl",
+        "pl",
+        "el",
+        "ar",
+        "ja",
+        "zh",
+        "vi",
+        "ko"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "cohere-transcribe-03-2026-BF16.gguf",
+          "size_bytes": 4105263104
+        },
+        {
+          "quant": "F16",
+          "filename": "cohere-transcribe-03-2026-F16.gguf",
+          "size_bytes": 4106644992
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "cohere-transcribe-03-2026-Q8_0.gguf",
+          "size_bytes": 2410655232
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "cohere-transcribe-03-2026-Q6_K.gguf",
+          "size_bytes": 1972524544
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "cohere-transcribe-03-2026-Q5_K_M.gguf",
+          "size_bytes": 1770270208
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "cohere-transcribe-03-2026-Q4_K_M.gguf",
+          "size_bytes": 1558162944
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "cohere-transcribe-03-2026-Q4_K_M.gguf",
+        "size_bytes": 1558162944
+      }
+    },
+    {
+      "variant": "cohere-transcribe-arabic-07-2026",
+      "display_name": "cohere-transcribe-arabic-07-2026",
+      "family": "cohere_asr",
+      "params": 2049026832,
+      "published_repo": "handy-computer/cohere-transcribe-arabic-07-2026-gguf",
+      "languages": [
+        "en",
+        "ar"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "cohere-transcribe-arabic-07-2026-BF16.gguf",
+          "size_bytes": 4105263008
+        },
+        {
+          "quant": "F16",
+          "filename": "cohere-transcribe-arabic-07-2026-F16.gguf",
+          "size_bytes": 4106644896
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "cohere-transcribe-arabic-07-2026-Q8_0.gguf",
+          "size_bytes": 2410655136
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "cohere-transcribe-arabic-07-2026-Q6_K.gguf",
+          "size_bytes": 1972524448
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "cohere-transcribe-arabic-07-2026-Q5_K_M.gguf",
+          "size_bytes": 1770270112
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "cohere-transcribe-arabic-07-2026-Q4_K_M.gguf",
+          "size_bytes": 1558162848
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "cohere-transcribe-arabic-07-2026-Q4_K_M.gguf",
+        "size_bytes": 1558162848
+      }
+    },
+    {
+      "variant": "qwen3-asr-1.7b",
+      "display_name": "qwen3-asr-1.7b",
+      "family": "qwen3_asr",
+      "params": 2038078608,
+      "published_repo": "handy-computer/Qwen3-ASR-1.7B-gguf",
+      "languages": [
+        "zh",
+        "en",
+        "yue",
+        "ar",
+        "de",
+        "fr",
+        "es",
+        "pt",
+        "id",
+        "it",
+        "ko",
+        "ru",
+        "th",
+        "vi",
+        "ja",
+        "tr",
+        "hi",
+        "ms",
+        "nl",
+        "sv",
+        "da",
+        "fi",
+        "pl",
+        "cs",
+        "fil",
+        "fa",
+        "el",
+        "ro",
+        "hu",
+        "mk"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": true,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "Qwen3-ASR-1.7B-BF16.gguf",
+          "size_bytes": 4083087904
+        },
+        {
+          "quant": "F16",
+          "filename": "Qwen3-ASR-1.7B-F16.gguf",
+          "size_bytes": 4091390944
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "Qwen3-ASR-1.7B-Q8_0.gguf",
+          "size_bytes": 2185030624
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "Qwen3-ASR-1.7B-Q6_K.gguf",
+          "size_bytes": 1692554208
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "Qwen3-ASR-1.7B-Q5_K_M.gguf",
+          "size_bytes": 1517290464
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "Qwen3-ASR-1.7B-Q4_K_M.gguf",
+          "size_bytes": 1319830496
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "Qwen3-ASR-1.7B-Q4_K_M.gguf",
+        "size_bytes": 1319830496
+      }
+    },
+    {
+      "variant": "whisper-large-v3",
+      "display_name": "whisper-large-v3",
+      "family": "whisper",
+      "params": 1543516688,
+      "published_repo": "handy-computer/whisper-large-v3-gguf",
+      "languages": [
+        "af",
+        "am",
+        "ar",
+        "as",
+        "az",
+        "ba",
+        "be",
+        "bg",
+        "bn",
+        "bo",
+        "br",
+        "bs",
+        "ca",
+        "cs",
+        "cy",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "eu",
+        "fa",
+        "fi",
+        "fo",
+        "fr",
+        "gl",
+        "gu",
+        "haw",
+        "ha",
+        "he",
+        "hi",
+        "hr",
+        "ht",
+        "hu",
+        "hy",
+        "id",
+        "is",
+        "it",
+        "ja",
+        "jw",
+        "ka",
+        "kk",
+        "km",
+        "kn",
+        "ko",
+        "la",
+        "lb",
+        "ln",
+        "lo",
+        "lt",
+        "lv",
+        "mg",
+        "mi",
+        "mk",
+        "ml",
+        "mn",
+        "mr",
+        "ms",
+        "mt",
+        "my",
+        "ne",
+        "nl",
+        "nn",
+        "no",
+        "oc",
+        "pa",
+        "pl",
+        "ps",
+        "pt",
+        "ro",
+        "ru",
+        "sa",
+        "sd",
+        "si",
+        "sk",
+        "sl",
+        "sn",
+        "so",
+        "sq",
+        "sr",
+        "su",
+        "sv",
+        "sw",
+        "ta",
+        "te",
+        "tg",
+        "th",
+        "tk",
+        "tl",
+        "tr",
+        "tt",
+        "uk",
+        "ur",
+        "uz",
+        "vi",
+        "yi",
+        "yo",
+        "yue",
+        "zh"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F16",
+          "filename": "whisper-large-v3-F16.gguf",
+          "size_bytes": 3107236640
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "whisper-large-v3-Q8_0.gguf",
+          "size_bytes": 1668741440
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "whisper-large-v3-Q6_K.gguf",
+          "size_bytes": 1297130208
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "whisper-large-v3-Q5_K_M.gguf",
+          "size_bytes": 1161143008
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "whisper-large-v3-Q4_K_M.gguf",
+          "size_bytes": 997303008
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "whisper-large-v3-Q4_K_M.gguf",
+        "size_bytes": 997303008
+      }
+    },
+    {
+      "variant": "breeze-asr-25",
+      "display_name": "breeze-asr-25",
+      "family": "whisper",
+      "params": 1543321440,
+      "published_repo": "handy-computer/Breeze-ASR-25-gguf",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "Breeze-ASR-25-BF16.gguf",
+          "size_bytes": 3096013408
+        },
+        {
+          "quant": "F16",
+          "filename": "Breeze-ASR-25-F16.gguf",
+          "size_bytes": 3106458208
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "Breeze-ASR-25-Q8_0.gguf",
+          "size_bytes": 1667964224
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "Breeze-ASR-25-Q6_K.gguf",
+          "size_bytes": 1296353280
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "Breeze-ASR-25-Q5_K_M.gguf",
+          "size_bytes": 1160366080
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "Breeze-ASR-25-Q4_K_M.gguf",
+          "size_bytes": 996526080
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "Breeze-ASR-25-Q4_K_M.gguf",
+        "size_bytes": 996526080
+      }
+    },
+    {
+      "variant": "whisper-large",
+      "display_name": "whisper-large",
+      "family": "whisper",
+      "params": 1543321440,
+      "published_repo": "handy-computer/whisper-large-gguf",
+      "languages": [
+        "af",
+        "am",
+        "ar",
+        "as",
+        "az",
+        "ba",
+        "be",
+        "bg",
+        "bn",
+        "bo",
+        "br",
+        "bs",
+        "ca",
+        "cs",
+        "cy",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "eu",
+        "fa",
+        "fi",
+        "fo",
+        "fr",
+        "gl",
+        "gu",
+        "haw",
+        "ha",
+        "he",
+        "hi",
+        "hr",
+        "ht",
+        "hu",
+        "hy",
+        "id",
+        "is",
+        "it",
+        "ja",
+        "jw",
+        "ka",
+        "kk",
+        "km",
+        "kn",
+        "ko",
+        "la",
+        "lb",
+        "ln",
+        "lo",
+        "lt",
+        "lv",
+        "mg",
+        "mi",
+        "mk",
+        "ml",
+        "mn",
+        "mr",
+        "ms",
+        "mt",
+        "my",
+        "ne",
+        "nl",
+        "nn",
+        "no",
+        "oc",
+        "pa",
+        "pl",
+        "ps",
+        "pt",
+        "ro",
+        "ru",
+        "sa",
+        "sd",
+        "si",
+        "sk",
+        "sl",
+        "sn",
+        "so",
+        "sq",
+        "sr",
+        "su",
+        "sv",
+        "sw",
+        "ta",
+        "te",
+        "tg",
+        "th",
+        "tk",
+        "tl",
+        "tr",
+        "tt",
+        "uk",
+        "ur",
+        "uz",
+        "vi",
+        "yi",
+        "yo",
+        "zh"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "whisper-large-F32.gguf",
+          "size_bytes": 6175245376
+        },
+        {
+          "quant": "F16",
+          "filename": "whisper-large-F16.gguf",
+          "size_bytes": 3106458176
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "whisper-large-Q8_0.gguf",
+          "size_bytes": 1667964192
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "whisper-large-Q6_K.gguf",
+          "size_bytes": 1296353248
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "whisper-large-Q5_K_M.gguf",
+          "size_bytes": 1160366048
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "whisper-large-Q4_K_M.gguf",
+          "size_bytes": 996526048
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "whisper-large-Q4_K_M.gguf",
+        "size_bytes": 996526048
+      }
+    },
+    {
+      "variant": "whisper-large-v2",
+      "display_name": "whisper-large-v2",
+      "family": "whisper",
+      "params": 1543321440,
+      "published_repo": "handy-computer/whisper-large-v2-gguf",
+      "languages": [
+        "af",
+        "am",
+        "ar",
+        "as",
+        "az",
+        "ba",
+        "be",
+        "bg",
+        "bn",
+        "bo",
+        "br",
+        "bs",
+        "ca",
+        "cs",
+        "cy",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "eu",
+        "fa",
+        "fi",
+        "fo",
+        "fr",
+        "gl",
+        "gu",
+        "haw",
+        "ha",
+        "he",
+        "hi",
+        "hr",
+        "ht",
+        "hu",
+        "hy",
+        "id",
+        "is",
+        "it",
+        "ja",
+        "jw",
+        "ka",
+        "kk",
+        "km",
+        "kn",
+        "ko",
+        "la",
+        "lb",
+        "ln",
+        "lo",
+        "lt",
+        "lv",
+        "mg",
+        "mi",
+        "mk",
+        "ml",
+        "mn",
+        "mr",
+        "ms",
+        "mt",
+        "my",
+        "ne",
+        "nl",
+        "nn",
+        "no",
+        "oc",
+        "pa",
+        "pl",
+        "ps",
+        "pt",
+        "ro",
+        "ru",
+        "sa",
+        "sd",
+        "si",
+        "sk",
+        "sl",
+        "sn",
+        "so",
+        "sq",
+        "sr",
+        "su",
+        "sv",
+        "sw",
+        "ta",
+        "te",
+        "tg",
+        "th",
+        "tk",
+        "tl",
+        "tr",
+        "tt",
+        "uk",
+        "ur",
+        "uz",
+        "vi",
+        "yi",
+        "yo",
+        "zh"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "whisper-large-v2-F32.gguf",
+          "size_bytes": 6175245408
+        },
+        {
+          "quant": "F16",
+          "filename": "whisper-large-v2-F16.gguf",
+          "size_bytes": 3106458208
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "whisper-large-v2-Q8_0.gguf",
+          "size_bytes": 1667964224
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "whisper-large-v2-Q6_K.gguf",
+          "size_bytes": 1296353280
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "whisper-large-v2-Q5_K_M.gguf",
+          "size_bytes": 1160366080
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "whisper-large-v2-Q4_K_M.gguf",
+          "size_bytes": 996526080
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "whisper-large-v2-Q4_K_M.gguf",
+        "size_bytes": 996526080
+      }
+    },
+    {
+      "variant": "parakeet-tdt-1.1b",
+      "display_name": "parakeet-tdt-1.1b",
+      "family": "parakeet",
+      "params": 1070516870,
+      "published_repo": "handy-computer/parakeet-tdt-1.1b-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "parakeet-tdt-1.1b-F32.gguf",
+          "size_bytes": 4282202592
+        },
+        {
+          "quant": "F16",
+          "filename": "parakeet-tdt-1.1b-F16.gguf",
+          "size_bytes": 2145162976
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "parakeet-tdt-1.1b-Q8_0.gguf",
+          "size_bytes": 1267288736
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "parakeet-tdt-1.1b-Q6_K.gguf",
+          "size_bytes": 1042509472
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "parakeet-tdt-1.1b-Q5_K_M.gguf",
+          "size_bytes": 935758496
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "parakeet-tdt-1.1b-Q4_K_M.gguf",
+          "size_bytes": 825248416
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "parakeet-tdt-1.1b-Q4_K_M.gguf",
+        "size_bytes": 825248416
+      }
+    },
+    {
+      "variant": "parakeet-tdt_ctc-1.1b",
+      "display_name": "parakeet-tdt_ctc-1.1b",
+      "family": "parakeet",
+      "params": 1070516870,
+      "published_repo": "handy-computer/parakeet-tdt_ctc-1.1b-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "parakeet-tdt_ctc-1.1b-F32.gguf",
+          "size_bytes": 4282202176
+        },
+        {
+          "quant": "F16",
+          "filename": "parakeet-tdt_ctc-1.1b-F16.gguf",
+          "size_bytes": 2145162560
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "parakeet-tdt_ctc-1.1b-Q8_0.gguf",
+          "size_bytes": 1267288320
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "parakeet-tdt_ctc-1.1b-Q6_K.gguf",
+          "size_bytes": 1042509056
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "parakeet-tdt_ctc-1.1b-Q5_K_M.gguf",
+          "size_bytes": 935758080
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "parakeet-tdt_ctc-1.1b-Q4_K_M.gguf",
+          "size_bytes": 825248000
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "parakeet-tdt_ctc-1.1b-Q4_K_M.gguf",
+        "size_bytes": 825248000
+      }
+    },
+    {
+      "variant": "parakeet-rnnt-1.1b",
+      "display_name": "parakeet-rnnt-1.1b",
+      "family": "parakeet",
+      "params": 1070513665,
+      "published_repo": "handy-computer/parakeet-rnnt-1.1b-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "parakeet-rnnt-1.1b-F32.gguf",
+          "size_bytes": 4282189696
+        },
+        {
+          "quant": "F16",
+          "filename": "parakeet-rnnt-1.1b-F16.gguf",
+          "size_bytes": 2145156480
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "parakeet-rnnt-1.1b-Q8_0.gguf",
+          "size_bytes": 1267285248
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "parakeet-rnnt-1.1b-Q6_K.gguf",
+          "size_bytes": 1042505984
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "parakeet-rnnt-1.1b-Q5_K_M.gguf",
+          "size_bytes": 935755008
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "parakeet-rnnt-1.1b-Q4_K_M.gguf",
+          "size_bytes": 825244928
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "parakeet-rnnt-1.1b-Q4_K_M.gguf",
+        "size_bytes": 825244928
+      }
+    },
+    {
+      "variant": "parakeet-ctc-1.1b",
+      "display_name": "parakeet-ctc-1.1b",
+      "family": "parakeet",
+      "params": 1062626305,
+      "published_repo": "handy-computer/parakeet-ctc-1.1b-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "parakeet-ctc-1.1b-F32.gguf",
+          "size_bytes": 4250639392
+        },
+        {
+          "quant": "F16",
+          "filename": "parakeet-ctc-1.1b-F16.gguf",
+          "size_bytes": 2129368096
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "parakeet-ctc-1.1b-Q8_0.gguf",
+          "size_bytes": 1259869216
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "parakeet-ctc-1.1b-Q6_K.gguf",
+          "size_bytes": 1035248672
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "parakeet-ctc-1.1b-Q5_K_M.gguf",
+          "size_bytes": 928584736
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "parakeet-ctc-1.1b-Q4_K_M.gguf",
+          "size_bytes": 818156576
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "parakeet-ctc-1.1b-Q4_K_M.gguf",
+        "size_bytes": 818156576
+      }
+    },
+    {
+      "variant": "canary-1b",
+      "display_name": "canary-1b",
+      "family": "canary",
+      "params": 1021477920,
+      "published_repo": "handy-computer/canary-1b-gguf",
+      "languages": [
+        "en",
+        "de",
+        "es",
+        "fr"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "canary-1b-F32.gguf",
+          "size_bytes": 4086100608
+        },
+        {
+          "quant": "F16",
+          "filename": "canary-1b-F16.gguf",
+          "size_bytes": 2047537792
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "canary-1b-Q8_0.gguf",
+          "size_bytes": 1162740352
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "canary-1b-Q6_K.gguf",
+          "size_bytes": 934167680
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "canary-1b-Q5_K_M.gguf",
+          "size_bytes": 837694336
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "canary-1b-Q4_K_M.gguf",
+          "size_bytes": 729686912
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "canary-1b-Q4_K_M.gguf",
+        "size_bytes": 729686912
+      }
+    },
+    {
+      "variant": "canary-1b-v2",
+      "display_name": "canary-1b-v2",
+      "family": "canary",
+      "params": 980046848,
+      "published_repo": "handy-computer/canary-1b-v2-gguf",
+      "languages": [
+        "bg",
+        "hr",
+        "cs",
+        "da",
+        "nl",
+        "en",
+        "et",
+        "fi",
+        "fr",
+        "de",
+        "el",
+        "hu",
+        "it",
+        "lv",
+        "lt",
+        "mt",
+        "pl",
+        "pt",
+        "ro",
+        "sk",
+        "sl",
+        "es",
+        "sv",
+        "ru",
+        "uk"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "canary-1b-v2-F32.gguf",
+          "size_bytes": 3920657120
+        },
+        {
+          "quant": "F16",
+          "filename": "canary-1b-v2-F16.gguf",
+          "size_bytes": 1966111456
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "canary-1b-v2-Q8_0.gguf",
+          "size_bytes": 1144290016
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "canary-1b-v2-Q6_K.gguf",
+          "size_bytes": 931986144
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "canary-1b-v2-Q5_K_M.gguf",
+          "size_bytes": 836664032
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "canary-1b-v2-Q4_K_M.gguf",
+          "size_bytes": 735476448
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "canary-1b-v2-Q4_K_M.gguf",
+        "size_bytes": 735476448
+      }
+    },
+    {
+      "variant": "moss-transcribe-diarize",
+      "display_name": "moss-transcribe-diarize",
+      "family": "moss",
+      "params": 908529760,
+      "published_repo": "handy-computer/MOSS-Transcribe-Diarize-gguf",
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": true,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "MOSS-Transcribe-Diarize-BF16.gguf",
+          "size_bytes": 1826882720
+        },
+        {
+          "quant": "F16",
+          "filename": "MOSS-Transcribe-Diarize-F16.gguf",
+          "size_bytes": 1833665696
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "MOSS-Transcribe-Diarize-Q8_0.gguf",
+          "size_bytes": 986899616
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "MOSS-Transcribe-Diarize-Q6_K.gguf",
+          "size_bytes": 768151712
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "MOSS-Transcribe-Diarize-Q5_K_M.gguf",
+          "size_bytes": 700313760
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "MOSS-Transcribe-Diarize-Q4_K_M.gguf",
+          "size_bytes": 617345184
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "MOSS-Transcribe-Diarize-Q4_K_M.gguf",
+        "size_bytes": 617345184
+      }
+    },
+    {
+      "variant": "canary-1b-flash",
+      "display_name": "canary-1b-flash",
+      "family": "canary",
+      "params": 890042496,
+      "published_repo": "handy-computer/canary-1b-flash-gguf",
+      "languages": [
+        "en",
+        "de",
+        "es",
+        "fr"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "canary-1b-flash-F32.gguf",
+          "size_bytes": 3560372064
+        },
+        {
+          "quant": "F16",
+          "filename": "canary-1b-flash-F16.gguf",
+          "size_bytes": 1785657184
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "canary-1b-flash-Q8_0.gguf",
+          "size_bytes": 1048131424
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "canary-1b-flash-Q6_K.gguf",
+          "size_bytes": 857603936
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "canary-1b-flash-Q5_K_M.gguf",
+          "size_bytes": 769563488
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "canary-1b-flash-Q4_K_M.gguf",
+          "size_bytes": 677141344
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "canary-1b-flash-Q4_K_M.gguf",
+        "size_bytes": 677141344
+      }
+    },
+    {
+      "variant": "fun-asr-mlt-nano-2512",
+      "display_name": "fun-asr-mlt-nano-2512",
+      "family": "funasr_nano",
+      "params": 829791840,
+      "published_repo": "handy-computer/Fun-ASR-MLT-Nano-2512-gguf",
+      "languages": [
+        "zh",
+        "en",
+        "yue",
+        "ja",
+        "ko",
+        "vi",
+        "id",
+        "th",
+        "ms",
+        "tl",
+        "ar",
+        "hi",
+        "bg",
+        "hr",
+        "cs",
+        "da",
+        "nl",
+        "et",
+        "fi",
+        "el",
+        "hu",
+        "ga",
+        "lv",
+        "lt",
+        "mt",
+        "pl",
+        "pt",
+        "ro",
+        "sk",
+        "sl",
+        "sv"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "Fun-ASR-MLT-Nano-2512-BF16.gguf",
+          "size_bytes": 1667504192
+        },
+        {
+          "quant": "F16",
+          "filename": "Fun-ASR-MLT-Nano-2512-F16.gguf",
+          "size_bytes": 1667504192
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "Fun-ASR-MLT-Nano-2512-Q8_0.gguf",
+          "size_bytes": 891271232
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "Fun-ASR-MLT-Nano-2512-Q6_K.gguf",
+          "size_bytes": 690744384
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "Fun-ASR-MLT-Nano-2512-Q5_K_M.gguf",
+          "size_bytes": 631129152
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "Fun-ASR-MLT-Nano-2512-Q4_K_M.gguf",
+          "size_bytes": 556975168
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "Fun-ASR-MLT-Nano-2512-Q4_K_M.gguf",
+        "size_bytes": 556975168
+      }
+    },
+    {
+      "variant": "fun-asr-nano-2512",
+      "display_name": "fun-asr-nano-2512",
+      "family": "funasr_nano",
+      "params": 829791840,
+      "published_repo": "handy-computer/Fun-ASR-Nano-2512-gguf",
+      "languages": [
+        "zh",
+        "en",
+        "ja"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "Fun-ASR-Nano-2512-BF16.gguf",
+          "size_bytes": 1667503872
+        },
+        {
+          "quant": "F16",
+          "filename": "Fun-ASR-Nano-2512-F16.gguf",
+          "size_bytes": 1667503872
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "Fun-ASR-Nano-2512-Q8_0.gguf",
+          "size_bytes": 891270912
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "Fun-ASR-Nano-2512-Q6_K.gguf",
+          "size_bytes": 690744064
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "Fun-ASR-Nano-2512-Q5_K_M.gguf",
+          "size_bytes": 631128832
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "Fun-ASR-Nano-2512-Q4_K_M.gguf",
+          "size_bytes": 556974848
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "Fun-ASR-Nano-2512-Q4_K_M.gguf",
+        "size_bytes": 556974848
+      }
+    },
+    {
+      "variant": "whisper-large-v3-turbo",
+      "display_name": "Whisper large-v3-turbo",
+      "family": "whisper",
+      "params": 808904208,
+      "published_repo": "handy-computer/whisper-large-v3-turbo-gguf",
+      "languages": [
+        "af",
+        "am",
+        "ar",
+        "as",
+        "az",
+        "ba",
+        "be",
+        "bg",
+        "bn",
+        "bo",
+        "br",
+        "bs",
+        "ca",
+        "cs",
+        "cy",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "eu",
+        "fa",
+        "fi",
+        "fo",
+        "fr",
+        "gl",
+        "gu",
+        "haw",
+        "ha",
+        "he",
+        "hi",
+        "hr",
+        "ht",
+        "hu",
+        "hy",
+        "id",
+        "is",
+        "it",
+        "ja",
+        "jw",
+        "ka",
+        "kk",
+        "km",
+        "kn",
+        "ko",
+        "la",
+        "lb",
+        "ln",
+        "lo",
+        "lt",
+        "lv",
+        "mg",
+        "mi",
+        "mk",
+        "ml",
+        "mn",
+        "mr",
+        "ms",
+        "mt",
+        "my",
+        "ne",
+        "nl",
+        "nn",
+        "no",
+        "oc",
+        "pa",
+        "pl",
+        "ps",
+        "pt",
+        "ro",
+        "ru",
+        "sa",
+        "sd",
+        "si",
+        "sk",
+        "sl",
+        "sn",
+        "so",
+        "sq",
+        "sr",
+        "su",
+        "sv",
+        "sw",
+        "ta",
+        "te",
+        "tg",
+        "th",
+        "tk",
+        "tl",
+        "tr",
+        "tt",
+        "uk",
+        "ur",
+        "uz",
+        "vi",
+        "yi",
+        "yo",
+        "yue",
+        "zh"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F16",
+          "filename": "whisper-large-v3-turbo-F16.gguf",
+          "size_bytes": 1625935488
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "whisper-large-v3-turbo-Q8_0.gguf",
+          "size_bytes": 886381728
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "whisper-large-v3-turbo-Q6_K.gguf",
+          "size_bytes": 692536896
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "whisper-large-v3-turbo-Q5_K_M.gguf",
+          "size_bytes": 619628096
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "whisper-large-v3-turbo-Q4_K_M.gguf",
+          "size_bytes": 536069696
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "whisper-large-v3-turbo-Q4_K_M.gguf",
+        "size_bytes": 536069696
+      }
+    },
+    {
+      "variant": "qwen3-asr-0.6b",
+      "display_name": "qwen3-asr-0.6b",
+      "family": "qwen3_asr",
+      "params": 782452240,
+      "published_repo": "handy-computer/Qwen3-ASR-0.6B-gguf",
+      "languages": [
+        "zh",
+        "en",
+        "yue",
+        "ar",
+        "de",
+        "fr",
+        "es",
+        "pt",
+        "id",
+        "it",
+        "ko",
+        "ru",
+        "th",
+        "vi",
+        "ja",
+        "tr",
+        "hi",
+        "ms",
+        "nl",
+        "sv",
+        "da",
+        "fi",
+        "pl",
+        "cs",
+        "fil",
+        "fa",
+        "el",
+        "ro",
+        "hu",
+        "mk"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": true,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "Qwen3-ASR-0.6B-BF16.gguf",
+          "size_bytes": 1571490016
+        },
+        {
+          "quant": "F16",
+          "filename": "Qwen3-ASR-0.6B-F16.gguf",
+          "size_bytes": 1579793056
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "Qwen3-ASR-0.6B-Q8_0.gguf",
+          "size_bytes": 850423456
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "Qwen3-ASR-0.6B-Q6_K.gguf",
+          "size_bytes": 690417824
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "Qwen3-ASR-0.6B-Q5_K_M.gguf",
+          "size_bytes": 645356192
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "Qwen3-ASR-0.6B-Q4_K_M.gguf",
+          "size_bytes": 589560480
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "Qwen3-ASR-0.6B-Q4_K_M.gguf",
+        "size_bytes": 589560480
+      }
+    },
+    {
+      "variant": "gigaam-multilingual-v2-e2e-rnnt",
+      "display_name": "GigaAM Multilingual v2 E2E-RNN-T",
+      "family": "gigaam",
+      "params": 776083099,
+      "published_repo": "handy-computer/gigaam-multilingual-v2-e2e-rnnt-gguf",
+      "languages": [
+        "ru",
+        "en",
+        "kk",
+        "ky",
+        "uz",
+        "be",
+        "fr",
+        "es",
+        "ba",
+        "ka",
+        "hy",
+        "ro",
+        "tk",
+        "az",
+        "tg",
+        "de",
+        "it",
+        "nl",
+        "pl",
+        "pt",
+        "tt"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": false
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "gigaam-multilingual-v2-e2e-rnnt-F32.gguf",
+          "size_bytes": 3104463040
+        },
+        {
+          "quant": "F16",
+          "filename": "gigaam-multilingual-v2-e2e-rnnt-F16.gguf",
+          "size_bytes": 1554223552
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "gigaam-multilingual-v2-e2e-rnnt-Q8_0.gguf",
+          "size_bytes": 827548800
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "gigaam-multilingual-v2-e2e-rnnt-Q6_K.gguf",
+          "size_bytes": 641640064
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "gigaam-multilingual-v2-e2e-rnnt-Q5_K_M.gguf",
+          "size_bytes": 555713664
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "gigaam-multilingual-v2-e2e-rnnt-Q4_K_M.gguf",
+          "size_bytes": 465101952
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "gigaam-multilingual-v2-e2e-rnnt-Q4_K_M.gguf",
+        "size_bytes": 465101952
+      }
+    },
+    {
+      "variant": "whisper-medium",
+      "display_name": "whisper-medium",
+      "family": "whisper",
+      "params": 763874400,
+      "published_repo": "handy-computer/whisper-medium-gguf",
+      "languages": [
+        "af",
+        "am",
+        "ar",
+        "as",
+        "az",
+        "ba",
+        "be",
+        "bg",
+        "bn",
+        "bo",
+        "br",
+        "bs",
+        "ca",
+        "cs",
+        "cy",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "eu",
+        "fa",
+        "fi",
+        "fo",
+        "fr",
+        "gl",
+        "gu",
+        "haw",
+        "ha",
+        "he",
+        "hi",
+        "hr",
+        "ht",
+        "hu",
+        "hy",
+        "id",
+        "is",
+        "it",
+        "ja",
+        "jw",
+        "ka",
+        "kk",
+        "km",
+        "kn",
+        "ko",
+        "la",
+        "lb",
+        "ln",
+        "lo",
+        "lt",
+        "lv",
+        "mg",
+        "mi",
+        "mk",
+        "ml",
+        "mn",
+        "mr",
+        "ms",
+        "mt",
+        "my",
+        "ne",
+        "nl",
+        "nn",
+        "no",
+        "oc",
+        "pa",
+        "pl",
+        "ps",
+        "pt",
+        "ro",
+        "ru",
+        "sa",
+        "sd",
+        "si",
+        "sk",
+        "sl",
+        "sn",
+        "so",
+        "sq",
+        "sr",
+        "su",
+        "sv",
+        "sw",
+        "ta",
+        "te",
+        "tg",
+        "th",
+        "tk",
+        "tl",
+        "tr",
+        "tt",
+        "uk",
+        "ur",
+        "uz",
+        "vi",
+        "yi",
+        "yo",
+        "zh"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "whisper-medium-F32.gguf",
+          "size_bytes": 3057437088
+        },
+        {
+          "quant": "F16",
+          "filename": "whisper-medium-F16.gguf",
+          "size_bytes": 1541931424
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "whisper-medium-Q8_0.gguf",
+          "size_bytes": 831538144
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "whisper-medium-Q6_K.gguf",
+          "size_bytes": 648019904
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "whisper-medium-Q5_K_M.gguf",
+          "size_bytes": 582746048
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "whisper-medium-Q4_K_M.gguf",
+          "size_bytes": 504102848
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "whisper-medium-Q4_K_M.gguf",
+        "size_bytes": 504102848
+      }
+    },
+    {
+      "variant": "whisper-medium.en",
+      "display_name": "whisper-medium.en",
+      "family": "whisper",
+      "params": 763873376,
+      "published_repo": "handy-computer/whisper-medium.en-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "whisper-medium.en-F32.gguf",
+          "size_bytes": 3057356864
+        },
+        {
+          "quant": "F16",
+          "filename": "whisper-medium.en-F16.gguf",
+          "size_bytes": 1541853248
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "whisper-medium.en-Q8_0.gguf",
+          "size_bytes": 831460928
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "whisper-medium.en-Q6_K.gguf",
+          "size_bytes": 647942912
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "whisper-medium.en-Q5_K_M.gguf",
+          "size_bytes": 582669056
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "whisper-medium.en-Q4_K_M.gguf",
+          "size_bytes": 504025856
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "whisper-medium.en-Q4_K_M.gguf",
+        "size_bytes": 504025856
+      }
+    },
+    {
+      "variant": "multitalker-parakeet-streaming-0.6b-v1",
+      "display_name": "multitalker-parakeet-streaming-0.6b-v1",
+      "family": "parakeet",
+      "params": 739989513,
+      "published_repo": "handy-computer/multitalker-parakeet-streaming-0.6b-v1-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": true,
+        "diarize": true,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "multitalker-parakeet-streaming-0.6b-v1-F32.gguf",
+          "size_bytes": 2960100448
+        },
+        {
+          "quant": "F16",
+          "filename": "multitalker-parakeet-streaming-0.6b-v1-F16.gguf",
+          "size_bytes": 1482674272
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "multitalker-parakeet-streaming-0.6b-v1-Q8_0.gguf",
+          "size_bytes": 873443456
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "multitalker-parakeet-streaming-0.6b-v1-Q6_K.gguf",
+          "size_bytes": 743197824
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "multitalker-parakeet-streaming-0.6b-v1-Q5_K_M.gguf",
+          "size_bytes": 681209984
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "multitalker-parakeet-streaming-0.6b-v1-Q4_K_M.gguf",
+          "size_bytes": 617132160
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "multitalker-parakeet-streaming-0.6b-v1-Q4_K_M.gguf",
+        "size_bytes": 617132160
+      }
+    },
+    {
+      "variant": "nemotron-3.5-asr-streaming-0.6b",
+      "display_name": "nemotron-3.5-asr-streaming-0.6b",
+      "family": "parakeet",
+      "params": 637991968,
+      "published_repo": "handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf",
+      "languages": [
+        "en-US",
+        "en-GB",
+        "es-US",
+        "es-ES",
+        "fr-FR",
+        "fr-CA",
+        "it-IT",
+        "pt-BR",
+        "pt-PT",
+        "nl-NL",
+        "de-DE",
+        "tr-TR",
+        "ru-RU",
+        "ar-AR",
+        "hi-IN",
+        "ja-JP",
+        "ko-KR",
+        "vi-VN",
+        "uk-UA",
+        "pl-PL",
+        "sv-SE",
+        "cs-CZ",
+        "nb-NO",
+        "da-DK",
+        "bg-BG",
+        "fi-FI",
+        "hr-HR",
+        "sk-SK",
+        "zh-CN",
+        "hu-HU",
+        "ro-RO",
+        "et-EE"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": true,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "nemotron-3.5-asr-streaming-0.6b-F32.gguf",
+          "size_bytes": 2552277984
+        },
+        {
+          "quant": "F16",
+          "filename": "nemotron-3.5-asr-streaming-0.6b-F16.gguf",
+          "size_bytes": 1277750240
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "nemotron-3.5-asr-streaming-0.6b-Q8_0.gguf",
+          "size_bytes": 751094240
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "nemotron-3.5-asr-streaming-0.6b-Q6_K.gguf",
+          "size_bytes": 621356512
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "nemotron-3.5-asr-streaming-0.6b-Q5_K_M.gguf",
+          "size_bytes": 559647200
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "nemotron-3.5-asr-streaming-0.6b-Q4_K_M.gguf",
+          "size_bytes": 495831520
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "nemotron-3.5-asr-streaming-0.6b-Q4_K_M.gguf",
+        "size_bytes": 495831520
+      }
+    },
+    {
+      "variant": "parakeet-ultra",
+      "display_name": "Parakeet Ultra",
+      "family": "parakeet",
+      "params": 627265543,
+      "published_repo": "handy-computer/parakeet-ultra-gguf",
+      "languages": [
+        "en",
+        "de",
+        "fr",
+        "es",
+        "it",
+        "pt",
+        "ru",
+        "uk",
+        "hr",
+        "sl",
+        "lv",
+        "lt",
+        "et",
+        "fi",
+        "sv",
+        "da",
+        "nl",
+        "pl",
+        "cs",
+        "sk",
+        "hu",
+        "ro",
+        "bg",
+        "el",
+        "mt"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "parakeet-ultra-F32.gguf",
+          "size_bytes": 2509290240
+        },
+        {
+          "quant": "F16",
+          "filename": "parakeet-ultra-F16.gguf",
+          "size_bytes": 1256724448
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "parakeet-ultra-Q8_0.gguf",
+          "size_bytes": 740363168
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "parakeet-ultra-Q6_K.gguf",
+          "size_bytes": 611196832
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "parakeet-ultra-Q5_K_M.gguf",
+          "size_bytes": 549800864
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "parakeet-ultra-Q4_K_M.gguf",
+          "size_bytes": 486280096
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "parakeet-ultra-Q4_K_M.gguf",
+        "size_bytes": 486280096
+      }
+    },
+    {
+      "variant": "orukeet",
+      "display_name": "Orukeet",
+      "family": "parakeet",
+      "params": 627052166,
+      "published_repo": "handy-computer/orukeet-gguf",
+      "languages": [
+        "bg",
+        "hr",
+        "cs",
+        "da",
+        "nl",
+        "en",
+        "et",
+        "fi",
+        "fr",
+        "de",
+        "el",
+        "hu",
+        "it",
+        "lv",
+        "lt",
+        "mt",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "es",
+        "sv",
+        "uk"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "orukeet-F32.gguf",
+          "size_bytes": 2508435744
+        },
+        {
+          "quant": "F16",
+          "filename": "orukeet-F16.gguf",
+          "size_bytes": 1255869984
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "orukeet-Q8_0.gguf",
+          "size_bytes": 739508704
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "orukeet-Q6_K.gguf",
+          "size_bytes": 610342368
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "orukeet-Q5_K_M.gguf",
+          "size_bytes": 548946400
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "orukeet-Q4_K_M.gguf",
+          "size_bytes": 485425632
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "orukeet-Q4_K_M.gguf",
+        "size_bytes": 485425632
+      }
+    },
+    {
+      "variant": "parakeet-primeline",
+      "display_name": "parakeet-primeline",
+      "family": "parakeet",
+      "params": 627052166,
+      "published_repo": "handy-computer/parakeet-primeline-gguf",
+      "languages": [
+        "bg",
+        "hr",
+        "cs",
+        "da",
+        "nl",
+        "en",
+        "et",
+        "fi",
+        "fr",
+        "de",
+        "el",
+        "hu",
+        "it",
+        "lv",
+        "lt",
+        "mt",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "es",
+        "sv",
+        "uk"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "parakeet-primeline-F32.gguf",
+          "size_bytes": 2508435680
+        },
+        {
+          "quant": "F16",
+          "filename": "parakeet-primeline-F16.gguf",
+          "size_bytes": 1255869920
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "parakeet-primeline-Q8_0.gguf",
+          "size_bytes": 739508640
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "parakeet-primeline-Q6_K.gguf",
+          "size_bytes": 610342304
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "parakeet-primeline-Q5_K_M.gguf",
+          "size_bytes": 548946336
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "parakeet-primeline-Q4_K_M.gguf",
+          "size_bytes": 485425568
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "parakeet-primeline-Q4_K_M.gguf",
+        "size_bytes": 485425568
+      }
+    },
+    {
+      "variant": "parakeet-tdt-0.6b-v3",
+      "display_name": "parakeet-tdt-0.6b-v3",
+      "family": "parakeet",
+      "params": 627052166,
+      "published_repo": "handy-computer/parakeet-tdt-0.6b-v3-gguf",
+      "languages": [
+        "bg",
+        "hr",
+        "cs",
+        "da",
+        "nl",
+        "en",
+        "et",
+        "fi",
+        "fr",
+        "de",
+        "el",
+        "hu",
+        "it",
+        "lv",
+        "lt",
+        "mt",
+        "pl",
+        "pt",
+        "ro",
+        "ru",
+        "sk",
+        "sl",
+        "es",
+        "sv",
+        "uk"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "parakeet-tdt-0.6b-v3-F32.gguf",
+          "size_bytes": 2508435616
+        },
+        {
+          "quant": "F16",
+          "filename": "parakeet-tdt-0.6b-v3-F16.gguf",
+          "size_bytes": 1255869856
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "parakeet-tdt-0.6b-v3-Q8_0.gguf",
+          "size_bytes": 739508576
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "parakeet-tdt-0.6b-v3-Q6_K.gguf",
+          "size_bytes": 610342240
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "parakeet-tdt-0.6b-v3-Q5_K_M.gguf",
+          "size_bytes": 548946272
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "parakeet-tdt-0.6b-v3-Q4_K_M.gguf",
+          "size_bytes": 485425504
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "parakeet-tdt-0.6b-v3-Q4_K_M.gguf",
+        "size_bytes": 485425504
+      }
+    },
+    {
+      "variant": "phonon-2",
+      "display_name": "Phonon-2",
+      "family": "parakeet",
+      "params": 627052166,
+      "published_repo": "handy-computer/phonon-2-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "phonon-2-F32.gguf",
+          "size_bytes": 2508435648
+        },
+        {
+          "quant": "F16",
+          "filename": "phonon-2-F16.gguf",
+          "size_bytes": 1255869888
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "phonon-2-Q8_0.gguf",
+          "size_bytes": 739508608
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "phonon-2-Q6_K.gguf",
+          "size_bytes": 610342272
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "phonon-2-Q5_K_M.gguf",
+          "size_bytes": 548946304
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "phonon-2-Q4_K_M.gguf",
+          "size_bytes": 485425536
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "phonon-2-Q4_K_M.gguf",
+        "size_bytes": 485425536
+      }
+    },
+    {
+      "variant": "nemotron-labs-unified-asr-0.6b",
+      "display_name": "Nemotron Labs Unified ASR",
+      "family": "parakeet",
+      "params": 626702592,
+      "published_repo": "handy-computer/nemotron-labs-unified-asr-0.6b-gguf",
+      "languages": [
+        "bg",
+        "hr",
+        "cs",
+        "da",
+        "nl",
+        "en",
+        "et",
+        "fi",
+        "fr",
+        "de",
+        "el",
+        "hu",
+        "it",
+        "lv",
+        "lt",
+        "mt",
+        "pl",
+        "pt",
+        "ro",
+        "sk",
+        "sl",
+        "es",
+        "sv",
+        "ru",
+        "uk"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": true,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "nemotron-labs-unified-asr-0.6b-F32.gguf",
+          "size_bytes": 2506964864
+        },
+        {
+          "quant": "F16",
+          "filename": "nemotron-labs-unified-asr-0.6b-F16.gguf",
+          "size_bytes": 1255980928
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "nemotron-labs-unified-asr-0.6b-Q8_0.gguf",
+          "size_bytes": 740361088
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "nemotron-labs-unified-asr-0.6b-Q6_K.gguf",
+          "size_bytes": 610686848
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "nemotron-labs-unified-asr-0.6b-Q5_K_M.gguf",
+          "size_bytes": 549012352
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "nemotron-labs-unified-asr-0.6b-Q4_K_M.gguf",
+          "size_bytes": 485229440
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "nemotron-labs-unified-asr-0.6b-Q4_K_M.gguf",
+        "size_bytes": 485229440
+      }
+    },
+    {
+      "variant": "parakeet-unified-en-0.6b",
+      "display_name": "Parakeet Unified EN 0.6B",
+      "family": "parakeet",
+      "params": 618309121,
+      "published_repo": "handy-computer/parakeet-unified-en-0.6b-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": true,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "parakeet-unified-en-0.6b-F32.gguf",
+          "size_bytes": 2473323520
+        },
+        {
+          "quant": "F16",
+          "filename": "parakeet-unified-en-0.6b-F16.gguf",
+          "size_bytes": 1239114240
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "parakeet-unified-en-0.6b-Q8_0.gguf",
+          "size_bytes": 731357568
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "parakeet-unified-en-0.6b-Q6_K.gguf",
+          "size_bytes": 602191232
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "parakeet-unified-en-0.6b-Q5_K_M.gguf",
+          "size_bytes": 540795264
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "parakeet-unified-en-0.6b-Q4_K_M.gguf",
+          "size_bytes": 477274496
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "parakeet-unified-en-0.6b-Q4_K_M.gguf",
+        "size_bytes": 477274496
+      }
+    },
+    {
+      "variant": "nemotron-speech-streaming-en-0.6b",
+      "display_name": "nemotron-speech-streaming-en-0.6b",
+      "family": "parakeet",
+      "params": 618079745,
+      "published_repo": "handy-computer/nemotron-speech-streaming-en-0.6b-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": true,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "nemotron-speech-streaming-en-0.6b-F32.gguf",
+          "size_bytes": 2472386176
+        },
+        {
+          "quant": "F16",
+          "filename": "nemotron-speech-streaming-en-0.6b-F16.gguf",
+          "size_bytes": 1237652608
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "nemotron-speech-streaming-en-0.6b-Q8_0.gguf",
+          "size_bytes": 729650176
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "nemotron-speech-streaming-en-0.6b-Q6_K.gguf",
+          "size_bytes": 600420352
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "nemotron-speech-streaming-en-0.6b-Q5_K_M.gguf",
+          "size_bytes": 538989568
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "nemotron-speech-streaming-en-0.6b-Q4_K_M.gguf",
+          "size_bytes": 475436032
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "nemotron-speech-streaming-en-0.6b-Q4_K_M.gguf",
+        "size_bytes": 475436032
+      }
+    },
+    {
+      "variant": "parakeet-tdt-0.6b-v2",
+      "display_name": "parakeet-tdt-0.6b-v2",
+      "family": "parakeet",
+      "params": 617869958,
+      "published_repo": "handy-computer/parakeet-tdt-0.6b-v2-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "parakeet-tdt-0.6b-v2-F32.gguf",
+          "size_bytes": 2471550272
+        },
+        {
+          "quant": "F16",
+          "filename": "parakeet-tdt-0.6b-v2-F16.gguf",
+          "size_bytes": 1237334592
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "parakeet-tdt-0.6b-v2-Q8_0.gguf",
+          "size_bytes": 729574912
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "parakeet-tdt-0.6b-v2-Q6_K.gguf",
+          "size_bytes": 600408576
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "parakeet-tdt-0.6b-v2-Q5_K_M.gguf",
+          "size_bytes": 539012608
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "parakeet-tdt-0.6b-v2-Q4_K_M.gguf",
+          "size_bytes": 475491840
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "parakeet-tdt-0.6b-v2-Q4_K_M.gguf",
+        "size_bytes": 475491840
+      }
+    },
+    {
+      "variant": "parakeet-rnnt-0.6b",
+      "display_name": "parakeet-rnnt-0.6b",
+      "family": "parakeet",
+      "params": 616736257,
+      "published_repo": "handy-computer/parakeet-rnnt-0.6b-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "parakeet-rnnt-0.6b-F32.gguf",
+          "size_bytes": 2467033120
+        },
+        {
+          "quant": "F16",
+          "filename": "parakeet-rnnt-0.6b-F16.gguf",
+          "size_bytes": 1235969568
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "parakeet-rnnt-0.6b-Q8_0.gguf",
+          "size_bytes": 729687456
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "parakeet-rnnt-0.6b-Q6_K.gguf",
+          "size_bytes": 600902048
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "parakeet-rnnt-0.6b-Q5_K_M.gguf",
+          "size_bytes": 539714976
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "parakeet-rnnt-0.6b-Q4_K_M.gguf",
+          "size_bytes": 476390816
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "parakeet-rnnt-0.6b-Q4_K_M.gguf",
+        "size_bytes": 476390816
+      }
+    },
+    {
+      "variant": "parakeet-ctc-0.6b",
+      "display_name": "parakeet-ctc-0.6b",
+      "family": "parakeet",
+      "params": 608848897,
+      "published_repo": "handy-computer/parakeet-ctc-0.6b-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "parakeet-ctc-0.6b-F32.gguf",
+          "size_bytes": 2435482816
+        },
+        {
+          "quant": "F16",
+          "filename": "parakeet-ctc-0.6b-F16.gguf",
+          "size_bytes": 1220181184
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "parakeet-ctc-0.6b-Q8_0.gguf",
+          "size_bytes": 722271424
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "parakeet-ctc-0.6b-Q6_K.gguf",
+          "size_bytes": 593644736
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "parakeet-ctc-0.6b-Q5_K_M.gguf",
+          "size_bytes": 532544704
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "parakeet-ctc-0.6b-Q4_K_M.gguf",
+          "size_bytes": 469302464
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "parakeet-ctc-0.6b-Q4_K_M.gguf",
+        "size_bytes": 469302464
+      }
+    },
+    {
+      "variant": "granite-speech-5.0-470m-turboctc",
+      "display_name": "Granite Speech 5.0 470M TurboCTC",
+      "family": "granite_speech5_ctc",
+      "params": 473014752,
+      "published_repo": "handy-computer/granite-speech-5.0-470m-turboctc-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "granite-speech-5.0-470m-turboctc-BF16.gguf",
+          "size_bytes": 947824480
+        },
+        {
+          "quant": "F16",
+          "filename": "granite-speech-5.0-470m-turboctc-F16.gguf",
+          "size_bytes": 947824480
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "granite-speech-5.0-470m-turboctc-Q8_0.gguf",
+          "size_bytes": 505606496
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "granite-speech-5.0-470m-turboctc-Q6_K.gguf",
+          "size_bytes": 391836000
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "granite-speech-5.0-470m-turboctc-Q5_K_M.gguf",
+          "size_bytes": 335737184
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "granite-speech-5.0-470m-turboctc-Q4_K_M.gguf",
+          "size_bytes": 279114080
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "granite-speech-5.0-470m-turboctc-Q4_K_M.gguf",
+        "size_bytes": 279114080
+      }
+    },
+    {
+      "variant": "granite-speech-5.0-470m-turboctc-nc",
+      "display_name": "Granite Speech 5.0 470M TurboCTC NC",
+      "family": "granite_speech5_ctc",
+      "params": 473014752,
+      "published_repo": "handy-computer/granite-speech-5.0-470m-turboctc-nc-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "granite-speech-5.0-470m-turboctc-nc-BF16.gguf",
+          "size_bytes": 948103840
+        },
+        {
+          "quant": "F16",
+          "filename": "granite-speech-5.0-470m-turboctc-nc-F16.gguf",
+          "size_bytes": 948562592
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "granite-speech-5.0-470m-turboctc-nc-Q8_0.gguf",
+          "size_bytes": 505885856
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "granite-speech-5.0-470m-turboctc-nc-Q6_K.gguf",
+          "size_bytes": 392115360
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "granite-speech-5.0-470m-turboctc-nc-Q5_K_M.gguf",
+          "size_bytes": 336016544
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "granite-speech-5.0-470m-turboctc-nc-Q4_K_M.gguf",
+          "size_bytes": 279393440
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "granite-speech-5.0-470m-turboctc-nc-Q4_K_M.gguf",
+        "size_bytes": 279393440
+      }
+    },
+    {
+      "variant": "moonshine-streaming-medium",
+      "display_name": "moonshine-streaming-medium",
+      "family": "moonshine_streaming",
+      "params": 265898113,
+      "published_repo": "handy-computer/moonshine-streaming-medium-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": true,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-streaming-medium-F32.gguf",
+          "size_bytes": 1065204640
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-streaming-medium-F16.gguf",
+          "size_bytes": 533781408
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-streaming-medium-Q8_0.gguf",
+          "size_bytes": 295793568
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-streaming-medium-Q8_0.gguf",
+        "size_bytes": 295793568
+      }
+    },
+    {
+      "variant": "whisper-small",
+      "display_name": "whisper-small",
+      "family": "whisper",
+      "params": 241751392,
+      "published_repo": "handy-computer/whisper-small-gguf",
+      "languages": [
+        "af",
+        "am",
+        "ar",
+        "as",
+        "az",
+        "ba",
+        "be",
+        "bg",
+        "bn",
+        "bo",
+        "br",
+        "bs",
+        "ca",
+        "cs",
+        "cy",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "eu",
+        "fa",
+        "fi",
+        "fo",
+        "fr",
+        "gl",
+        "gu",
+        "haw",
+        "ha",
+        "he",
+        "hi",
+        "hr",
+        "ht",
+        "hu",
+        "hy",
+        "id",
+        "is",
+        "it",
+        "ja",
+        "jw",
+        "ka",
+        "kk",
+        "km",
+        "kn",
+        "ko",
+        "la",
+        "lb",
+        "ln",
+        "lo",
+        "lt",
+        "lv",
+        "mg",
+        "mi",
+        "mk",
+        "ml",
+        "mn",
+        "mr",
+        "ms",
+        "mt",
+        "my",
+        "ne",
+        "nl",
+        "nn",
+        "no",
+        "oc",
+        "pa",
+        "pl",
+        "ps",
+        "pt",
+        "ro",
+        "ru",
+        "sa",
+        "sd",
+        "si",
+        "sk",
+        "sl",
+        "sn",
+        "so",
+        "sq",
+        "sr",
+        "su",
+        "sv",
+        "sw",
+        "ta",
+        "te",
+        "tg",
+        "th",
+        "tk",
+        "tl",
+        "tr",
+        "tt",
+        "uk",
+        "ur",
+        "uz",
+        "vi",
+        "yi",
+        "yo",
+        "zh"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "whisper-small-F32.gguf",
+          "size_bytes": 968914848
+        },
+        {
+          "quant": "F16",
+          "filename": "whisper-small-F16.gguf",
+          "size_bytes": 492888480
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "whisper-small-Q8_0.gguf",
+          "size_bytes": 269751136
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "whisper-small-Q6_K.gguf",
+          "size_bytes": 212107328
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "whisper-small-Q5_K_M.gguf",
+          "size_bytes": 193749056
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "whisper-small-Q4_K_M.gguf",
+          "size_bytes": 171630656
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "whisper-small-Q4_K_M.gguf",
+        "size_bytes": 171630656
+      }
+    },
+    {
+      "variant": "whisper-small.en",
+      "display_name": "whisper-small.en",
+      "family": "whisper",
+      "params": 241750624,
+      "published_repo": "handy-computer/whisper-small.en-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "whisper-small.en-F32.gguf",
+          "size_bytes": 968835616
+        },
+        {
+          "quant": "F16",
+          "filename": "whisper-small.en-F16.gguf",
+          "size_bytes": 492810784
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "whisper-small.en-Q8_0.gguf",
+          "size_bytes": 269674144
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "whisper-small.en-Q6_K.gguf",
+          "size_bytes": 212030528
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "whisper-small.en-Q5_K_M.gguf",
+          "size_bytes": 193672256
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "whisper-small.en-Q4_K_M.gguf",
+          "size_bytes": 171553856
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "whisper-small.en-Q4_K_M.gguf",
+        "size_bytes": 171553856
+      }
+    },
+    {
+      "variant": "gigaam-v4-e2e-rnnt",
+      "display_name": "GigaAM v4 E2E-RNN-T",
+      "family": "gigaam",
+      "params": 239090433,
+      "published_repo": "handy-computer/gigaam-v4-e2e-rnnt-gguf",
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": false
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "gigaam-v4-e2e-rnnt-F32.gguf",
+          "size_bytes": 956411456
+        },
+        {
+          "quant": "F16",
+          "filename": "gigaam-v4-e2e-rnnt-F16.gguf",
+          "size_bytes": 478906688
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "gigaam-v4-e2e-rnnt-Q8_0.gguf",
+          "size_bytes": 255076352
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "gigaam-v4-e2e-rnnt-Q6_K.gguf",
+          "size_bytes": 198385536
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "gigaam-v4-e2e-rnnt-Q5_K_M.gguf",
+          "size_bytes": 171524096
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "gigaam-v4-e2e-rnnt-Q4_K_M.gguf",
+          "size_bytes": 143673344
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "gigaam-v4-e2e-rnnt-Q4_K_M.gguf",
+        "size_bytes": 143673344
+      }
+    },
+    {
+      "variant": "sensevoice-small",
+      "display_name": "sensevoice-small",
+      "family": "sensevoice",
+      "params": 234000287,
+      "published_repo": "handy-computer/SenseVoiceSmall-gguf",
+      "languages": [
+        "zh",
+        "yue",
+        "en",
+        "ja",
+        "ko"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": true,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "SenseVoiceSmall-F32.gguf",
+          "size_bytes": 936617824
+        },
+        {
+          "quant": "F16",
+          "filename": "SenseVoiceSmall-F16.gguf",
+          "size_bytes": 470412128
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "SenseVoiceSmall-Q8_0.gguf",
+          "size_bytes": 252684608
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "SenseVoiceSmall-Q6_K.gguf",
+          "size_bytes": 196438336
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "SenseVoiceSmall-Q5_K_M.gguf",
+          "size_bytes": 172474880
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "SenseVoiceSmall-Q4_K_M.gguf",
+          "size_bytes": 145738304
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "SenseVoiceSmall-Q4_K_M.gguf",
+        "size_bytes": 145738304
+      }
+    },
+    {
+      "variant": "gigaam-v3-e2e-rnnt",
+      "display_name": "gigaam-v3-e2e-rnnt",
+      "family": "gigaam",
+      "params": 222518657,
+      "published_repo": "handy-computer/gigaam-v3-e2e-rnnt-gguf",
+      "languages": [
+        "ru"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "gigaam-v3-e2e-rnnt-F32.gguf",
+          "size_bytes": 890138592
+        },
+        {
+          "quant": "F16",
+          "filename": "gigaam-v3-e2e-rnnt-F16.gguf",
+          "size_bytes": 452381408
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "gigaam-v3-e2e-rnnt-Q8_0.gguf",
+          "size_bytes": 273724832
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "gigaam-v3-e2e-rnnt-Q6_K.gguf",
+          "size_bytes": 227953952
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "gigaam-v3-e2e-rnnt-Q5_K_M.gguf",
+          "size_bytes": 206392736
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "gigaam-v3-e2e-rnnt-Q4_K_M.gguf",
+          "size_bytes": 183948704
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "gigaam-v3-e2e-rnnt-Q4_K_M.gguf",
+        "size_bytes": 183948704
+      }
+    },
+    {
+      "variant": "gigaam-v3-rnnt",
+      "display_name": "gigaam-v3-rnnt",
+      "family": "gigaam",
+      "params": 221883426,
+      "published_repo": "handy-computer/gigaam-v3-rnnt-gguf",
+      "languages": [
+        "ru"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "gigaam-v3-rnnt-F32.gguf",
+          "size_bytes": 887573536
+        },
+        {
+          "quant": "F16",
+          "filename": "gigaam-v3-rnnt-F16.gguf",
+          "size_bytes": 451084832
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "gigaam-v3-rnnt-Q8_0.gguf",
+          "size_bytes": 273022880
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "gigaam-v3-rnnt-Q6_K.gguf",
+          "size_bytes": 227252000
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "gigaam-v3-rnnt-Q5_K_M.gguf",
+          "size_bytes": 205690784
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "gigaam-v3-rnnt-Q4_K_M.gguf",
+          "size_bytes": 183246752
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "gigaam-v3-rnnt-Q4_K_M.gguf",
+        "size_bytes": 183246752
+      }
+    },
+    {
+      "variant": "gigaam-v3-e2e-ctc",
+      "display_name": "gigaam-v3-e2e-ctc",
+      "family": "gigaam",
+      "params": 220889985,
+      "published_repo": "handy-computer/gigaam-v3-e2e-ctc-gguf",
+      "languages": [
+        "ru"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "gigaam-v3-e2e-ctc-F32.gguf",
+          "size_bytes": 883603552
+        },
+        {
+          "quant": "F16",
+          "filename": "gigaam-v3-e2e-ctc-F16.gguf",
+          "size_bytes": 449098336
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "gigaam-v3-e2e-ctc-Q8_0.gguf",
+          "size_bytes": 272151136
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "gigaam-v3-e2e-ctc-Q6_K.gguf",
+          "size_bytes": 226439776
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "gigaam-v3-e2e-ctc-Q5_K_M.gguf",
+          "size_bytes": 204911200
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "gigaam-v3-e2e-ctc-Q4_K_M.gguf",
+          "size_bytes": 182497888
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "gigaam-v3-e2e-ctc-Q4_K_M.gguf",
+        "size_bytes": 182497888
+      }
+    },
+    {
+      "variant": "gigaam-v3-ctc",
+      "display_name": "gigaam-v3-ctc",
+      "family": "gigaam",
+      "params": 220718498,
+      "published_repo": "handy-computer/gigaam-v3-ctc-gguf",
+      "languages": [
+        "ru"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "gigaam-v3-ctc-F32.gguf",
+          "size_bytes": 882913216
+        },
+        {
+          "quant": "F16",
+          "filename": "gigaam-v3-ctc-F16.gguf",
+          "size_bytes": 448750528
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "gigaam-v3-ctc-Q8_0.gguf",
+          "size_bytes": 271803328
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "gigaam-v3-ctc-Q6_K.gguf",
+          "size_bytes": 226091968
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "gigaam-v3-ctc-Q5_K_M.gguf",
+          "size_bytes": 204563392
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "gigaam-v3-ctc-Q4_K_M.gguf",
+          "size_bytes": 182150080
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "gigaam-v3-ctc-Q4_K_M.gguf",
+        "size_bytes": 182150080
+      }
+    },
+    {
+      "variant": "canary-180m-flash",
+      "display_name": "canary-180m-flash",
+      "family": "canary",
+      "params": 189083776,
+      "published_repo": "handy-computer/canary-180m-flash-gguf",
+      "languages": [
+        "en",
+        "de",
+        "es",
+        "fr"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "canary-180m-flash-F32.gguf",
+          "size_bytes": 756498208
+        },
+        {
+          "quant": "F16",
+          "filename": "canary-180m-flash-F16.gguf",
+          "size_bytes": 381632288
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "canary-180m-flash-Q8_0.gguf",
+          "size_bytes": 218447648
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "canary-180m-flash-Q6_K.gguf",
+          "size_bytes": 176291616
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "canary-180m-flash-Q5_K_M.gguf",
+          "size_bytes": 158704416
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "canary-180m-flash-Q4_K_M.gguf",
+          "size_bytes": 139223840
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "canary-180m-flash-Q4_K_M.gguf",
+        "size_bytes": 139223840
+      }
+    },
+    {
+      "variant": "moonshine-streaming-small",
+      "display_name": "moonshine-streaming-small",
+      "family": "moonshine_streaming",
+      "params": 140135225,
+      "published_repo": "handy-computer/moonshine-streaming-small-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": true,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-streaming-small-F32.gguf",
+          "size_bytes": 562146912
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-streaming-small-F16.gguf",
+          "size_bytes": 282092128
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-streaming-small-Q8_0.gguf",
+          "size_bytes": 198506848
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-streaming-small-Q8_0.gguf",
+        "size_bytes": 198506848
+      }
+    },
+    {
+      "variant": "diar_streaming_sortformer_4spk-v2.1",
+      "display_name": "diar_streaming_sortformer_4spk-v2.1",
+      "family": "sortformer",
+      "params": 117711368,
+      "published_repo": "handy-computer/diar_streaming_sortformer_4spk-v2.1-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": false,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": true,
+        "diarize": true,
+        "batching": false
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "diar_streaming_sortformer_4spk-v2.1-F32.gguf",
+          "size_bytes": 470910560
+        },
+        {
+          "quant": "F16",
+          "filename": "diar_streaming_sortformer_4spk-v2.1-F16.gguf",
+          "size_bytes": 236606560
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "diar_streaming_sortformer_4spk-v2.1-Q8_0.gguf",
+          "size_bytes": 139310336
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "diar_streaming_sortformer_4spk-v2.1-Q8_0.gguf",
+        "size_bytes": 139310336
+      }
+    },
+    {
+      "variant": "parakeet-tdt_ctc-110m",
+      "display_name": "parakeet-tdt_ctc-110m",
+      "family": "parakeet",
+      "params": 114113670,
+      "published_repo": "handy-computer/parakeet-tdt_ctc-110m-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "parakeet-tdt_ctc-110m-F32.gguf",
+          "size_bytes": 456524064
+        },
+        {
+          "quant": "F16",
+          "filename": "parakeet-tdt_ctc-110m-F16.gguf",
+          "size_bytes": 229334560
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "parakeet-tdt_ctc-110m-Q8_0.gguf",
+          "size_bytes": 135373280
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "parakeet-tdt_ctc-110m-Q6_K.gguf",
+          "size_bytes": 112311264
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "parakeet-tdt_ctc-110m-Q5_K_M.gguf",
+          "size_bytes": 101335520
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "parakeet-tdt_ctc-110m-Q4_K_M.gguf",
+          "size_bytes": 89989600
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "parakeet-tdt_ctc-110m-Q4_K_M.gguf",
+        "size_bytes": 89989600
+      }
+    },
+    {
+      "variant": "medasr",
+      "display_name": "medasr",
+      "family": "medasr",
+      "params": 105316112,
+      "published_repo": "handy-computer/medasr-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "medasr-F32.gguf",
+          "size_bytes": 421301440
+        },
+        {
+          "quant": "F16",
+          "filename": "medasr-F16.gguf",
+          "size_bytes": 211455168
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "medasr-Q8_0.gguf",
+          "size_bytes": 127712448
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "medasr-Q6_K.gguf",
+          "size_bytes": 106094784
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "medasr-Q5_K_M.gguf",
+          "size_bytes": 94239936
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "medasr-Q4_K_M.gguf",
+          "size_bytes": 83082432
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "medasr-Q4_K_M.gguf",
+        "size_bytes": 83082432
+      }
+    },
+    {
+      "variant": "Nemotron-3-Diarization",
+      "display_name": "Nemotron 3 Diarization",
+      "family": "nemotron3_diar",
+      "params": 99259800,
+      "published_repo": "handy-computer/Nemotron-3-Diarization-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": false,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": true,
+        "diarize": true,
+        "batching": false
+      },
+      "files": [
+        {
+          "quant": "BF16",
+          "filename": "Nemotron-3-Diarization-BF16.gguf",
+          "size_bytes": 198937312
+        },
+        {
+          "quant": "F16",
+          "filename": "Nemotron-3-Diarization-F16.gguf",
+          "size_bytes": 200706784
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "Nemotron-3-Diarization-Q8_0.gguf",
+          "size_bytes": 108664384
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "Nemotron-3-Diarization-Q8_0.gguf",
+        "size_bytes": 108664384
+      }
+    },
+    {
+      "variant": "whisper-base",
+      "display_name": "whisper-base",
+      "family": "whisper",
+      "params": 72610400,
+      "published_repo": "handy-computer/whisper-base-gguf",
+      "languages": [
+        "af",
+        "am",
+        "ar",
+        "as",
+        "az",
+        "ba",
+        "be",
+        "bg",
+        "bn",
+        "bo",
+        "br",
+        "bs",
+        "ca",
+        "cs",
+        "cy",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "eu",
+        "fa",
+        "fi",
+        "fo",
+        "fr",
+        "gl",
+        "gu",
+        "haw",
+        "ha",
+        "he",
+        "hi",
+        "hr",
+        "ht",
+        "hu",
+        "hy",
+        "id",
+        "is",
+        "it",
+        "ja",
+        "jw",
+        "ka",
+        "kk",
+        "km",
+        "kn",
+        "ko",
+        "la",
+        "lb",
+        "ln",
+        "lo",
+        "lt",
+        "lv",
+        "mg",
+        "mi",
+        "mk",
+        "ml",
+        "mn",
+        "mr",
+        "ms",
+        "mt",
+        "my",
+        "ne",
+        "nl",
+        "nn",
+        "no",
+        "oc",
+        "pa",
+        "pl",
+        "ps",
+        "pt",
+        "ro",
+        "ru",
+        "sa",
+        "sd",
+        "si",
+        "sk",
+        "sl",
+        "sn",
+        "so",
+        "sq",
+        "sr",
+        "su",
+        "sv",
+        "sw",
+        "ta",
+        "te",
+        "tg",
+        "th",
+        "tk",
+        "tl",
+        "tr",
+        "tt",
+        "uk",
+        "ur",
+        "uz",
+        "vi",
+        "yi",
+        "yo",
+        "zh"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "whisper-base-F32.gguf",
+          "size_bytes": 292335904
+        },
+        {
+          "quant": "F16",
+          "filename": "whisper-base-F16.gguf",
+          "size_bytes": 151145760
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "whisper-base-Q8_0.gguf",
+          "size_bytes": 84962880
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "whisper-base-Q6_K.gguf",
+          "size_bytes": 67865664
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "whisper-base-Q5_K_M.gguf",
+          "size_bytes": 63786048
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "whisper-base-Q4_K_M.gguf",
+          "size_bytes": 58870848
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "whisper-base-Q4_K_M.gguf",
+        "size_bytes": 58870848
+      }
+    },
+    {
+      "variant": "whisper-base.en",
+      "display_name": "whisper-base.en",
+      "family": "whisper",
+      "params": 72609888,
+      "published_repo": "handy-computer/whisper-base.en-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "whisper-base.en-F32.gguf",
+          "size_bytes": 292257728
+        },
+        {
+          "quant": "F16",
+          "filename": "whisper-base.en-F16.gguf",
+          "size_bytes": 151068608
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "whisper-base.en-Q8_0.gguf",
+          "size_bytes": 84886208
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "whisper-base.en-Q6_K.gguf",
+          "size_bytes": 67789088
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "whisper-base.en-Q5_K_M.gguf",
+          "size_bytes": 63709472
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "whisper-base.en-Q4_K_M.gguf",
+          "size_bytes": 58794272
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "whisper-base.en-Q4_K_M.gguf",
+        "size_bytes": 58794272
+      }
+    },
+    {
+      "variant": "moonshine-base",
+      "display_name": "moonshine-base",
+      "family": "moonshine",
+      "params": 61513920,
+      "published_repo": "handy-computer/moonshine-base-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-base-F32.gguf",
+          "size_bytes": 247657088
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-base-F16.gguf",
+          "size_bytes": 131789440
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-base-Q8_0.gguf",
+          "size_bytes": 77476480
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-base-Q8_0.gguf",
+        "size_bytes": 77476480
+      }
+    },
+    {
+      "variant": "moonshine-base-ar",
+      "display_name": "moonshine-base-ar",
+      "family": "moonshine",
+      "params": 61513920,
+      "published_repo": "handy-computer/moonshine-base-ar-gguf",
+      "languages": [
+        "ar"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-base-ar-F32.gguf",
+          "size_bytes": 247657152
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-base-ar-F16.gguf",
+          "size_bytes": 131789504
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-base-ar-Q8_0.gguf",
+          "size_bytes": 77476544
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-base-ar-Q8_0.gguf",
+        "size_bytes": 77476544
+      }
+    },
+    {
+      "variant": "moonshine-base-ja",
+      "display_name": "moonshine-base-ja",
+      "family": "moonshine",
+      "params": 61513920,
+      "published_repo": "handy-computer/moonshine-base-ja-gguf",
+      "languages": [
+        "ja"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-base-ja-F32.gguf",
+          "size_bytes": 247657152
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-base-ja-F16.gguf",
+          "size_bytes": 131789504
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-base-ja-Q8_0.gguf",
+          "size_bytes": 77476544
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-base-ja-Q8_0.gguf",
+        "size_bytes": 77476544
+      }
+    },
+    {
+      "variant": "moonshine-base-ko",
+      "display_name": "moonshine-base-ko",
+      "family": "moonshine",
+      "params": 61513920,
+      "published_repo": "handy-computer/moonshine-base-ko-gguf",
+      "languages": [
+        "ko"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-base-ko-F32.gguf",
+          "size_bytes": 247657152
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-base-ko-F16.gguf",
+          "size_bytes": 131789504
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-base-ko-Q8_0.gguf",
+          "size_bytes": 77476544
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-base-ko-Q8_0.gguf",
+        "size_bytes": 77476544
+      }
+    },
+    {
+      "variant": "moonshine-base-uk",
+      "display_name": "moonshine-base-uk",
+      "family": "moonshine",
+      "params": 61513920,
+      "published_repo": "handy-computer/moonshine-base-uk-gguf",
+      "languages": [
+        "uk"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-base-uk-F32.gguf",
+          "size_bytes": 247657152
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-base-uk-F16.gguf",
+          "size_bytes": 131789504
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-base-uk-Q8_0.gguf",
+          "size_bytes": 77476544
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-base-uk-Q8_0.gguf",
+        "size_bytes": 77476544
+      }
+    },
+    {
+      "variant": "moonshine-base-vi",
+      "display_name": "moonshine-base-vi",
+      "family": "moonshine",
+      "params": 61513920,
+      "published_repo": "handy-computer/moonshine-base-vi-gguf",
+      "languages": [
+        "vi"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-base-vi-F32.gguf",
+          "size_bytes": 247657152
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-base-vi-F16.gguf",
+          "size_bytes": 131789504
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-base-vi-Q8_0.gguf",
+          "size_bytes": 77476544
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-base-vi-Q8_0.gguf",
+        "size_bytes": 77476544
+      }
+    },
+    {
+      "variant": "moonshine-base-zh",
+      "display_name": "moonshine-base-zh",
+      "family": "moonshine",
+      "params": 61513920,
+      "published_repo": "handy-computer/moonshine-base-zh-gguf",
+      "languages": [
+        "zh"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-base-zh-F32.gguf",
+          "size_bytes": 247657152
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-base-zh-F16.gguf",
+          "size_bytes": 131789504
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-base-zh-Q8_0.gguf",
+          "size_bytes": 77476544
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-base-zh-Q8_0.gguf",
+        "size_bytes": 77476544
+      }
+    },
+    {
+      "variant": "moonshine-streaming-tiny",
+      "display_name": "moonshine-streaming-tiny",
+      "family": "moonshine_streaming",
+      "params": 44054721,
+      "published_repo": "handy-computer/moonshine-streaming-tiny-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": true,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-streaming-tiny-F32.gguf",
+          "size_bytes": 177817696
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-streaming-tiny-F16.gguf",
+          "size_bytes": 89784416
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-streaming-tiny-Q8_0.gguf",
+          "size_bytes": 50462816
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-streaming-tiny-Q8_0.gguf",
+        "size_bytes": 50462816
+      }
+    },
+    {
+      "variant": "whisper-tiny",
+      "display_name": "whisper-tiny",
+      "family": "whisper",
+      "params": 37777120,
+      "published_repo": "handy-computer/whisper-tiny-gguf",
+      "languages": [
+        "af",
+        "am",
+        "ar",
+        "as",
+        "az",
+        "ba",
+        "be",
+        "bg",
+        "bn",
+        "bo",
+        "br",
+        "bs",
+        "ca",
+        "cs",
+        "cy",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "eu",
+        "fa",
+        "fi",
+        "fo",
+        "fr",
+        "gl",
+        "gu",
+        "haw",
+        "ha",
+        "he",
+        "hi",
+        "hr",
+        "ht",
+        "hu",
+        "hy",
+        "id",
+        "is",
+        "it",
+        "ja",
+        "jw",
+        "ka",
+        "kk",
+        "km",
+        "kn",
+        "ko",
+        "la",
+        "lb",
+        "ln",
+        "lo",
+        "lt",
+        "lv",
+        "mg",
+        "mi",
+        "mk",
+        "ml",
+        "mn",
+        "mr",
+        "ms",
+        "mt",
+        "my",
+        "ne",
+        "nl",
+        "nn",
+        "no",
+        "oc",
+        "pa",
+        "pl",
+        "ps",
+        "pt",
+        "ro",
+        "ru",
+        "sa",
+        "sd",
+        "si",
+        "sk",
+        "sl",
+        "sn",
+        "so",
+        "sq",
+        "sr",
+        "su",
+        "sv",
+        "sw",
+        "ta",
+        "te",
+        "tg",
+        "th",
+        "tk",
+        "tl",
+        "tr",
+        "tt",
+        "uk",
+        "ur",
+        "uz",
+        "vi",
+        "yi",
+        "yo",
+        "zh"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": true,
+        "lang_detect": true,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "whisper-tiny-F32.gguf",
+          "size_bytes": 152997824
+        },
+        {
+          "quant": "F16",
+          "filename": "whisper-tiny-F16.gguf",
+          "size_bytes": 80135360
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "whisper-tiny-Q8_0.gguf",
+          "size_bytes": 45981088
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "whisper-tiny-Q6_K.gguf",
+          "size_bytes": 44838304
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "whisper-tiny-Q5_K_M.gguf",
+          "size_bytes": 44211616
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "whisper-tiny-Q4_K_M.gguf",
+          "size_bytes": 43621792
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "whisper-tiny-Q4_K_M.gguf",
+        "size_bytes": 43621792
+      }
+    },
+    {
+      "variant": "whisper-tiny.en",
+      "display_name": "whisper-tiny.en",
+      "family": "whisper",
+      "params": 37776736,
+      "published_repo": "handy-computer/whisper-tiny.en-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": true,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "whisper-tiny.en-F32.gguf",
+          "size_bytes": 152920160
+        },
+        {
+          "quant": "F16",
+          "filename": "whisper-tiny.en-F16.gguf",
+          "size_bytes": 80058464
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "whisper-tiny.en-Q8_0.gguf",
+          "size_bytes": 45904544
+        },
+        {
+          "quant": "Q6_K",
+          "filename": "whisper-tiny.en-Q6_K.gguf",
+          "size_bytes": 44761760
+        },
+        {
+          "quant": "Q5_K_M",
+          "filename": "whisper-tiny.en-Q5_K_M.gguf",
+          "size_bytes": 44135072
+        },
+        {
+          "quant": "Q4_K_M",
+          "filename": "whisper-tiny.en-Q4_K_M.gguf",
+          "size_bytes": 43545248
+        }
+      ],
+      "pick": {
+        "quant": "Q4_K_M",
+        "filename": "whisper-tiny.en-Q4_K_M.gguf",
+        "size_bytes": 43545248
+      }
+    },
+    {
+      "variant": "moonshine-tiny",
+      "display_name": "moonshine-tiny",
+      "family": "moonshine",
+      "params": 27092736,
+      "published_repo": "handy-computer/moonshine-tiny-gguf",
+      "languages": [
+        "en"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-tiny-F32.gguf",
+          "size_bytes": 109969056
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-tiny-F16.gguf",
+          "size_bytes": 59244192
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-tiny-Q8_0.gguf",
+          "size_bytes": 35466912
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-tiny-Q8_0.gguf",
+        "size_bytes": 35466912
+      }
+    },
+    {
+      "variant": "moonshine-tiny-ar",
+      "display_name": "moonshine-tiny-ar",
+      "family": "moonshine",
+      "params": 27092736,
+      "published_repo": "handy-computer/moonshine-tiny-ar-gguf",
+      "languages": [
+        "ar"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-tiny-ar-F32.gguf",
+          "size_bytes": 109969120
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-tiny-ar-F16.gguf",
+          "size_bytes": 59244256
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-tiny-ar-Q8_0.gguf",
+          "size_bytes": 35466976
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-tiny-ar-Q8_0.gguf",
+        "size_bytes": 35466976
+      }
+    },
+    {
+      "variant": "moonshine-tiny-ja",
+      "display_name": "moonshine-tiny-ja",
+      "family": "moonshine",
+      "params": 27092736,
+      "published_repo": "handy-computer/moonshine-tiny-ja-gguf",
+      "languages": [
+        "ja"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-tiny-ja-F32.gguf",
+          "size_bytes": 109969120
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-tiny-ja-F16.gguf",
+          "size_bytes": 59244256
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-tiny-ja-Q8_0.gguf",
+          "size_bytes": 35466976
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-tiny-ja-Q8_0.gguf",
+        "size_bytes": 35466976
+      }
+    },
+    {
+      "variant": "moonshine-tiny-ko",
+      "display_name": "moonshine-tiny-ko",
+      "family": "moonshine",
+      "params": 27092736,
+      "published_repo": "handy-computer/moonshine-tiny-ko-gguf",
+      "languages": [
+        "ko"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-tiny-ko-F32.gguf",
+          "size_bytes": 109969120
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-tiny-ko-F16.gguf",
+          "size_bytes": 59244256
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-tiny-ko-Q8_0.gguf",
+          "size_bytes": 35466976
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-tiny-ko-Q8_0.gguf",
+        "size_bytes": 35466976
+      }
+    },
+    {
+      "variant": "moonshine-tiny-uk",
+      "display_name": "moonshine-tiny-uk",
+      "family": "moonshine",
+      "params": 27092736,
+      "published_repo": "handy-computer/moonshine-tiny-uk-gguf",
+      "languages": [
+        "uk"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-tiny-uk-F32.gguf",
+          "size_bytes": 109969120
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-tiny-uk-F16.gguf",
+          "size_bytes": 59244256
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-tiny-uk-Q8_0.gguf",
+          "size_bytes": 35466976
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-tiny-uk-Q8_0.gguf",
+        "size_bytes": 35466976
+      }
+    },
+    {
+      "variant": "moonshine-tiny-vi",
+      "display_name": "moonshine-tiny-vi",
+      "family": "moonshine",
+      "params": 27092736,
+      "published_repo": "handy-computer/moonshine-tiny-vi-gguf",
+      "languages": [
+        "vi"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-tiny-vi-F32.gguf",
+          "size_bytes": 109969120
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-tiny-vi-F16.gguf",
+          "size_bytes": 59244256
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-tiny-vi-Q8_0.gguf",
+          "size_bytes": 35466976
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-tiny-vi-Q8_0.gguf",
+        "size_bytes": 35466976
+      }
+    },
+    {
+      "variant": "moonshine-tiny-zh",
+      "display_name": "moonshine-tiny-zh",
+      "family": "moonshine",
+      "params": 27092736,
+      "published_repo": "handy-computer/moonshine-tiny-zh-gguf",
+      "languages": [
+        "zh"
+      ],
+      "capabilities": {
+        "transcribe": true,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": true
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "moonshine-tiny-zh-F32.gguf",
+          "size_bytes": 109969120
+        },
+        {
+          "quant": "F16",
+          "filename": "moonshine-tiny-zh-F16.gguf",
+          "size_bytes": 59244256
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "moonshine-tiny-zh-Q8_0.gguf",
+          "size_bytes": 35466976
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "moonshine-tiny-zh-Q8_0.gguf",
+        "size_bytes": 35466976
+      }
+    },
+    {
+      "variant": "sava",
+      "display_name": "SAVA",
+      "family": "sava",
+      "params": 25521558,
+      "published_repo": "handy-computer/sava-gguf",
+      "languages": [],
+      "capabilities": {
+        "transcribe": false,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": true,
+        "diarize": false,
+        "batching": false
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "sava-F32.gguf",
+          "size_bytes": 102841856
+        },
+        {
+          "quant": "F16",
+          "filename": "sava-F16.gguf",
+          "size_bytes": 51863008
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "sava-Q8_0.gguf",
+          "size_bytes": 28459168
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "sava-Q8_0.gguf",
+        "size_bytes": 28459168
+      }
+    },
+    {
+      "variant": "lang-id-voxlingua107-ecapa",
+      "display_name": "VoxLingua107 ECAPA-TDNN",
+      "family": "ecapa_tdnn",
+      "params": 21244679,
+      "published_repo": "handy-computer/lang-id-voxlingua107-ecapa-gguf",
+      "languages": [
+        "ab",
+        "af",
+        "am",
+        "ar",
+        "as",
+        "az",
+        "ba",
+        "be",
+        "bg",
+        "bn",
+        "bo",
+        "br",
+        "bs",
+        "ca",
+        "ceb",
+        "cs",
+        "cy",
+        "da",
+        "de",
+        "el",
+        "en",
+        "eo",
+        "es",
+        "et",
+        "eu",
+        "fa",
+        "fi",
+        "fo",
+        "fr",
+        "gl",
+        "gn",
+        "gu",
+        "gv",
+        "ha",
+        "haw",
+        "hi",
+        "hr",
+        "ht",
+        "hu",
+        "hy",
+        "ia",
+        "id",
+        "is",
+        "it",
+        "iw",
+        "ja",
+        "jw",
+        "ka",
+        "kk",
+        "km",
+        "kn",
+        "ko",
+        "la",
+        "lb",
+        "ln",
+        "lo",
+        "lt",
+        "lv",
+        "mg",
+        "mi",
+        "mk",
+        "ml",
+        "mn",
+        "mr",
+        "ms",
+        "mt",
+        "my",
+        "ne",
+        "nl",
+        "nn",
+        "no",
+        "oc",
+        "pa",
+        "pl",
+        "ps",
+        "pt",
+        "ro",
+        "ru",
+        "sa",
+        "sco",
+        "sd",
+        "si",
+        "sk",
+        "sl",
+        "sn",
+        "so",
+        "sq",
+        "sr",
+        "su",
+        "sv",
+        "sw",
+        "ta",
+        "te",
+        "tg",
+        "th",
+        "tk",
+        "tl",
+        "tr",
+        "tt",
+        "uk",
+        "ur",
+        "uz",
+        "vi",
+        "war",
+        "yi",
+        "yo",
+        "zh"
+      ],
+      "capabilities": {
+        "transcribe": false,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": false
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "lang-id-voxlingua107-ecapa-F32.gguf",
+          "size_bytes": 84993184
+        },
+        {
+          "quant": "F16",
+          "filename": "lang-id-voxlingua107-ecapa-F16.gguf",
+          "size_bytes": 45299872
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "lang-id-voxlingua107-ecapa-Q8_0.gguf",
+          "size_bytes": 26693632
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "lang-id-voxlingua107-ecapa-Q8_0.gguf",
+        "size_bytes": 26693632
+      }
+    },
+    {
+      "variant": "smart-turn-v3.2",
+      "display_name": "Smart Turn v3.2",
+      "family": "smart_turn",
+      "params": 8000386,
+      "published_repo": "handy-computer/smart-turn-v3.2-gguf",
+      "languages": [
+        "ar",
+        "bn",
+        "zh",
+        "da",
+        "nl",
+        "de",
+        "en",
+        "fi",
+        "fr",
+        "hi",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "mr",
+        "no",
+        "pl",
+        "pt",
+        "ru",
+        "es",
+        "tr",
+        "uk",
+        "vi"
+      ],
+      "capabilities": {
+        "transcribe": false,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": false,
+        "diarize": false,
+        "batching": false
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "smart-turn-v3.2-F32.gguf",
+          "size_bytes": 32075328
+        },
+        {
+          "quant": "F16",
+          "filename": "smart-turn-v3.2-F16.gguf",
+          "size_bytes": 17493536
+        },
+        {
+          "quant": "Q8_0",
+          "filename": "smart-turn-v3.2-Q8_0.gguf",
+          "size_bytes": 10658336
+        }
+      ],
+      "pick": {
+        "quant": "Q8_0",
+        "filename": "smart-turn-v3.2-Q8_0.gguf",
+        "size_bytes": 10658336
+      }
+    },
+    {
+      "variant": "silero-vad-v6.2",
+      "display_name": "Silero VAD v6.2",
+      "family": "silero_vad",
+      "params": 309633,
+      "published_repo": "handy-computer/silero-vad-v6.2-gguf",
+      "languages": [],
+      "capabilities": {
+        "transcribe": false,
+        "translate": false,
+        "lang_detect": false,
+        "timestamps": false,
+        "streaming": true,
+        "diarize": false,
+        "batching": false
+      },
+      "files": [
+        {
+          "quant": "F32",
+          "filename": "silero-vad-v6.2-F32.gguf",
+          "size_bytes": 1241056
+        }
+      ],
+      "pick": {
+        "quant": "F32",
+        "filename": "silero-vad-v6.2-F32.gguf",
+        "size_bytes": 1241056
+      }
+    }
+  ]
+}

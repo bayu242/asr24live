@@ -1,0 +1,12 @@
+[package]
+name = "asr24live-x11"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Global hotkey grabbing and XTest typing via x11rb (port of Python x11input.py)"
+
+[dependencies]
+x11rb.workspace = true
+x11-keysymdef.workspace = true
+nix.workspace = true

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata for the packaged builds (deb / AppImage).
+     The component id is reverse-DNS; the desktop entry stays
+     `asr24live.desktop` (icon lookup and menu naming) and is pointed at
+     by <launchable>. Validated with `appstreamcli validate` in
+     scripts/build-deb.sh — the only advisory is the missing homepage URL
+     (the project has no public one yet). -->
+<component type="desktop-application">
+  <id>io.github.asr24live.asr24live</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>asr24live</name>
+  <summary>Push-to-talk speech to text with a global hotkey</summary>
+
+  <developer id="io.github.asr24live">
+    <name>asr24live contributors</name>
+  </developer>
+
+  <description>
+    <p>
+      On-device speech to text: press the global hotkey, talk, and the
+      transcript is typed into whatever input field has focus. Everything
+      (GUI, tray, hotkey service and the overlay HUD) runs in one process;
+      nothing outlives the app.
+    </p>
+    <ul>
+      <li>Home screen with live daemon status and recent transcripts</li>
+      <li>Settings for hotkey, microphone, model and language</li>
+      <li>Model library with resumable GGUF downloads (speech-to-text models only)</li>
+      <li>Click-through overlay HUD at the top right of the screen</li>
+      <li>Tray icon: open, start/stop the service, quit</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">asr24live.desktop</launchable>
+  <provides>
+    <binary>asr24live</binary>
+  </provides>
+
+  <categories>
+    <category>AudioVideo</category>
+    <category>Recorder</category>
+  </categories>
+
+  <keywords>
+    <keyword>speech</keyword>
+    <keyword>transcribe</keyword>
+    <keyword>dictation</keyword>
+    <keyword>asr</keyword>
+    <keyword>whisper</keyword>
+  </keywords>
+
+  <releases>
+    <release version="0.1.0" date="2026-12-12"/>
+  </releases>
+
+  <content_rating type="oars-1.1"/>
+</component>

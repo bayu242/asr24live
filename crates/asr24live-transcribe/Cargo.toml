@@ -1,0 +1,16 @@
+[package]
+name = "asr24live-transcribe"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "In-process speech-to-text via transcribe-cpp (port of Python run_transcribe)"
+
+[dependencies]
+# Plan pin (v0.5.2). default-features = false → CPU-only build, no Metal on
+# Linux (the safe crate's features are the only control surface for sys).
+transcribe-cpp = { version = "0.5.2", default-features = false }
+
+[dev-dependencies]
+hound = "3"
+tempfile.workspace = true

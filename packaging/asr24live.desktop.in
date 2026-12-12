@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=asr24live
+GenericName=Speech to text
+Comment=Push-to-talk speech to text with a global hotkey
+Exec="@ASR@"
+Icon=asr24live
+Terminal=false
+Categories=AudioVideo;Recorder;
+Keywords=speech;transcribe;asr;asr24live;voice;whisper;dictation;
+StartupNotify=true
