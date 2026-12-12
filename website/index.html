@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>asr24live — local speech-to-text for Linux</title>
 <meta name="description" content="Push-to-talk dictation for Linux that runs entirely on your machine. Press the hotkey, speak, and the text is typed into whatever field has focus. No cloud, no account, no upload.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-256.png">
+<script>document.documentElement.classList.add('js');window.setTimeout(function(){if(!window.__revealReady){document.documentElement.classList.remove('js')}},1500)</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="asr24live — local speech-to-text for Linux">
 <meta property="og:description" content="Push-to-talk dictation that runs entirely on your machine. No cloud, no account, no upload.">
@@ -73,21 +75,21 @@
     <article class="feed" id="overview">
 
       <!-- Hero -->
-      <section class="section hero">
-        <h1 class="hero-title">Say it.<br>It’s typed.</h1>
-        <p class="lede">Push-to-talk dictation that runs entirely on your machine. Press the hotkey, speak, and the words land in whatever field has focus — no cloud, no account, no audio leaving the device.</p>
-        <div class="hero-actions">
+      <section class="section hero" data-reveal-group>
+        <h1 class="hero-title" data-reveal>Say it.<br>It’s typed.</h1>
+        <p class="lede" data-reveal>Push-to-talk dictation that runs entirely on your machine. Press the hotkey, speak, and the words land in whatever field has focus — no cloud, no account, no audio leaving the device.</p>
+        <div class="hero-actions" data-reveal>
           <a class="btn btn-primary" href="https://github.com/bayu242/asr24live/releases/latest">Download for Linux</a>
           <a class="btn btn-ghost" href="#features">See how it works</a>
         </div>
-        <div class="hotkey-row">
+        <div class="hotkey-row" data-reveal>
           <span class="chip">Ctrl + Shift + Space</span>
           <span class="hotkey-meta">global hotkey · works in any app</span>
         </div>
       </section>
 
       <!-- App shot -->
-      <section class="section shot-section" aria-label="Application preview">
+      <section class="section shot-section" aria-label="Application preview" data-reveal>
         <div class="shot" aria-hidden="true">
           <div class="hud" aria-hidden="true">
             <span class="dot"></span>
@@ -123,38 +125,38 @@
 
       <!-- Features -->
       <section class="section" id="features">
-        <h2 class="section-title">What you get</h2>
-        <p class="section-sub">Everything runs locally. Nothing is uploaded.</p>
-        <div class="features">
-          <div class="feature">
+        <h2 class="section-title" data-reveal>What you get</h2>
+        <p class="section-sub" data-reveal>Everything runs locally. Nothing is uploaded.</p>
+        <div class="features" data-reveal-group>
+          <div class="feature" data-reveal>
             <span class="num">01</span>
             <div>
               <h3>On-device transcription</h3>
               <p>Whisper-family GGUF models run on your CPU. Audio is transcribed on your machine — no cloud, no account, no upload.</p>
             </div>
           </div>
-          <div class="feature">
+          <div class="feature" data-reveal>
             <span class="num">02</span>
             <div>
               <h3>Push-to-talk anywhere</h3>
               <p>Press the global hotkey once to start and again to stop. The text is typed into whatever field has focus.</p>
             </div>
           </div>
-          <div class="feature">
+          <div class="feature" data-reveal>
             <span class="num">03</span>
             <div>
               <h3>Model library built in</h3>
               <p>Search, download and switch speech-to-text models from inside the app. Interrupted downloads resume automatically.</p>
             </div>
           </div>
-          <div class="feature">
+          <div class="feature" data-reveal>
             <span class="num">04</span>
             <div>
               <h3>Unobtrusive HUD</h3>
               <p>A small click-through pill in the corner shows recording and transcription state without stealing focus.</p>
             </div>
           </div>
-          <div class="feature">
+          <div class="feature" data-reveal>
             <span class="num">05</span>
             <div>
               <h3>Lives in the tray</h3>
@@ -166,24 +168,24 @@
 
       <!-- Models -->
       <section class="section" id="models">
-        <h2 class="section-title">Model library</h2>
-        <p class="section-sub">Download only the model you need. 300 MB to 1.6 GB.</p>
-        <div class="model-list">
-          <div class="model">
+        <h2 class="section-title" data-reveal>Model library</h2>
+        <p class="section-sub" data-reveal>Download only the model you need. 300 MB to 1.6 GB.</p>
+        <div class="model-list" data-reveal-group>
+          <div class="model" data-reveal>
             <div>
               <p class="model-name">whisper-large-v3-turbo.gguf</p>
               <p class="model-meta">1.6 GB · 100 languages · auto language detection</p>
             </div>
             <span class="badge badge-lime">Recommended</span>
           </div>
-          <div class="model">
+          <div class="model" data-reveal>
             <div>
               <p class="model-name">qwen3-asr-1.7b.gguf</p>
               <p class="model-meta">1.1 GB · 30 languages · multilingual</p>
             </div>
             <span class="badge">Multilingual</span>
           </div>
-          <div class="model">
+          <div class="model" data-reveal>
             <div>
               <p class="model-name">parakeet-tdt-0.6b.gguf</p>
               <p class="model-meta">640 MB · English · very fast</p>
@@ -195,9 +197,9 @@
 
       <!-- Install -->
       <section class="section" id="install">
-        <h2 class="section-title">Install in one line</h2>
-        <p class="section-sub">Debian, Ubuntu and Mint — or a single AppImage.</p>
-        <div class="terminal" role="group" aria-label="Install commands">
+        <h2 class="section-title" data-reveal>Install in one line</h2>
+        <p class="section-sub" data-reveal>Debian, Ubuntu and Mint — or a single AppImage.</p>
+        <div class="terminal" role="group" aria-label="Install commands" data-reveal>
           <code><span class="prompt">$</span> sudo apt install ./asr24live_0.1.0_amd64.deb</code>
           <code class="comment"># or run the AppImage — no install, no FUSE needed:</code>
           <code><span class="prompt">$</span> ./asr24live-0.1.0-x86_64.AppImage --appimage-extract-and-run</code>
@@ -210,7 +212,7 @@
       </section>
 
       <!-- Closing -->
-      <section class="section closing">
+      <section class="section closing" data-reveal>
         <h2 class="closing-title">No cloud. No account.<br>Just your voice.</h2>
         <p class="closing-sub">v0.1.0 · MIT · Linux X11 — audio stays on your device.</p>
         <a class="closing-link" href="https://github.com/bayu242/asr24live/releases/latest">Download asr24live ↗</a>
@@ -219,7 +221,7 @@
     </article>
 
     <!-- Download panel for tablet / phone, after the feed -->
-    <section class="mobile-download" aria-label="Download asr24live">
+    <section class="mobile-download" aria-label="Download asr24live" data-reveal>
       <div class="panel">
         <h2 class="panel-title">Get asr24live</h2>
         <p class="panel-sub">Free and open source. Dictation that never leaves your computer.</p>
@@ -253,7 +255,7 @@
   </main>
 
   <!-- Right panel -->
-  <aside class="panel-col">
+  <aside class="panel-col" data-reveal>
     <div class="panel">
       <h2 class="panel-title">Get asr24live</h2>
       <p class="panel-sub">Free and open source. Dictation that never leaves your computer.</p>
@@ -287,5 +289,6 @@
   </aside>
 
 </div>
+<script src="script.js" defer></script>
 </body>
 </html>

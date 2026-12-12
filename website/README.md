@@ -1,7 +1,7 @@
 # asr24live website
 
 Static marketing site for asr24live. No build step, no dependencies — plain
-HTML and CSS.
+HTML, CSS and a small progressive-enhancement script.
 
 ## Preview locally
 
@@ -15,13 +15,28 @@ python3 -m http.server -d website 8000
 | File | Purpose |
 |---|---|
 | `index.html` | The single landing page (hero, app preview, features, models, install, download). |
-| `styles.css` | Design tokens and layout, following `DESIGN-threads.md`. |
+| `styles.css` | Dark theme tokens, layout and motion, based on `DESIGN-threads.md`. |
+| `script.js` | Staggered scroll reveals via IntersectionObserver; disabled for reduced motion. |
 | `assets/` | App icon, reused from the project root. |
 
+The dark theme is the live direction; the light FigCraft frames remain on the
+first page of the prototype for comparison.
+
 The design source is the FigCraft prototype
-`../asr24live-website.figcraft` (Desktop 1440 and Mobile 390 frames).
-Exported reference images live in `../design/website-desktop.png` and
-`../design/website-mobile.png`.
+`../asr24live-website.figcraft` (light frames plus the “🌙 Dark mode” page).
+Exported reference images live in `../design/website-dark-desktop.png` and
+`../design/website-dark-mobile.png`.
+
+The embedded app window and model-library rows intentionally stay in the
+desktop app's light theme — the website is dark, the product preview is not.
+
+## Motion
+
+- Page load / scroll: 16px rise + fade, 450ms, 70ms stagger.
+- HUD: waveform loop 900ms, record-dot pulse 1.6s.
+- Hover: 1px lift, lime glow, chevron slide — 160ms ease-out.
+- Press: scale to 0.97 for 80ms.
+- `prefers-reduced-motion` turns all of it off.
 
 ## Deploying
 
