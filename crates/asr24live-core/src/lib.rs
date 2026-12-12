@@ -4,7 +4,8 @@
 //!
 //! Compatibility contract: file formats are **byte-identical** to what the
 //! Python app writes (`config.json`, `state.json`, `daemon.pid`), and
-//! `transcripts.log` gains a duration field while old lines still parse.
+//! `transcripts.log` gains a duration field while old lines still parse
+//! (the log keeps only the newest `MAX_TRANSCRIPTS` entries).
 
 pub mod config;
 pub mod notify;
@@ -22,7 +23,7 @@ pub use notify::{notify, notify_always};
 pub use pid::{cleanup_pidfile, current_pid, pid_alive, read_pidfile, write_pidfile, PidInfo};
 pub use state::{read_state, set_state, DaemonState};
 pub use transcript::{
-    log_transcript, parse_line, read_transcripts, recent_transcripts, Transcript,
+    log_transcript, parse_line, read_transcripts, recent_transcripts, Transcript, MAX_TRANSCRIPTS,
 };
 
 /// Audio constants (ported unchanged from `core.py`).

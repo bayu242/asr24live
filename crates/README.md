@@ -35,7 +35,7 @@ that app produced, so existing installs keep working.
 | `paths` | XDG locations: `~/.config/asr24live/config.json`, `~/.local/state/asr24live/…`, `~/.local/share/asr24live/models/` |
 | `pid` | `daemon.pid` (hotkey + pid), `pid_alive`, cleanup — drives the status pill and tray label |
 | `state` | `state.json`, the live recording/transcribing state the overlay HUD polls |
-| `transcript` | `transcripts.log` append/parse (`ts [lang] duration text`), `recent_transcripts` for Home |
+| `transcript` | `transcripts.log` append/parse (`ts [lang] duration text`), capped at the newest 20 lines, `recent_transcripts` for Home |
 | `notify` | desktop notifications over D-Bus (`notify` / `notify_always`), no `notify-send` |
 | `pyjson` | Python-compatible JSON formatting (config diffs stay clean) |
 

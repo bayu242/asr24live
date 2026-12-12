@@ -1,4 +1,5 @@
-//! `transcripts.log` — one line per transcription.
+//! `transcripts.log` — one line per transcription, capped at
+//! [`MAX_TRANSCRIPTS`] entries (older lines are dropped on write).
 //!
 //! Format gains a duration field in Phase 1 of the migration:
 //!
@@ -13,6 +14,10 @@ use std::path::Path;
 
 use crate::paths;
 
+/// Maximum transcript lines kept in `transcripts.log`; the oldest lines are
+/// dropped when a new transcription would exceed it.
+pub const MAX_TRANSCRIPTS: usize = 20;
+
 /// One parsed log line.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Transcript {
@@ -26,7 +31,8 @@ pub struct Transcript {
     pub text: String,
 }
 
-/// Append a transcript line with duration (creates state dir as needed).
+/// Append a transcript line with duration (creates state dir as needed),
+/// keeping at most [`MAX_TRANSCRIPTS`] lines in the file.
 ///
 /// Mirrors Python `log_transcript` plus the new `{duration:.1}s` field:
 /// text is whitespace-flattened, empty text becomes `(no speech detected)`.
@@ -53,14 +59,27 @@ pub fn log_transcript_to(
     }
     let flat = flatten(text);
     let lang = lang.filter(|l| !l.is_empty()).unwrap_or("?");
-    let line = format!("{ts} [{lang}] {duration_secs:.1}s {flat}\n");
-    if let Ok(mut f) = std::fs::OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(path)
-    {
-        let _ = f.write_all(line.as_bytes());
+    let line = format!("{ts} [{lang}] {duration_secs:.1}s {flat}");
+
+    let existing = std::fs::read_to_string(path).unwrap_or_default();
+    let mut lines: Vec<&str> = existing.lines().collect();
+    if lines.len() < MAX_TRANSCRIPTS {
+        // Room for one more line — plain append.
+        if let Ok(mut f) = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(path)
+        {
+            let _ = writeln!(f, "{line}");
+        }
+        return;
     }
+    // Cap reached: drop the oldest lines (raw lines, garbage included) so
+    // exactly MAX_TRANSCRIPTS remain after the new one, then rewrite.
+    let drop = lines.len() + 1 - MAX_TRANSCRIPTS;
+    lines.drain(..drop);
+    lines.push(&line);
+    let _ = std::fs::write(path, format!("{}\n", lines.join("\n")));
 }
 
 /// Local time, Python `time.strftime("%Y-%m-%dT%H:%M:%S")` equivalent.
@@ -172,6 +191,54 @@ mod tests {
             text,
             "2026-12-08T10:00:00 [en] 0.9s one\n2026-12-08T10:00:05 [?] 2.0s two\n"
         );
+    }
+
+    #[test]
+    fn cap_keeps_at_most_20_newest_lines() {
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join("transcripts.log");
+        for i in 0..25 {
+            log_transcript_to(
+                &p,
+                &format!("line {i}"),
+                Some("en"),
+                1.0,
+                &format!("2026-12-08T10:00:{i:02}"),
+            );
+        }
+        let text = std::fs::read_to_string(&p).unwrap();
+        let lines: Vec<&str> = text.lines().collect();
+        assert_eq!(lines.len(), MAX_TRANSCRIPTS);
+        // The oldest entries (0..=4) were dropped; the newest survived.
+        assert!(lines.first().unwrap().contains("line 5"));
+        assert!(lines.last().unwrap().contains("line 24"));
+        assert!(!text.contains("line 4\n") && !text.contains("line 0"));
+        // Every kept line is still a parseable transcript.
+        assert_eq!(
+            lines.iter().filter_map(|l| parse_line(l)).count(),
+            MAX_TRANSCRIPTS
+        );
+    }
+
+    #[test]
+    fn cap_rewrites_a_preexisting_oversized_file_including_garbage() {
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join("transcripts.log");
+        // 30 raw lines (29 valid + 1 garbage) — over the cap before we write.
+        let mut seeded = String::new();
+        for i in 0..29 {
+            seeded.push_str(&format!("2026-12-08T09:00:{i:02} [en] 1.0s old {i}\n"));
+        }
+        seeded.push_str("garbage line\n");
+        std::fs::write(&p, seeded).unwrap();
+
+        log_transcript_to(&p, "fresh", Some("id"), 0.9, "2026-12-08T10:00:00");
+        let text = std::fs::read_to_string(&p).unwrap();
+        let lines: Vec<&str> = text.lines().collect();
+        assert_eq!(lines.len(), MAX_TRANSCRIPTS);
+        // Raw lines were trimmed (the garbage counted too), newest is last.
+        assert!(lines.last().unwrap().contains("fresh"));
+        assert!(lines.first().unwrap().contains("old 11"));
     }
 
     #[test]
