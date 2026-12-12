@@ -238,12 +238,13 @@ impl<C: Connection> Daemon<'_, C> {
         };
 
         let text = outcome.text;
-        asr24live_core::log_transcript(&text, outcome.lang.as_deref(), duration);
+        let lang = logged_lang(outcome.lang.as_deref(), self.settings.language.as_deref());
+        asr24live_core::log_transcript(&text, lang, duration);
         log_line(&format!(
             "transcribed {duration:.1}s -> {:.1}s [{}] {}",
             outcome.took,
             // Python f-string: `None` prints as the word "None".
-            outcome.lang.as_deref().unwrap_or("None"),
+            lang.unwrap_or("None"),
             flat(&text).chars().take(120).collect::<String>()
         ));
 
@@ -339,4 +340,39 @@ fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
 /// Python `' '.join(text.split())` — collapse all whitespace runs.
 fn flat(text: &str) -> String {
     text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// What the logs record as the transcript's language: the model's
+/// detection when it reported one, else the configured hint (a hint
+/// suppresses LID, so `Outcome.lang` is `None` even though the language
+/// is known by construction), else `None` → `?` in `transcripts.log` and
+/// `None` in `daemon.log`. Empty strings count as unknown.
+fn logged_lang<'a>(detected: Option<&'a str>, hint: Option<&'a str>) -> Option<&'a str> {
+    detected.or(hint).filter(|l| !l.is_empty())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::logged_lang;
+
+    #[test]
+    fn detected_language_wins() {
+        assert_eq!(logged_lang(Some("id"), Some("en")), Some("id"));
+        assert_eq!(logged_lang(Some("ms"), None), Some("ms"));
+    }
+
+    #[test]
+    fn hint_fills_in_when_detection_is_absent() {
+        // The qwen + `language=id` case: hint suppresses LID → None from
+        // the model, but the configured hint still gives the log `[id]`.
+        assert_eq!(logged_lang(None, Some("id")), Some("id"));
+    }
+
+    #[test]
+    fn unknown_stays_unknown() {
+        assert_eq!(logged_lang(None, None), None);
+        // Empty hint behaves like no hint (CLI parity: `if language:`).
+        assert_eq!(logged_lang(None, Some("")), None);
+        assert_eq!(logged_lang(Some(""), Some("")), None);
+    }
 }

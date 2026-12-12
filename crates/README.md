@@ -120,7 +120,10 @@ The push-to-talk service: global hotkey → record → transcribe → type.
   it on a worker thread.
 - `run` — the event loop itself: hotkey grab, the record/stop state
   machine, capture, transcription, XTest typing, `daemon.pid` +
-  `state.json` writes, and the cleanup that runs on stop.
+  `state.json` writes, and the cleanup that runs on stop. Logged language
+  is *detected-or-hinted*: the model's LID result when it reports one,
+  otherwise the configured `language` (a hint suppresses LID, so the hint
+  is what the log records).
 
 ## asr24live-gui
 
