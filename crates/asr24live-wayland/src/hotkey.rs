@@ -5,7 +5,7 @@
 //! one binding dialog when the daemon starts (and whenever Settings
 //! asks for a rebind, decision §8 Q3), then silent `Activated` D-Bus
 //! signals. The user's chosen trigger is reported back as the hotkey
-//! label (pid file + "Running — press …" notification). Runs on its
+//! label (pid file). Runs on its
 //! own thread under `smol::block_on` — the same pattern as the tray
 //! thread; no async runtime leaks into the daemon.
 //!
@@ -49,8 +49,8 @@ pub const SHORTCUT_ID: &str = "dictation";
 /// backed by an installed `asr24live.desktop` (the packages ship one).
 const APP_ID: &str = "asr24live";
 
-/// How the portal tier actually landed — the daemon's watcher words
-/// the notification and the pid-file label from it.
+/// How the portal tier actually landed — the daemon's watcher reads
+/// the pid-file label from it.
 #[derive(Debug, Clone)]
 pub enum Bound {
     /// The binding-dialog path (tier 1 proper); the label is the
@@ -378,7 +378,7 @@ pub fn gsettings_available() -> bool {
 
 /// Ensure the custom keybinding exists (one-time), pointing at
 /// `<current exe> toggle`, using `spec` as the accelerator. Returns
-/// the human label for the pid file / notification.
+/// the human label for the pid file.
 pub fn ensure_gsettings_binding(spec: &str) -> Result<String, String> {
     // The command the keybinding runs. Prefer the AppImage file
     // ($APPIMAGE, set by its runtime) — `current_exe()` inside an

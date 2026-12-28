@@ -16,7 +16,7 @@ asr24live-cli ── gui, platform, core
 
 | crate | one line |
 |---|---|
-| [`asr24live-core`](#asr24live-core) | config, XDG paths, pid file, live state, transcript log, notifications, control IPC |
+| [`asr24live-core`](#asr24live-core) | config, XDG paths, pid file, live state, transcript log, control IPC |
 | [`asr24live-platform`](#asr24live-platform) | session detection + X11/Wayland backend selection (`asr24live doctor`) |
 | [`asr24live-wayland`](#asr24live-wayland) | Wayland tiers: portal hotkey, injection, overlay pill |
 | [`asr24live-audio`](#asr24live-audio) | microphone capture and input-source enumeration (libpulse) |
@@ -40,7 +40,6 @@ that app produced, so existing installs keep working.
 | `pid` | `daemon.pid` (hotkey + pid), `pid_alive`, cleanup — drives the status pill and tray label |
 | `state` | `state.json`, the live recording/transcribing state the overlay HUD polls |
 | `transcript` | `transcripts.log` append/parse (`ts [lang] duration text`), capped at the newest 20 lines, `recent_transcripts` for Home |
-| `notify` | desktop notifications over D-Bus (`notify` / `notify_always`), no `notify-send` |
 | `pyjson` | Python-compatible JSON formatting (config diffs stay clean) |
 | `control` | the daemon control channel (plan §8 Q4): `send(Command::Toggle/Rebind)` — D-Bus primary, `control.sock` fallback; what `asr24live toggle`, compositor keybindings and the GUI's rebind button speak |
 | `pill` | the overlay pill view-model (Python `hud.py::refresh`, lifted from the GUI for the Wayland plan): pure `state.json` → `Pill` decisions shared by the iced HUD and the Wayland overlay renderers |
@@ -156,7 +155,7 @@ pattern as the tray.
 | `libei` | injection tier 1: EIS via the RemoteDesktop portal (`ashpd` + `reis`); restore-token cache in the state dir so consent is one-time; dispatcher thread pattern from wdotool; Unicode bounded by the server keymap |
 | `vkbd` | injection tier 2: `zwp_virtual_keyboard_v1` — the wtype approach: a generated XKB keymap (own keycodes, one keysym per key, memfd) makes **full Unicode** typable with no prompts on wlroots compositors |
 | `ydotool` | injection tier 3: the uinput client subprocess (needs its user daemon + `input` group; doctor explains — never auto-installed, §8 Q5) |
-| `clipboard` | injection tier 4 (the GNOME default, §8 Q2): transcript on the clipboard + "ready to paste" notification; the arboard handle is parked process-lifetime so the Wayland clipboard keeps its owner |
+| `clipboard` | injection tier 4 (the GNOME default, §8 Q2): transcript on the clipboard; the arboard handle is parked process-lifetime so the Wayland clipboard keeps its owner |
 | `pilldraw` | the pill renderer (tiny-skia + fontdue), geometry copied from the iced HUD — both Wayland overlay tiers draw through it, so they are pixel-identical by construction |
 | `overlay` | overlay tier 1: a raw `wlr-layer-shell` surface (top layer, anchored top-right, empty input region = click-through, `keyboard_interactivity=none`, always-mapped-but-transparent while idle) + the [`OverlayHandle`] facade the GUI spawns instead of the iced HUD window on Wayland |
 | `xwpill` | overlay tier 2 (GNOME): an XWayland **override-redirect** window — client-owned placement, above normal windows, no taskbar entry, no focus steal — drawn by the shared renderer, click-through via an empty input shape |

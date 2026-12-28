@@ -235,7 +235,6 @@ mod tests {
             "cli": "/home/bay24/repoClone/transcribe.cpp/build/bin/transcribe-cli",
             "language": null,
             "hud": true,
-            "notifications": false,
             "tray": true,
             "autostart": false
         });
@@ -246,7 +245,6 @@ mod tests {
   "cli": "/home/bay24/repoClone/transcribe.cpp/build/bin/transcribe-cli",
   "language": null,
   "hud": true,
-  "notifications": false,
   "tray": true,
   "autostart": false
 }"#;

@@ -12,8 +12,8 @@
 //!    (full Unicode, silent — the wtype approach).
 //! 3. [`ydotool`] — the uinput client subprocess (needs its user
 //!    daemon + the `input` group; doctor explains).
-//! 4. [`clipboard`] — transcript on the clipboard + notification
-//!    ("ready to paste"). Always available; the GNOME default (Q2).
+//! 4. [`clipboard`] — transcript on the clipboard. Always available;
+//!    the GNOME default (Q2).
 //!
 //! XTest stays in `asr24live-x11` for X11 sessions — the daemon keeps
 //! both facades side by side.
@@ -64,8 +64,7 @@ impl Requested {
             ],
             Requested::Vkbd => &[Requested::Vkbd, Requested::Ydotool, Requested::Clipboard],
             Requested::Ydotool => &[Requested::Ydotool, Requested::Clipboard],
-            // Clipboard is the floor; a failing clipboard init degrades
-            // to notification-only inside `type_text`.
+            // Clipboard is the floor.
             Requested::Clipboard => &[Requested::Clipboard],
         }
     }
@@ -82,8 +81,7 @@ pub enum Typer {
 
 impl Typer {
     /// Open the requested backend, falling back down the chain. `Ok`
-    /// always — the clipboard floor never fails to *open* (its errors
-    /// surface per call, as notifications).
+    /// always — the clipboard floor never fails to *open*.
     pub fn open(requested: Requested) -> (Typer, Vec<String>) {
         let mut notes = Vec::new();
         for tier in requested.chain() {
@@ -118,14 +116,14 @@ impl Typer {
         }
     }
 
-    /// Deliver `text` to whatever has keyboard focus (or the
-    /// clipboard, with a notification saying so).
+    /// Deliver `text` to whatever has keyboard focus (or copy it to the
+    /// clipboard on the GNOME default tier).
     pub fn type_text(&mut self, text: &str) -> Result<(), Error> {
         match self {
             Typer::Libei(t) => t.type_text(text),
             Typer::Vkbd(t) => t.type_text(text),
             Typer::Ydotool => ydotool::type_text(text),
-            Typer::Clipboard => clipboard::copy_with_note(text),
+            Typer::Clipboard => clipboard::copy(text),
         }
     }
 }

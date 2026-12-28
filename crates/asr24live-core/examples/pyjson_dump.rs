@@ -7,7 +7,7 @@ use serde_json::json;
 
 fn main() {
     let fixtures = vec![
-        json!({"hotkey": "ctrl+shift+space", "source": "alsa_input.pci-0000_00_1f_3.analog-stereo", "model": "/home/bay24/repoClone/transcribe.cpp/models/Qwen3-ASR-0.6B-Q8_0.gguf", "cli": "/home/bay24/repoClone/transcribe.cpp/build/bin/transcribe-cli", "language": null, "hud": true, "notifications": false, "tray": true, "autostart": false}),
+        json!({"hotkey": "ctrl+shift+space", "source": "alsa_input.pci-0000_00_1f_3.analog-stereo", "model": "/home/bay24/repoClone/transcribe.cpp/models/Qwen3-ASR-0.6B-Q8_0.gguf", "cli": "/home/bay24/repoClone/transcribe.cpp/build/bin/transcribe-cli", "language": null, "hud": true, "tray": true, "autostart": false}),
         json!({"a": {"b": [1, 2], "c": null}, "d": true, "e": []}),
         json!({"bs": "a\\b", "del": "\u{7f}", "tab": "\t", "nl": "\n", "q": "\"", "unicode": "é中"}),
         json!({"emoji": "🎤🚀", "empty": "", "spaces": "  x  "}),

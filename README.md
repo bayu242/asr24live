@@ -61,9 +61,9 @@ Everything picks its backend automatically at startup; run
 - **Where the text goes** — typed directly into the focused window via
   libei (GNOME 47+ opt-in, KDE Plasma 6) or the virtual-keyboard
   protocol (sway / Hyprland / wlroots). On GNOME the default is the
-  **clipboard** with a "ready to paste" notification (the libei
-  permission prompt is heavy for dictation — switch it on in Settings
-  if you prefer typing). `ydotool` is supported as a fallback.
+  **clipboard** (the libei permission prompt is heavy for dictation —
+  switch on "type into the focused window" in Settings if you prefer
+  typing). `ydotool` is supported as a fallback.
 - **The recording pill** — a layer-shell overlay where supported
   (KDE, sway, Hyprland); on GNOME it rides XWayland (the `xwayland`
   package must be installed).

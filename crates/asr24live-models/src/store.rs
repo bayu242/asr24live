@@ -114,7 +114,7 @@ pub fn activate(variant: &Variant) -> Result<(), String> {
     activate_path(&variant.path())
 }
 
-/// The nine keys Python's `on_save` wrote, at their defaults — used only
+/// The base config keys at their defaults — used only
 /// when `config.json` does not exist yet (mirrors `gui::Form::build_config`).
 fn default_config() -> asr24live_core::Config {
     use asr24live_core::{resolve, Config, Overrides};
@@ -126,7 +126,6 @@ fn default_config() -> asr24live_core::Config {
     cfg.set("cli", Value::String(s.cli.display().to_string()));
     cfg.set("language", Value::Null);
     cfg.set("hud", Value::Bool(true));
-    cfg.set("notifications", Value::Bool(false));
     cfg.set("tray", Value::Bool(true));
     cfg.set("autostart", Value::Bool(false));
     cfg
@@ -231,7 +230,7 @@ mod tests {
     }
 
     #[test]
-    fn default_config_has_the_nine_python_keys() {
+    fn default_config_has_the_python_keys() {
         let cfg = default_config();
         let keys: Vec<&str> = cfg.0.keys().map(String::as_str).collect();
         assert_eq!(
@@ -243,7 +242,6 @@ mod tests {
                 "cli",
                 "language",
                 "hud",
-                "notifications",
                 "tray",
                 "autostart"
             ]

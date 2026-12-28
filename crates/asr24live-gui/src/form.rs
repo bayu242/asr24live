@@ -1,7 +1,7 @@
 //! The Settings form: load values (Python `resolve_args` precedence for
 //! the fields, config/file existence for the toggles), validate like
-//! Python `_validate`, and build the config dict Python's `on_save`
-//! wrote — same keys, same order, byte-identical JSON.
+//! Python `_validate`, and build the config dict. The desktop-toast setting
+//! has been removed; HUD + tray cover status.
 
 use asr24live_core::{load_config, resolve, Config, Overrides, Settings};
 use serde_json::Value;
@@ -19,7 +19,6 @@ pub struct Form {
     /// Shown as `auto` when the daemon should auto-detect.
     pub language: String,
     pub hud: bool,
-    pub notifications: bool,
     pub tray: bool,
     pub autostart: bool,
     /// Opt-in typing (Wayland §8 Q2): prefer libei over the clipboard
@@ -30,7 +29,7 @@ pub struct Form {
 impl Form {
     /// Load the form the way Python did: text fields via
     /// `resolve_args` (flag > env > config > default), toggles from
-    /// config (HUD on, toasts off, tray on), autostart from the
+    /// config (HUD on, tray on), autostart from the
     /// `~/.config/autostart` file's existence.
     pub fn load() -> Form {
         Self::from_settings(
@@ -49,7 +48,6 @@ impl Form {
                 .clone()
                 .unwrap_or_else(|| LANGUAGE_AUTO.to_string()),
             hud: cfg.get_bool("hud", true),
-            notifications: cfg.get_bool("notifications", false),
             tray: cfg.get_bool("tray", true),
             autostart: autostart::enabled(),
             typed: cfg.get_bool("typed", false),
@@ -92,12 +90,10 @@ impl Form {
         Ok(())
     }
 
-    /// The config dict `on_save` wrote plus the Wayland plan's
-    /// `typed` key: Python's order (`hotkey, source, model, cli,
-    /// language, hud, notifications, tray, autostart`), `language`
-    /// as JSON `null` for auto, `typed` last (§8 Q2 — existing installs
-    /// keep byte-identical saves until it changes). `cli` has no form
-    /// field any more — its existing value is preserved.
+    /// The saved config dict: `hotkey, source, model, cli, language,
+    /// hud, tray, autostart`, then `typed` last (§8 Q2). `language` is
+    /// JSON `null` for auto; `cli` has no form field any more and its
+    /// existing value is preserved.
     pub fn build_config(&self, existing: &Config) -> Config {
         let cli = existing
             .get_str("cli")
@@ -122,7 +118,6 @@ impl Form {
             },
         );
         cfg.set("hud", Value::Bool(self.hud));
-        cfg.set("notifications", Value::Bool(self.notifications));
         cfg.set("tray", Value::Bool(self.tray));
         cfg.set("autostart", Value::Bool(self.autostart));
         // Wayland §8 Q2: the opt-in typing preference. Last key — the
@@ -162,7 +157,6 @@ mod tests {
             model: "/models/whisper.gguf".into(),
             language: "auto".into(),
             hud: true,
-            notifications: false,
             tray: true,
             autostart: false,
             typed: false,
@@ -173,8 +167,8 @@ mod tests {
     fn build_config_is_python_byte_identical() {
         let cfg = form().build_config(&Config::default());
         let json = cfg.to_json();
-        // Key order and formatting match Python's json.dumps(indent=2);
-        // `typed` (Wayland §8 Q2) rides last.
+        // Key order and formatting match json.dumps(indent=2); `typed`
+        // (Wayland §8 Q2) rides last.
         let expected = serde_json::to_string_pretty(&json!({
             "hotkey": "ctrl+shift+space",
             "source": "alsa_input.pci-0000_00_1f_3.analog-stereo",
@@ -182,7 +176,6 @@ mod tests {
             "cli": resolve(&Overrides::default(), &Config::default()).cli.to_string_lossy(),
             "language": null,
             "hud": true,
-            "notifications": false,
             "tray": true,
             "autostart": false,
             "typed": false,
@@ -268,12 +261,11 @@ mod tests {
     #[test]
     fn load_defaults_match_python() {
         // Against a synthetic config, not the real home directory.
-        let cfg = Config::from_json(r#"{"hud": false, "notifications": true}"#);
+        let cfg = Config::from_json(r#"{"hud": false, "tray": false}"#);
         let settings = resolve(&Overrides::default(), &cfg);
         let f = Form::from_settings(&settings, &cfg);
         assert!(!f.hud);
-        assert!(f.notifications);
-        assert!(f.tray); // default when absent
+        assert!(!f.tray);
         assert_eq!(f.hotkey, "ctrl+shift+space"); // built-in default
         assert_eq!(f.language, "auto");
     }

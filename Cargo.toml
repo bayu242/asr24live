@@ -24,7 +24,6 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 dirs = "6"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
-notify-rust = "4"
 tempfile = "3"
 # x11rb: `xtest` drives XTest fake key events (Typer); `shape` lets the HUD
 # tests verify the click-through input region; `shape` also covers Phase 5.
@@ -34,8 +33,8 @@ nix = { version = "0.30", features = ["poll"] }
 # Wayland plan Phase 0 (docs/wayland-support-plan.md §4): session
 # detection + backend selection. `wayland-client` uses its pure-Rust
 # backend (no system libwayland linkage); `zbus` reads portal interface
-# versions on the session bus (the same D-Bus world ksni/notify-rust
-# already use — ashpd sits on it in Phase 2).
+# versions on the session bus (the same D-Bus world ksni already
+# uses — ashpd sits on it in Phase 2).
 wayland-client = "0.31"
 zbus = "5"
 # Wayland plan Phases 2–4 (`asr24live-wayland`):

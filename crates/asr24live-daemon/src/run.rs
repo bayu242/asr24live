@@ -3,10 +3,9 @@
 //! routed through the backend plan since the Wayland port (plan §5).
 //!
 //! Startup order matches Python: **connect/resolve the hotkey tier →
-//! injector → pid file → ready handshake → notification →
-//! `state.json = idle` → log line**; then the toggle loop. The
-//! `finally` block (capture close, ungrab, pid file, `idle`,
-//! `Stopped` notification, log line) runs on every loop exit.
+//! injector → pid file → ready handshake → `state.json = idle` → log
+//! line**; then the toggle loop. The `finally` block (capture close,
+//! ungrab, pid file, `idle`, log line) runs on every loop exit.
 //!
 //! Wayland plan routing (§5.2–§5.3):
 //!
@@ -36,8 +35,7 @@ use std::time::Duration;
 
 use asr24live_audio::Capture;
 use asr24live_core::{
-    cleanup_pidfile, notify, set_state, write_pidfile, Command as Control, PidInfo, Settings,
-    MIN_SECONDS,
+    cleanup_pidfile, set_state, write_pidfile, Command as Control, PidInfo, Settings, MIN_SECONDS,
 };
 use asr24live_platform::{probe_system, BackendPlan, EnvOverrides, HotkeyKind, InjectKind};
 use asr24live_transcribe::{is_silent, Transcriber};
@@ -172,13 +170,6 @@ pub(crate) fn run(
                 Ok(label) => label,
                 Err(e) => {
                     log_line(&format!("gsettings binding failed: {e} — CLI tier"));
-                    notify(
-                        "asr24live",
-                        &format!(
-                            "Could not write the GNOME keybinding ({e}). \
-                             Bind `asr24live toggle` in your desktop settings."
-                        ),
-                    );
                     "asr24live toggle".to_string()
                 }
             };
@@ -186,9 +177,8 @@ pub(crate) fn run(
         }
         HotkeyKind::Cli | HotkeyKind::Disabled => {
             if plan.hotkey.backend == HotkeyKind::Cli {
-                notify(
-                    "asr24live",
-                    "No portal on this desktop — bind `asr24live toggle` to a key \
+                log_line(
+                    "no portal on this desktop — bind `asr24live toggle` to a key \
                      in your compositor settings",
                 );
             }
@@ -253,7 +243,6 @@ pub(crate) fn run(
         return;
     }
 
-    notify("asr24live", &format!("Running — press {label} to record"));
     set_state("idle", "", "");
     log_line(&format!(
         "daemon started, hotkey={}, mic={}",
@@ -275,7 +264,6 @@ pub(crate) fn run(
     daemon.shutdown();
     cleanup_pidfile();
     set_state("idle", "", "");
-    notify("asr24live", "Stopped");
     log_line("daemon stopped");
     if let Err(e) = result {
         log_line(&format!("daemon loop error: {e}"));
@@ -297,30 +285,17 @@ fn watch_portal_bind(
             Ok(Bound::Portal(label)) => {
                 log_line(&format!("portal hotkey bound: {label}"));
                 let _ = write_pidfile(&pid_info(settings, &label));
-                notify(
-                    "asr24live",
-                    &format!("Global hotkey set to {label} — press it to record"),
-                );
             }
             Ok(Bound::Gsettings(label)) => {
                 log_line(&format!(
                     "portal binding not usable — GNOME custom keybinding written instead ({label})"
                 ));
                 let _ = write_pidfile(&pid_info(settings, &label));
-                notify(
-                    "asr24live",
-                    &format!("Global hotkey set to {label} — press it to record"),
-                );
             }
             Err(e) => {
-                log_line(&format!("portal hotkey bind failed: {e}"));
-                notify(
-                    "asr24live",
-                    &format!(
-                        "Could not bind the global shortcut ({e}). \
-                         Use `asr24live toggle` from a desktop keybinding instead."
-                    ),
-                );
+                log_line(&format!(
+                    "portal hotkey bind failed: {e} — use `asr24live toggle` from a desktop keybinding"
+                ));
             }
         }
     }
@@ -458,24 +433,15 @@ impl Daemon<'_> {
 
         if duration < MIN_SECONDS {
             set_state("message", "warn", &format!("too short ({duration:.1}s)"));
-            notify(
-                "asr24live",
-                &format!("Too short ({duration:.1}s) — discarded"),
-            );
             log_line(&format!("capture too short ({duration:.1}s)"));
             return;
         }
         if is_silent(&recording.samples) {
             set_state("message", "warn", "silence — discarded");
-            notify("asr24live", "Silence — nothing captured");
             log_line(&format!("silent capture ({duration:.1}s) — discarded"));
             return;
         }
 
-        notify(
-            "asr24live",
-            &format!("Recorded {duration:.1}s — transcribing…"),
-        );
         let token = Arc::new(asr24live_transcribe::Token::new());
         *lock(&self.shared.tokens) = Some(Arc::clone(&token));
         let outcome = self.transcriber.transcribe_s16(
@@ -494,10 +460,6 @@ impl Daemon<'_> {
             Ok(o) => o,
             Err(e) => {
                 set_state("message", "error", "transcription failed");
-                notify(
-                    "asr24live",
-                    &format!("Transcription failed: {}", chars(&e.to_string(), 120)),
-                );
                 log_line(&format!("transcribe failed: {e}"));
                 return;
             }
@@ -531,35 +493,23 @@ impl Daemon<'_> {
             std::thread::sleep(PRE_TYPE_DELAY);
             self.source.drain();
             if let Err(e) = self.injector.type_text(&text) {
-                notify("asr24live", &format!("Could not type text: {e}"));
                 log_line(&format!("type failed: {e}"));
             }
-            notify(
-                "asr24live",
-                &if text.chars().count() > 400 {
-                    format!("{}…", chars(&text, 400))
-                } else {
-                    text.clone()
-                },
-            );
         } else {
             set_state("message", "warn", "no speech detected");
-            notify("asr24live", "(no speech detected)");
         }
     }
 
-    /// Python `_start_recording`: a device failure is reported (notify +
-    /// log) and the next press retries — it never aborts the loop.
+    /// Python `_start_recording`: a device failure is logged and the next
+    /// press retries — it never aborts the loop.
     fn start_recording(&mut self) {
         match Capture::start(Some(&self.settings.source)) {
             Ok(capture) => {
                 self.rec = Some(capture);
                 log_line("recording started");
                 set_state("recording", "", "");
-                notify("asr24live", "● Recording — press the hotkey to stop");
             }
             Err(e) => {
-                notify("asr24live", &e.to_string());
                 log_line(&e.to_string());
             }
         }

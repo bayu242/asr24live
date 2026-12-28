@@ -54,7 +54,7 @@ pub enum InjectKind {
     Vkbd,
     /// `ydotool`/uinput client (Phase 3).
     Ydotool,
-    /// Transcript on the clipboard + notification (Phase 3).
+    /// Transcript on the clipboard (Phase 3).
     Clipboard,
 }
 
@@ -67,7 +67,7 @@ pub enum OverlayKind {
     LayerShell,
     /// XWayland override-redirect pill (Phase 4; GNOME).
     XWayland,
-    /// No pill — tray + notifications still show the state.
+    /// No pill — tray + logs still show the state.
     Noop,
 }
 
@@ -354,7 +354,7 @@ fn select_inject(probes: &ProbeResults, env: &EnvOverrides) -> Choice<InjectKind
                     Choice::auto(
                         InjectKind::Clipboard,
                         "no typing path on this compositor — transcript goes to the \
-                         clipboard with a notification (plan §5.3 tier 4)",
+                         clipboard (plan §5.3 tier 4)",
                     )
                 }
             }
@@ -413,7 +413,7 @@ fn select_overlay(probes: &ProbeResults, env: &EnvOverrides) -> Choice<OverlayKi
                     Choice::auto(
                         OverlayKind::Noop,
                         "neither layer-shell nor XWayland — no pill; state stays \
-                         visible via tray + notifications (install xwayland?)",
+                         visible via tray + logs (install xwayland?)",
                     )
                 }
             }

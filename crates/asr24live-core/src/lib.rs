@@ -1,5 +1,5 @@
 //! asr24live-core — shared helpers: config, state, pid, transcript log,
-//! notifications, XDG paths. Rust port of Python `asr24live/core.py`
+//! XDG paths. Rust port of Python `asr24live/core.py`
 //! (Phase 1 of the Python → Rust migration).
 //!
 //! Compatibility contract: file formats are **byte-identical** to what the
@@ -9,7 +9,6 @@
 
 pub mod config;
 pub mod control;
-pub mod notify;
 pub mod paths;
 pub mod pid;
 pub mod pill;
@@ -22,7 +21,6 @@ pub use config::{
     Overrides, Settings,
 };
 pub use control::{control_socket, send, send_command, Command};
-pub use notify::{notify, notify_always};
 pub use pid::{cleanup_pidfile, current_pid, pid_alive, read_pidfile, write_pidfile, PidInfo};
 pub use pill::{compute as compute_pill, Pill, PillIcon, Rgb8, AUTO_HIDE_SECONDS};
 pub use state::{read_state, set_state, DaemonState};

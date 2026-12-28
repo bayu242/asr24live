@@ -224,7 +224,6 @@ mod tests {
   "cli": "/home/bay24/repoClone/transcribe.cpp/build/bin/transcribe-cli",
   "language": null,
   "hud": true,
-  "notifications": false,
   "tray": true,
   "autostart": false
 }
@@ -272,7 +271,6 @@ mod tests {
         assert_eq!(cfg.get_str("hotkey"), Some("ctrl+shift+space"));
         assert_eq!(cfg.get_str("language"), None); // JSON null
         assert!(cfg.get_bool("hud", false));
-        assert!(!cfg.get_bool("notifications", true));
         assert_eq!(cfg.get_str("nope"), None);
         // default applies only when the key is absent:
         assert!(cfg.get_bool("nope", true));

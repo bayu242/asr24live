@@ -48,7 +48,7 @@ pub mod widgets;
 use iced::futures::SinkExt;
 use iced::keyboard::{Key, Modifiers};
 use iced::widget::stack;
-use iced::{event, time, window, Color, Element, Size, Subscription, Task};
+use iced::{event, time, window, Color, Element, Length, Size, Subscription, Task};
 
 use std::path::PathBuf;
 
@@ -122,7 +122,6 @@ pub enum Message {
     ModelPicked(String),
     LanguagePicked(String),
     ToggleHud(bool),
-    ToggleNotifications(bool),
     ToggleTray(bool),
     ToggleAutostart(bool),
     /// Opt-in typing (§8 Q2): prefer libei over the clipboard floor.
@@ -312,7 +311,6 @@ pub struct Gui {
     tray: Option<tray::TrayCtl>,
     /// Last daemon state pushed to the tray menu label.
     tray_running: bool,
-    close_hint_shown: bool,
 }
 
 impl Gui {
@@ -445,7 +443,6 @@ impl Gui {
             mic_sources: Vec::new(),
             tray: None,
             tray_running: false,
-            close_hint_shown: false,
             form,
         };
         gui.entries_sig = transcripts::signature();
@@ -672,14 +669,7 @@ impl Gui {
                     return Task::none();
                 }
                 if self.tray_effective() {
-                    // Minimize to tray, once hinting how to get back.
-                    if !self.close_hint_shown {
-                        self.close_hint_shown = true;
-                        asr24live_core::notify_always(
-                            "asr24live",
-                            "Still running in the tray — click the icon to reopen",
-                        );
-                    }
+                    // Minimize to tray.
                     // Wayland has no "hide a toplevel" (winit's
                     // set_visible is a no-op there — the close button
                     // did nothing at all), so hiding to the tray
@@ -772,10 +762,6 @@ impl Gui {
                 }
                 Task::none()
             }
-            Message::ToggleNotifications(v) => {
-                self.form.notifications = v;
-                Task::none()
-            }
             Message::ToggleTray(v) => {
                 self.form.tray = v;
                 Task::none()
@@ -863,11 +849,10 @@ impl Gui {
                 }
                 self.refresh_status();
                 if out.restart && out.running_before {
-                    // Successful restart shows no dialog (Python); a
-                    // failed one reports the start error verbatim.
                     match out.start_result {
                         Some(Err(text)) => self.dialog(text),
-                        _ => Task::none(),
+                        Some(Ok(_)) => self.dialog("Settings saved. Daemon restarted."),
+                        None => self.dialog("Settings saved."),
                     }
                 } else if out.running_before {
                     self.dialog(
@@ -1317,17 +1302,28 @@ impl Gui {
         };
         let base = widgets::canvas(screen);
         // Layer order: screen → model library → confirm-delete prompt →
-        // message dialog (the last one wins on top).
+        // message dialog (the last one wins on top). The stacks must be
+        // Fill in both axes so the overlays cover the whole window and
+        // their centred panels sit in the middle rather than a corner.
         let layered: Element<'_, Message> = match &self.modal {
-            Some(m) => stack![base, models::library(self, m)].into(),
+            Some(m) => stack![base, models::library(self, m)]
+                .width(Length::Fill)
+                .height(Length::Fill)
+                .into(),
             None => base,
         };
         let layered: Element<'_, Message> = match &self.confirm {
-            Some(c) => stack![layered, models::confirm(c)].into(),
+            Some(c) => stack![layered, models::confirm(c)]
+                .width(Length::Fill)
+                .height(Length::Fill)
+                .into(),
             None => layered,
         };
         match &self.dialog {
-            Some(message) => stack![layered, widgets::dialog(message)].into(),
+            Some(message) => stack![layered, widgets::dialog(message)]
+                .width(Length::Fill)
+                .height(Length::Fill)
+                .into(),
             None => layered,
         }
     }

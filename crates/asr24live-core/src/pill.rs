@@ -100,7 +100,7 @@ pub fn compute(state: &DaemonState, now_epoch: f64, blink_on: bool) -> Option<Pi
             // Status only — never the transcript text. The ok-case used
             // to pour the transcript's head into the pill and stretched
             // the bar to the canvas edge; the transcript itself lands
-            // in the notification, the typed output and the log. The
+            // in the HUD message and the log. The
             // short fixed warnings stay (they are status, not content).
             Some(Pill {
                 dark: false,

@@ -4,16 +4,14 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "Shared helpers: config, state, pid, transcript log, notifications (port of Python core.py)"
+description = "Shared helpers: config, state, pid, transcript log (port of Python core.py)"
 
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
 dirs.workspace = true
 chrono.workspace = true
-notify-rust.workspace = true
-# Control-IPC client: D-Bus primary, socket fallback (§8 Q4). zbus is
-# already in the tree via notify-rust.
+# Control-IPC client: D-Bus primary, socket fallback (§8 Q4).
 zbus.workspace = true
 
 [dev-dependencies]

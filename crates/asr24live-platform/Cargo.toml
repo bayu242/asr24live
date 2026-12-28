@@ -13,5 +13,5 @@ wayland-client.workspace = true
 # X-server reachability probe (already a workspace dep; pure Rust).
 x11rb.workspace = true
 # Portal `version` property reads on the session bus (the same bus
-# ksni/notify-rust already use; ashpd sits on zbus in Phase 2 too).
+# ksni already uses; ashpd sits on zbus in Phase 2 too).
 zbus.workspace = true

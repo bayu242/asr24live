@@ -243,11 +243,6 @@ pub fn view(gui: &Gui) -> Element<'_, Message> {
             Message::ToggleHud,
         ),
         toggle_row(
-            "Also show desktop toast notifications",
-            gui.form.notifications,
-            Message::ToggleNotifications,
-        ),
-        toggle_row(
             "Minimize to tray when the window is closed",
             gui.form.tray,
             Message::ToggleTray,
