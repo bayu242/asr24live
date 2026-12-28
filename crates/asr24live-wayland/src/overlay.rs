@@ -225,16 +225,8 @@ fn layer_shell_loop(enabled: &Arc<AtomicBool>, stop: &Arc<AtomicBool>) -> Result
     // Two SHM buffers (ping-pong), rendered by the shared pilldraw.
     let stride = CANVAS_W as usize * 4;
     let pool_len = stride * CANVAS_H as usize * 2;
-    let fd = rustix::fs::memfd_create(c"asr24live-hud", rustix::fs::MemfdFlags::CLOEXEC)
-        .map_err(|e| format!("memfd: {e}"))?;
-    let mut mapping = unsafe {
-        let file = std::fs::File::from(fd.try_clone().map_err(|e| format!("memfd clone: {e}"))?);
-        memmap2::MmapOptions::new()
-            .len(pool_len)
-            .map_mut(&file)
-            .map_err(|e| format!("mmap: {e}"))?
-    };
-    let pool = shm.create_pool(fd.as_fd(), pool_len as i32, &qh, ());
+    let (file, mut mapping) = shm_mapping(pool_len)?;
+    let pool = shm.create_pool(file.as_fd(), pool_len as i32, &qh, ());
     for (i, slot) in state.buffers.iter_mut().enumerate() {
         *slot = Some(pool.create_buffer(
             (i * stride * CANVAS_H as usize) as i32,
@@ -270,6 +262,29 @@ fn layer_shell_loop(enabled: &Arc<AtomicBool>, stop: &Arc<AtomicBool>) -> Result
         let _ = queue.roundtrip(&mut state);
     }
     Ok(())
+}
+
+/// Create the SHM pool's backing memfd, **sized** to `pool_len`, and
+/// map it read-write for the ping-pong buffers.
+///
+/// The sizing is load-bearing: a fresh memfd is 0 bytes long, `mmap`
+/// happily succeeds beyond EOF, and the first write into the mapping
+/// raises SIGBUS — on the layer-shell tier that killed the whole app
+/// on the first redraw (CI's headless sway caught it; the XWayland
+/// tier used for GNOME never runs this code). Covers everything from
+/// a silent death to a crashed worker.
+fn shm_mapping(pool_len: usize) -> Result<(std::fs::File, memmap2::MmapMut), String> {
+    let fd = rustix::fs::memfd_create(c"asr24live-hud", rustix::fs::MemfdFlags::CLOEXEC)
+        .map_err(|e| format!("memfd: {e}"))?;
+    rustix::fs::ftruncate(&fd, pool_len as u64).map_err(|e| format!("memfd size: {e}"))?;
+    let file = std::fs::File::from(fd);
+    let mapping = unsafe {
+        memmap2::MmapOptions::new()
+            .len(pool_len)
+            .map_mut(&file)
+            .map_err(|e| format!("mmap: {e}"))?
+    };
+    Ok((file, mapping))
 }
 
 /// tiny-skia stores premultiplied RGBA bytes; `Argb8888` SHM is
@@ -428,6 +443,22 @@ mod tests {
         // state.json must never show a phantom REC.
         let off = Arc::new(AtomicBool::new(false));
         assert!(current_pill(&off).is_none());
+    }
+
+    #[test]
+    fn shm_mapping_is_sized_for_the_whole_pool() {
+        // A fresh memfd is 0 bytes: mapping it without sizing makes
+        // the first write SIGBUS (the layer-shell tier's first redraw
+        // crashed headless CI). Touching every byte must be safe.
+        let pool_len = CANVAS_W as usize * 4 * CANVAS_H as usize * 2;
+        let (_file, mut map) = shm_mapping(pool_len).unwrap();
+        assert_eq!(map.len(), pool_len);
+        let stride = CANVAS_W as usize * 4;
+        let rgba = vec![0xABu8; stride * CANVAS_H as usize];
+        copy_to_shm(&mut map, 0, &rgba);
+        copy_to_shm(&mut map, 1, &rgba);
+        assert_eq!(map[0], 0xAB);
+        assert_eq!(map[pool_len - 1], 0xAB);
     }
 
     #[test]
