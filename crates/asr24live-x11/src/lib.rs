@@ -23,8 +23,8 @@ pub mod hud;
 pub mod typer;
 
 pub use hotkey::{
-    drain_keypresses, grab, parse_hotkey, parse_spec, primary_keycode, resolve_keycode,
-    ungrab, wait_readable, Hotkey, ParsedSpec, LOCK_VARIANTS,
+    drain_keypresses, grab, parse_hotkey, parse_spec, primary_keycode, resolve_keycode, ungrab,
+    wait_readable, Hotkey, ParsedSpec, LOCK_VARIANTS,
 };
 pub use typer::{keysym_for_char, Typer};
 

@@ -174,8 +174,12 @@ impl<'a, C: Connection> Typer<'a, C> {
         self.fake_input(KEY_RELEASE, self.scratch)?;
 
         let cleared = vec![0u32; self.keysyms_per_keycode];
-        self.conn
-            .change_keyboard_mapping(1, self.scratch, self.keysyms_per_keycode as u8, &cleared)?;
+        self.conn.change_keyboard_mapping(
+            1,
+            self.scratch,
+            self.keysyms_per_keycode as u8,
+            &cleared,
+        )?;
         self.conn.flush()?;
         Ok(())
     }
@@ -184,8 +188,7 @@ impl<'a, C: Connection> Typer<'a, C> {
     /// `fake_input(type, detail)` defaults: `time=CurrentTime`, `root=NONE`,
     /// `x=y=0`, and zeros in the device-id slot (what the Python app sends).
     fn fake_input(&self, kind: u8, detail: Keycode) -> Result<(), Error> {
-        self.conn
-            .xtest_fake_input(kind, detail, 0, 0, 0, 0, 0)?;
+        self.conn.xtest_fake_input(kind, detail, 0, 0, 0, 0, 0)?;
         Ok(())
     }
 
@@ -237,7 +240,7 @@ mod tests {
         assert_eq!(keysym_for_char('~'), Some(0x7e));
         assert_eq!(keysym_for_char('é'), Some(0xe9)); // Latin-1 range
         assert_eq!(keysym_for_char('€'), Some(0x0100_0000 + 0x20ac)); // Unicode
-        // Other control characters are skipped (Python returns None).
+                                                                      // Other control characters are skipped (Python returns None).
         assert_eq!(keysym_for_char('\x07'), None);
         assert_eq!(keysym_for_char('\x7f'), None);
         assert_eq!(keysym_for_char('\u{80}'), None); // C1 controls aren't Latin-1 printables
@@ -250,8 +253,8 @@ mod tests {
         assert_eq!(level_of(&row, 0x68), Some(false)); // no shift
         assert_eq!(level_of(&row, 0x48), Some(true)); // shift
         assert_eq!(level_of(&row, 0x49), None); // other key → scratch
-        // A one-column row: index 1 is out of range → treated as NoSymbol
-        // (python-xlib raises IndexError → NoSymbol).
+                                                // A one-column row: index 1 is out of range → treated as NoSymbol
+                                                // (python-xlib raises IndexError → NoSymbol).
         assert_eq!(level_of(&[0x61], 0x61), Some(false));
         assert_eq!(level_of(&[0x61], 0x41), None);
         // Empty row: Python IndexError → NoSymbol for both columns.

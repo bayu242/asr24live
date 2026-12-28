@@ -3,7 +3,7 @@
 //! Python `_validate`, and build the config dict Python's `on_save`
 //! wrote — same keys, same order, byte-identical JSON.
 
-use asr24live_core::{Config, Overrides, Settings, load_config, resolve};
+use asr24live_core::{load_config, resolve, Config, Overrides, Settings};
 use serde_json::Value;
 
 use crate::autostart;
@@ -22,6 +22,9 @@ pub struct Form {
     pub notifications: bool,
     pub tray: bool,
     pub autostart: bool,
+    /// Opt-in typing (Wayland §8 Q2): prefer libei over the clipboard
+    /// floor on desktops whose default is "ready to paste" (GNOME).
+    pub typed: bool,
 }
 
 impl Form {
@@ -30,7 +33,10 @@ impl Form {
     /// config (HUD on, toasts off, tray on), autostart from the
     /// `~/.config/autostart` file's existence.
     pub fn load() -> Form {
-        Self::from_settings(&resolve(&Overrides::default(), &load_config()), &load_config())
+        Self::from_settings(
+            &resolve(&Overrides::default(), &load_config()),
+            &load_config(),
+        )
     }
 
     pub fn from_settings(settings: &Settings, cfg: &Config) -> Form {
@@ -46,6 +52,7 @@ impl Form {
             notifications: cfg.get_bool("notifications", false),
             tray: cfg.get_bool("tray", true),
             autostart: autostart::enabled(),
+            typed: cfg.get_bool("typed", false),
         }
     }
 
@@ -85,10 +92,12 @@ impl Form {
         Ok(())
     }
 
-    /// The config dict `on_save` wrote: exactly nine keys, Python's
-    /// order (`hotkey, source, model, cli, language, hud, notifications,
-    /// tray, autostart`), `language` as JSON `null` for auto. `cli` has
-    /// no form field any more — its existing value is preserved.
+    /// The config dict `on_save` wrote plus the Wayland plan's
+    /// `typed` key: Python's order (`hotkey, source, model, cli,
+    /// language, hud, notifications, tray, autostart`), `language`
+    /// as JSON `null` for auto, `typed` last (§8 Q2 — existing installs
+    /// keep byte-identical saves until it changes). `cli` has no form
+    /// field any more — its existing value is preserved.
     pub fn build_config(&self, existing: &Config) -> Config {
         let cli = existing
             .get_str("cli")
@@ -116,18 +125,29 @@ impl Form {
         cfg.set("notifications", Value::Bool(self.notifications));
         cfg.set("tray", Value::Bool(self.tray));
         cfg.set("autostart", Value::Bool(self.autostart));
+        // Wayland §8 Q2: the opt-in typing preference. Last key — the
+        // nine Python keys keep their order and untouched installs
+        // keep writing byte-identical files until this is changed.
+        cfg.set("typed", Value::Bool(self.typed));
         cfg
     }
 }
 
 /// `Invalid hotkey: …` around the exact `parse_hotkey` error (Python
 /// `_validate`'s wrapper, including an unreachable-display failure).
+/// With an X server reachable (X11 session, or XWayland) the full
+/// keycode check runs; otherwise (Wayland tiers, §5.2) only the
+/// offline spec parse — the actual binding belongs to the desktop's
+/// shortcut dialog, not us.
 pub fn validate_hotkey(spec: &str) -> Result<(), String> {
-    let conn = x11rb::connect(None)
-        .map_err(|e| format!("Invalid hotkey: {e}"))?;
-    asr24live_x11::parse_hotkey(&conn.0, spec)
-        .map(|_| ())
-        .map_err(|e| format!("Invalid hotkey: {e}"))
+    match x11rb::connect(None) {
+        Ok((conn, _)) => asr24live_x11::parse_hotkey(&conn, spec)
+            .map(|_| ())
+            .map_err(|e| format!("Invalid hotkey: {e}")),
+        Err(_) => asr24live_x11::parse_spec(spec)
+            .map(|_| ())
+            .map_err(|e| format!("Invalid hotkey: {e}")),
+    }
 }
 
 #[cfg(test)]
@@ -145,6 +165,7 @@ mod tests {
             notifications: false,
             tray: true,
             autostart: false,
+            typed: false,
         }
     }
 
@@ -152,7 +173,8 @@ mod tests {
     fn build_config_is_python_byte_identical() {
         let cfg = form().build_config(&Config::default());
         let json = cfg.to_json();
-        // Key order and formatting match Python's json.dumps(indent=2).
+        // Key order and formatting match Python's json.dumps(indent=2);
+        // `typed` (Wayland §8 Q2) rides last.
         let expected = serde_json::to_string_pretty(&json!({
             "hotkey": "ctrl+shift+space",
             "source": "alsa_input.pci-0000_00_1f_3.analog-stereo",
@@ -163,6 +185,7 @@ mod tests {
             "notifications": false,
             "tray": true,
             "autostart": false,
+            "typed": false,
         }))
         .unwrap();
         assert_eq!(json.trim_end(), expected, "byte-identical save");

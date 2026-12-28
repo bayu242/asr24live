@@ -1,0 +1,52 @@
+[package]
+name = "asr24live-wayland"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Wayland backends for asr24live: portal hotkey, text injection, overlay pill (Wayland plan Phases 2-4)"
+
+[dependencies]
+asr24live-core = { path = "../asr24live-core" }
+asr24live-x11 = { path = "../asr24live-x11" }
+
+# Hotkey tier 1 (plan §5.2): GlobalShortcuts portal. ashpd rides zbus 6
+# (already in the tree); its futures are driven with smol on the
+# listener thread — no async runtime in the app. chrono timestamps the
+# portal thread's daemon.log lines (rebind outcomes).
+ashpd = { workspace = true }
+smol = { workspace = true }
+chrono = { workspace = true }
+async-channel = { workspace = true }
+futures-lite = { workspace = true }
+futures-util = { workspace = true }
+
+# Injection tier 1 (plan §5.3): libei/EIS via the RemoteDesktop portal.
+reis = { workspace = true }
+# Keysym names (vkbd keymap generation) + server-keymap lookups (libei).
+xkbcommon = { workspace = true }
+
+# Injection tier 2: zwp_virtual_keyboard_v1 (the wtype protocol).
+wayland-client = { workspace = true }
+wayland-protocols-misc = { workspace = true }
+
+# Injection tier 4: clipboard via wayland-data-control (arboard also
+# covers the X11 clipboard with the same call).
+arboard = { workspace = true }
+
+# Overlay tier 1 (plan §5.4): wlr-layer-shell pill surface.
+wayland-protocols-wlr = { workspace = true }
+
+# Shared pill renderer (both overlay tiers draw with tiny-skia + fontdue,
+# matching the iced HUD's geometry — plan §5.4 shared-module deliverable).
+tiny-skia = { workspace = true }
+fontdue = { workspace = true }
+
+# XWayland overlay tier 2: override-redirect pill window (x11rb) placed
+# with the existing work-area helpers from asr24live-x11.
+x11rb = { workspace = true }
+
+# memfd for the keymap/SHM pools (rustix already in the tree via
+# wayland-client; nix 0.30 dropped its memfd feature)
+rustix = { workspace = true }
+memmap2 = { workspace = true }

@@ -226,9 +226,10 @@ pub fn recommended<'a>(variants: &'a [Variant], language: Option<&str>) -> &'a V
 /// pointing at a bigger quant still resolves.
 pub fn variant_for_file(path: &std::path::Path) -> Option<&'static Variant> {
     let name = path.file_name()?.to_string_lossy().into_owned();
-    load().variants.iter().find(|v| {
-        v.pick.filename == name || v.files.iter().any(|f| f.filename == name)
-    })
+    load()
+        .variants
+        .iter()
+        .find(|v| v.pick.filename == name || v.files.iter().any(|f| f.filename == name))
 }
 
 /// Every language code the **ASR** entries advertise (deduped, sorted) —
@@ -264,9 +265,8 @@ pub fn fmt_size(bytes: u64) -> String {
 pub fn load() -> &'static Catalog {
     use std::sync::OnceLock;
     static CATALOG: OnceLock<Catalog> = OnceLock::new();
-    CATALOG.get_or_init(|| {
-        serde_json::from_str(CATALOG_JSON).expect("embedded catalog.json is valid")
-    })
+    CATALOG
+        .get_or_init(|| serde_json::from_str(CATALOG_JSON).expect("embedded catalog.json is valid"))
 }
 
 #[cfg(test)]
@@ -281,10 +281,18 @@ mod tests {
     fn embedded_catalog_parses_and_is_sorted() {
         let c = load();
         assert_eq!(c.schema, "asr24live-catalog-v1");
-        assert_eq!(c.variants.len(), 83, "transcribe.cpp catalog has 83 entries");
+        assert_eq!(
+            c.variants.len(),
+            83,
+            "transcribe.cpp catalog has 83 entries"
+        );
         // Params descending (fig row order: turbo → medium → small → base).
         for pair in c.variants.windows(2) {
-            assert!(pair[0].params >= pair[1].params, "not sorted: {}", pair[0].variant);
+            assert!(
+                pair[0].params >= pair[1].params,
+                "not sorted: {}",
+                pair[0].variant
+            );
         }
         let ids: Vec<&str> = c.variants.iter().map(|v| v.variant.as_str()).collect();
         for expected in [
@@ -321,7 +329,10 @@ mod tests {
         }
         // Every ASR entry advertises at least one language (so the
         // Settings picker never has to guess).
-        assert!(variants().iter().filter(|v| v.is_asr()).all(|v| !v.languages.is_empty()));
+        assert!(variants()
+            .iter()
+            .filter(|v| v.is_asr())
+            .all(|v| !v.languages.is_empty()));
         assert_eq!(variants().iter().filter(|v| v.is_asr()).count(), 77);
     }
 
@@ -351,7 +362,8 @@ mod tests {
         .expect("pick resolves");
         assert_eq!(qwen.variant, "qwen3-asr-0.6b");
 
-        let f16 = variant_for_file(Path::new("Qwen3-ASR-0.6B-F16.gguf")).expect("other quant resolves");
+        let f16 =
+            variant_for_file(Path::new("Qwen3-ASR-0.6B-F16.gguf")).expect("other quant resolves");
         assert_eq!(f16.variant, "qwen3-asr-0.6b");
 
         assert!(variant_for_file(Path::new("/nowhere/custom.gguf")).is_none());
@@ -373,14 +385,23 @@ mod tests {
             assert!(langs.iter().any(|l| l == code), "missing {code}");
         }
         // `ceb` is only on the LID / turn-detection entries.
-        assert!(!langs.iter().any(|l| l == "ceb"), "non-ASR languages leaked");
+        assert!(
+            !langs.iter().any(|l| l == "ceb"),
+            "non-ASR languages leaked"
+        );
     }
 
     #[test]
     fn whisper_picks_match_the_fig_rows() {
-        let turbo = variants().iter().find(|v| v.variant == "whisper-large-v3-turbo").unwrap();
+        let turbo = variants()
+            .iter()
+            .find(|v| v.variant == "whisper-large-v3-turbo")
+            .unwrap();
         assert_eq!(turbo.pick.filename, "whisper-large-v3-turbo-Q4_K_M.gguf");
-        let base = variants().iter().find(|v| v.variant == "whisper-base").unwrap();
+        let base = variants()
+            .iter()
+            .find(|v| v.variant == "whisper-base")
+            .unwrap();
         assert_eq!(base.pick.quant, "Q4_K_M");
     }
 
@@ -408,7 +429,10 @@ mod tests {
     fn search_matches_variant_and_file_name() {
         let hits = filter(variants(), Chip::All, "WHISPER-Base");
         assert!(hits.iter().any(|v| v.variant == "whisper-base"), "{hits:?}");
-        assert!(hits.iter().all(|v| v.variant.contains("base")), "query too loose");
+        assert!(
+            hits.iter().all(|v| v.variant.contains("base")),
+            "query too loose"
+        );
         let by_file = filter(variants(), Chip::All, "qwen3-asr-0.6b-q4");
         assert_eq!(by_file.len(), 1);
         assert!(filter(variants(), Chip::All, "no-such-model").is_empty());
@@ -445,7 +469,10 @@ mod tests {
 
     #[test]
     fn meta_line_is_the_fig_shape_with_real_data() {
-        let turbo = variants().iter().find(|v| v.variant == "whisper-large-v3-turbo").unwrap();
+        let turbo = variants()
+            .iter()
+            .find(|v| v.variant == "whisper-large-v3-turbo")
+            .unwrap();
         let meta = turbo.meta();
         assert!(
             meta.starts_with(&format!("{} · ", turbo.size_label())),
@@ -455,7 +482,10 @@ mod tests {
         assert!(meta.contains("auto language detection"), "{meta}");
         assert!(meta.contains("timestamps"), "{meta}");
 
-        let qwen = variants().iter().find(|v| v.variant == "qwen3-asr-0.6b").unwrap();
+        let qwen = variants()
+            .iter()
+            .find(|v| v.variant == "qwen3-asr-0.6b")
+            .unwrap();
         assert_eq!(qwen.size_label(), "590 MB");
         assert!(!qwen.meta().contains("translate"), "qwen cannot translate");
     }
@@ -473,7 +503,10 @@ mod tests {
         // Every language the Settings pick-list offers (besides auto)
         // must resolve to *some* variant, or the badge rule would be
         // untestable for it.
-        for lang in ["en", "id", "de", "es", "fr", "ja", "ko", "zh", "ru", "ar", "hi", "pt", "it", "tr", "vi", "th"] {
+        for lang in [
+            "en", "id", "de", "es", "fr", "ja", "ko", "zh", "ru", "ar", "hi", "pt", "it", "tr",
+            "vi", "th",
+        ] {
             assert!(
                 variants().iter().any(|v| v.supports_language(lang)),
                 "no variant supports {lang}"
@@ -481,4 +514,3 @@ mod tests {
         }
     }
 }
-

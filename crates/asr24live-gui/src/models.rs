@@ -26,11 +26,11 @@ use iced::widget::{
 };
 use iced::{Border, Color, Element, Length, Padding, Shadow};
 
-use asr24live_models::{Chip, Variant, filter, load, recommended};
+use asr24live_models::{filter, load, recommended, Chip, Variant};
 
 use crate::theme::{self, BOLD, INK, MED, MUTED, ON_INK, RED, REG, SECONDARY};
 use crate::widgets;
-use crate::{Gui, Message, languages};
+use crate::{languages, Gui, Message};
 
 // ------------------------------------------------------------------ state
 
@@ -245,11 +245,26 @@ pub fn selected(options: &[ModelOpt], model: &str) -> Option<ModelOpt> {
 /// press — QMessageBox parity) + the 520×554 panel at y=80, centred.
 pub fn library<'a>(gui: &'a Gui, m: &'a Modal) -> Element<'a, Message> {
     let all = load();
-    let rec = recommended(&all.variants, gui.form.language_opt().as_deref()).variant.clone();
+    let rec = recommended(&all.variants, gui.form.language_opt().as_deref())
+        .variant
+        .clone();
 
-    let matching =
-        tab_rows(&all.variants, Tab::Download, m.chip, &m.search, &m.language, &m.files);
-    let hits = tab_rows(&all.variants, m.tab, m.chip, &m.search, &m.language, &m.files);
+    let matching = tab_rows(
+        &all.variants,
+        Tab::Download,
+        m.chip,
+        &m.search,
+        &m.language,
+        &m.files,
+    );
+    let hits = tab_rows(
+        &all.variants,
+        m.tab,
+        m.chip,
+        &m.search,
+        &m.language,
+        &m.files,
+    );
 
     let mut list = column![].spacing(12).width(Length::Fill);
     if !hits.is_empty() {
@@ -293,17 +308,18 @@ pub fn library<'a>(gui: &'a Gui, m: &'a Modal) -> Element<'a, Message> {
     let lang_options = languages::filter_options();
     let lang_selected =
         languages::find(&lang_options, &m.language).or_else(|| lang_options.first().cloned());
-    let language_filter =
-        pick_list(lang_options, lang_selected, |lang| Message::LibraryLanguage(lang.code))
-            .width(Length::Fixed(175.0))
-            .padding(Padding::from([10.0, 14.0]))
-            .text_size(14.0)
-            .style(theme::filter_pick)
-            .menu_style(theme::pick_menu)
-            .menu_height(Length::Fixed(320.0))
-            .handle(pick_list::Handle::Arrow {
-                size: Some(iced::Pixels(14.0)),
-            });
+    let language_filter = pick_list(lang_options, lang_selected, |lang| {
+        Message::LibraryLanguage(lang.code)
+    })
+    .width(Length::Fixed(175.0))
+    .padding(Padding::from([10.0, 14.0]))
+    .text_size(14.0)
+    .style(theme::filter_pick)
+    .menu_style(theme::pick_menu)
+    .menu_height(Length::Fixed(320.0))
+    .handle(pick_list::Handle::Arrow {
+        size: Some(iced::Pixels(14.0)),
+    });
 
     let search_row = row![search, language_filter]
         .spacing(8)
@@ -340,8 +356,14 @@ pub fn library<'a>(gui: &'a Gui, m: &'a Modal) -> Element<'a, Message> {
     .width(Length::Fill);
 
     let body = container(
-        column![tabs, search_row, chips, scrollable(list).width(Length::Fill).height(Length::Fill), footer]
-            .spacing(12),
+        column![
+            tabs,
+            search_row,
+            chips,
+            scrollable(list).width(Length::Fill).height(Length::Fill),
+            footer
+        ]
+        .spacing(12),
     )
     .padding(Padding {
         top: 8.0,
@@ -502,15 +524,10 @@ fn row_view<'a>(
                 );
             }
             actions = actions.push(
-                button(
-                    text("Delete")
-                        .font(MED)
-                        .line_height(1.165)
-                        .size(12.0),
-                )
-                .padding(0)
-                .on_press(Message::DeleteAsk(v.variant.clone()))
-                .style(theme::danger_link),
+                button(text("Delete").font(MED).line_height(1.165).size(12.0))
+                    .padding(0)
+                    .on_press(Message::DeleteAsk(v.variant.clone()))
+                    .style(theme::danger_link),
             );
         }
         row![
@@ -549,9 +566,7 @@ fn badge(label: &str, lime: bool) -> Element<'static, Message> {
             .size(11.0)
             .color(color),
     )
-    .style(move |_theme: &iced::Theme| container_style(
-        if lime { theme::LIME } else { INK },
-    ))
+    .style(move |_theme: &iced::Theme| container_style(if lime { theme::LIME } else { INK }))
     .padding(Padding::from([3.0, 9.0]))
     .into()
 }
@@ -644,7 +659,10 @@ pub fn confirm(c: &Confirm) -> Element<'_, Message> {
     if c.in_use {
         col = col.push(
             row![
-                container(text("")).width(8).height(8).style(theme::dot(RED)),
+                container(text(""))
+                    .width(8)
+                    .height(8)
+                    .style(theme::dot(RED)),
                 text("It's currently in use · set another model first.")
                     .font(REG)
                     .line_height(1.165)
@@ -818,7 +836,10 @@ mod tests {
         };
 
         let indonesian = ids("id");
-        assert!(indonesian.iter().any(|v| v == "qwen3-asr-0.6b"), "qwen speaks Indonesian");
+        assert!(
+            indonesian.iter().any(|v| v == "qwen3-asr-0.6b"),
+            "qwen speaks Indonesian"
+        );
         assert!(indonesian.iter().any(|v| v == "whisper-large-v3-turbo"));
         assert!(
             !indonesian.iter().any(|v| v == "parakeet-tdt-0.6b-v2"),
@@ -827,7 +848,9 @@ mod tests {
 
         // nemotron advertises `en-US` / `en-GB` only.
         let english = ids("en");
-        assert!(english.iter().any(|v| v == "nemotron-3.5-asr-streaming-0.6b"));
+        assert!(english
+            .iter()
+            .any(|v| v == "nemotron-3.5-asr-streaming-0.6b"));
         assert!(english.iter().any(|v| v == "parakeet-tdt-0.6b-v2"));
 
         // Swahili: whisper yes, qwen no.

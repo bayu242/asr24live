@@ -26,10 +26,11 @@
 //!   `<binary> hud` child (Phase 10), and shutdown comes from
 //!   [`service::Service::stop`] instead of SIGTERM.
 
+mod ipc;
 mod run;
 mod service;
 
-pub use service::{Service, current_settings};
+pub use service::{current_settings, Service};
 
 use std::fmt;
 

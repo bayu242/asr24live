@@ -46,6 +46,19 @@ fn wait_mapped(conn: &RustConnection, win: u32) -> bool {
 }
 
 fn connect() -> Option<X> {
+    // These are the **X11-session** live tests: XGrabKey semantics and
+    // XTest delivery are only guaranteed against a real X server.
+    // Under Wayland, XWayland answers the connect but neither behaves
+    // like the X11 path we ship (XTest events are not even delivered
+    // to XWayland windows on Mutter — the Wayland plan's §3 trap, the
+    // very reason XTest is not a Wayland tier). Skip; the Wayland
+    // tiers have their own tests in `asr24live-wayland`.
+    if std::env::var_os("WAYLAND_DISPLAY").is_some()
+        || std::env::var("XDG_SESSION_TYPE").as_deref() == Ok("wayland")
+    {
+        eprintln!("SKIP: Wayland session — these are the X11-session live tests");
+        return None;
+    }
     match x11rb::connect(None) {
         Ok(c) => Some(c),
         Err(e) => {
@@ -183,8 +196,7 @@ fn typer_types_into_a_focused_test_window() {
 
     let expected = expected_presses(&conn, text);
     assert_eq!(
-        presses,
-        expected,
+        presses, expected,
         "XTest must deliver exactly the expected keycode sequence"
     );
 
@@ -219,7 +231,11 @@ fn expected_presses(conn: &RustConnection, text: &str) -> Vec<u8> {
     let kpc = reply.keysyms_per_keycode as usize;
     let row_of = |keycode: u8| -> Vec<u32> {
         let i = (keycode - min) as usize;
-        reply.keysyms.get(i * kpc..(i + 1) * kpc).unwrap_or(&[]).to_vec()
+        reply
+            .keysyms
+            .get(i * kpc..(i + 1) * kpc)
+            .unwrap_or(&[])
+            .to_vec()
     };
 
     let shift = primary_keycode(conn, 0xffe1)

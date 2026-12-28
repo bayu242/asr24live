@@ -2,3 +2,10 @@
 /dist
 __pycache__/
 *.pyc
+
+# flatpak local-test scratch (see packaging/flatpak/README.md)
+packaging/flatpak/local-test.yml
+packaging/flatpak/build-dir/
+packaging/flatpak/repo/
+packaging/flatpak/.flatpak-builder/
+packaging/flatpak/*.tar.gz

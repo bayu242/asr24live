@@ -3,9 +3,10 @@
 //!
 //! Typeface: **Ubuntu** (the design's system-ui substitute). iced's
 //! `FontSystem` only knows fonts embedded at startup, so the three
-//! static weights are compiled in from the system package — they are
-//! free to redistribute (Ubuntu Font License) and travel with the
-//! binary, so a target machine needs no font package.
+//! static weights are vendored in the repo (`assets/fonts/`) and
+//! compiled in — they are free to redistribute (Ubuntu Font License)
+//! and travel with the binary, so neither the build machine nor a
+//! target machine needs a font package installed.
 
 use iced::font::Weight;
 use iced::widget::{button, checkbox, container, pick_list, text_input};
@@ -30,10 +31,21 @@ pub const RED: Color = Color::from_rgb8(0xff, 0x00, 0x34);
 
 // ------------------------------------------------------------------ fonts
 
-/// Ubuntu family, embedded at startup (see module docs).
-const UBUNTU_R: &[u8] = include_bytes!("/usr/share/fonts/truetype/ubuntu/Ubuntu-R.ttf");
-const UBUNTU_M: &[u8] = include_bytes!("/usr/share/fonts/truetype/ubuntu/Ubuntu-M.ttf");
-const UBUNTU_B: &[u8] = include_bytes!("/usr/share/fonts/truetype/ubuntu/Ubuntu-B.ttf");
+/// The embedded Ubuntu faces — vendored at the repo root
+/// (`assets/fonts/`, Ubuntu Font Licence; see packaging/copyright) so
+/// the build needs no system font package.
+const UBUNTU_R: &[u8] = include_bytes!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../assets/fonts/Ubuntu-R.ttf"
+));
+const UBUNTU_M: &[u8] = include_bytes!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../assets/fonts/Ubuntu-M.ttf"
+));
+const UBUNTU_B: &[u8] = include_bytes!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../assets/fonts/Ubuntu-B.ttf"
+));
 
 /// The three font bytes handed to `iced::Settings::fonts`.
 pub fn font_bytes() -> Vec<&'static [u8]> {
@@ -82,11 +94,7 @@ pub fn primary(_theme: &iced::Theme, status: button::Status) -> button::Style {
 /// / Open transcripts) — r10, hairline border.
 pub fn outline(_theme: &iced::Theme, status: button::Status) -> button::Style {
     let (bg, fg, line) = match status {
-        button::Status::Hovered => (
-            Color::from_rgb8(0xfa, 0xfa, 0xfa),
-            INK,
-            HAIRLINE,
-        ),
+        button::Status::Hovered => (Color::from_rgb8(0xfa, 0xfa, 0xfa), INK, HAIRLINE),
         button::Status::Pressed => (SOFT, INK, HAIRLINE),
         button::Status::Disabled => (CANVAS, MUTED, HAIRLINE),
         button::Status::Active => (CANVAS, INK, HAIRLINE),
@@ -204,9 +212,7 @@ pub fn dot(color: Color) -> impl Fn(&iced::Theme) -> container::Style {
 /// Dialog scrim: 40 % black over the screen.
 pub fn scrim(_theme: &iced::Theme) -> container::Style {
     container::Style {
-        background: Some(iced::Background::Color(Color::from_rgba8(
-            0, 0, 0, 0.4,
-        ))),
+        background: Some(iced::Background::Color(Color::from_rgba8(0, 0, 0, 0.4))),
         border: Border {
             color: Color::TRANSPARENT,
             width: 0.0,
@@ -508,15 +514,15 @@ pub fn logo_handle() -> iced::widget::image::Handle {
     use std::sync::OnceLock;
     static HANDLE: OnceLock<iced::widget::image::Handle> = OnceLock::new();
     HANDLE
-        .get_or_init(|| iced::widget::image::Handle::from_bytes(include_bytes!("../../../assets/icon-256.png").to_vec()))
+        .get_or_init(|| {
+            iced::widget::image::Handle::from_bytes(
+                include_bytes!("../../../assets/icon-256.png").to_vec(),
+            )
+        })
         .clone()
 }
 
 /// The window/taskbar icon (Phase 6 assets).
 pub fn window_icon() -> Option<iced::window::Icon> {
-    iced::window::icon::from_file_data(
-        include_bytes!("../../../assets/icon-256.png"),
-        None,
-    )
-    .ok()
+    iced::window::icon::from_file_data(include_bytes!("../../../assets/icon-256.png"), None).ok()
 }

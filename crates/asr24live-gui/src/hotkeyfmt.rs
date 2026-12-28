@@ -3,7 +3,7 @@
 //! Settings **Change** capture (iced key events → a spec `parse_spec`
 //! accepts).
 
-use iced::keyboard::{Key, Modifiers, key::Named};
+use iced::keyboard::{key::Named, Key, Modifiers};
 
 /// Format a hotkey spec for display: modifiers and key title-cased,
 /// joined with ` + ` — `ctrl+shift+space` → `Ctrl + Shift + Space`.
@@ -152,13 +152,42 @@ fn char_name(c: &str) -> Option<&'static str> {
 
 fn alnum_name(ch: char) -> Option<&'static str> {
     Some(match ch {
-        'a' => "a", 'b' => "b", 'c' => "c", 'd' => "d", 'e' => "e", 'f' => "f",
-        'g' => "g", 'h' => "h", 'i' => "i", 'j' => "j", 'k' => "k", 'l' => "l",
-        'm' => "m", 'n' => "n", 'o' => "o", 'p' => "p", 'q' => "q", 'r' => "r",
-        's' => "s", 't' => "t", 'u' => "u", 'v' => "v", 'w' => "w", 'x' => "x",
-        'y' => "y", 'z' => "z",
-        '0' => "0", '1' => "1", '2' => "2", '3' => "3", '4' => "4",
-        '5' => "5", '6' => "6", '7' => "7", '8' => "8", '9' => "9",
+        'a' => "a",
+        'b' => "b",
+        'c' => "c",
+        'd' => "d",
+        'e' => "e",
+        'f' => "f",
+        'g' => "g",
+        'h' => "h",
+        'i' => "i",
+        'j' => "j",
+        'k' => "k",
+        'l' => "l",
+        'm' => "m",
+        'n' => "n",
+        'o' => "o",
+        'p' => "p",
+        'q' => "q",
+        'r' => "r",
+        's' => "s",
+        't' => "t",
+        'u' => "u",
+        'v' => "v",
+        'w' => "w",
+        'x' => "x",
+        'y' => "y",
+        'z' => "z",
+        '0' => "0",
+        '1' => "1",
+        '2' => "2",
+        '3' => "3",
+        '4' => "4",
+        '5' => "5",
+        '6' => "6",
+        '7' => "7",
+        '8' => "8",
+        '9' => "9",
         _ => return None,
     })
 }
@@ -218,8 +247,8 @@ mod tests {
 
     #[test]
     fn capture_builds_python_accepted_specs() {
-        let spec = capture_spec(&char_key("a"), Modifiers::CTRL | Modifiers::SHIFT)
-            .expect("named char");
+        let spec =
+            capture_spec(&char_key("a"), Modifiers::CTRL | Modifiers::SHIFT).expect("named char");
         assert_eq!(spec, "ctrl+shift+a");
         assert!(parse_spec(&spec).is_ok());
 

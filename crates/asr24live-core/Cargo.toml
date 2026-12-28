@@ -12,6 +12,9 @@ serde_json.workspace = true
 dirs.workspace = true
 chrono.workspace = true
 notify-rust.workspace = true
+# Control-IPC client: D-Bus primary, socket fallback (§8 Q4). zbus is
+# already in the tree via notify-rust.
+zbus.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true

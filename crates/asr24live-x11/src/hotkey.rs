@@ -483,10 +483,7 @@ mod tests {
     #[test]
     fn lock_variants_match_python() {
         // Python: (0, X.LockMask, X.Mod2Mask, X.LockMask | X.Mod2Mask)
-        assert_eq!(
-            LOCK_VARIANTS,
-            [0, 1 << 1, 1 << 4, (1 << 1) | (1 << 4)]
-        );
+        assert_eq!(LOCK_VARIANTS, [0, 1 << 1, 1 << 4, (1 << 1) | (1 << 4)]);
         // …and the values agree with x11rb's ModMask constants.
         assert_eq!(LOCK_VARIANTS[1], u16::from(ModMask::LOCK));
         assert_eq!(LOCK_VARIANTS[2], u16::from(ModMask::M2));

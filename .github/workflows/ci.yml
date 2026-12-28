@@ -1,0 +1,158 @@
+# CI (Wayland plan Phase 6, decision §8 Q6): every Wayland-touching PR
+# runs the full matrix — lint + the whole test suite, the X11 live
+# tests under Xvfb (the regression gate), and the **Wayland lane**: a
+# headless sway session where `doctor` must report a Wayland plan and
+# the GUI must boot. Release sign-off still walks the manual desktop
+# matrix (plan §7.1).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  checks:
+    name: fmt + clippy + tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake g++ pkg-config libpulse-dev libxkbcommon-dev \
+            libwayland-dev
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Tests
+        # The X11 live tests skip themselves without a display (and on
+        # Wayland sessions); everything else runs everywhere.
+        run: cargo test --workspace
+
+  x11:
+    name: X11 regression (Xvfb)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install build dependencies + Xvfb
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake g++ pkg-config libpulse-dev libxkbcommon-dev \
+            libwayland-dev xvfb
+      - name: Build
+        run: cargo build -p asr24live-cli
+      - name: X11 live tests under Xvfb
+        run: xvfb-run -a cargo test -p asr24live-x11 --test live -- --nocapture
+      - name: doctor reports the X11 path
+        run: |
+          xvfb-run -a ./target/debug/asr24live doctor | tee doctor.out
+          grep -q "Session     : x11" doctor.out
+          grep -q "Hotkey      : X11 (auto)" doctor.out
+
+  wayland:
+    name: Wayland lane (headless sway) — merge gate §8 Q6
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install build dependencies + sway + portals
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake g++ pkg-config libpulse-dev libxkbcommon-dev \
+            libwayland-dev \
+            sway xdg-desktop-portal xdg-desktop-portal-wlr \
+            dbus-user-session
+      - name: Build
+        run: cargo build -p asr24live-cli
+      - name: doctor under headless sway
+        run: |
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          # Headless sway: real wlroots compositor, no GPU, no XWayland.
+          WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 \
+            sway >/tmp/sway.log 2>&1 &
+          SWAY_PID=$!
+          for _ in $(seq 100); do
+            [ -S "$XDG_RUNTIME_DIR/wayland-1" ] && break
+            sleep 0.1
+          done
+          export WAYLAND_DISPLAY=wayland-1
+          # Fail-soft tiers expected here: xdp-wlr has no
+          # GlobalShortcuts (CLI tier), no XWayland (layer-shell or
+          # noop), clipboard floor for typing.
+          ./target/debug/asr24live doctor | tee doctor.out
+          grep -q "Session     : wayland" doctor.out
+          grep -qE "Overlay     : (LayerShell|Noop) \(auto\)" doctor.out
+          grep -qE "Hotkey      : (Cli|Gsettings|Portal|Disabled) \(auto\)" doctor.out
+          kill $SWAY_PID || true
+      - name: GUI boots under Wayland
+        run: |
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 \
+            sway >/tmp/sway.log 2>&1 &
+          SWAY_PID=$!
+          for _ in $(seq 100); do
+            [ -S "$XDG_RUNTIME_DIR/wayland-1" ] && break
+            sleep 0.1
+          done
+          export WAYLAND_DISPLAY=wayland-1
+          # Boot, run 8 s, expect the timeout kill (124) — anything
+          # else is a crash. `--hidden` prefers tray-only; sway has no
+          # tray host, so the window shows instead (by design).
+          set +e
+          timeout 8s ./target/debug/asr24live --hidden >/tmp/gui.log 2>&1
+          code=$?
+          set -e
+          kill $SWAY_PID || true
+          cat /tmp/gui.log || true
+          [ "$code" -eq 124 ] || { echo "GUI exited with $code (expected the timeout)"; exit 1; }
+          ! grep -q "panicked" /tmp/gui.log
+      - name: doctor headless (no display at all)
+        run: |
+          env -u DISPLAY -u WAYLAND_DISPLAY -u XDG_SESSION_TYPE \
+            ./target/debug/asr24live doctor | tee doctor.out
+          grep -q "headless" doctor.out
+          grep -q "Hotkey      : Disabled (auto)" doctor.out
+          grep -q "Overlay     : Noop (auto)" doctor.out
+
+  appimage:
+    name: Release AppImage (glibc 2.35 baseline)
+    # Tag pushes only — the artifact users download from the release
+    # page. ubuntu-22.04 (glibc 2.35) is the build baseline so the
+    # AppImage runs on Ubuntu 22.04+/Mint 21+/Debian 12+ and every
+    # newer distro (Fedora, Arch, openSUSE); building on a newer
+    # runner silently raises the glibc floor. The Flatpak is built by
+    # Flathub from packaging/flatpak/ — nothing to do here.
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake g++ pkg-config libpulse-dev libxkbcommon-dev \
+            libwayland-dev desktop-file-utils file
+      - name: Build the AppImage
+        run: ./scripts/build-appimage.sh
+      - name: Attach to the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.AppImage

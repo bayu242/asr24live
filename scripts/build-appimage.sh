@@ -4,16 +4,17 @@
 #   ./scripts/build-appimage.sh
 #   ./dist/asr24live-<version>-x86_64.AppImage
 #
-# Nothing is installed: the AppImage mounts itself (FUSE2 — `libfuse2` on
+# The package installs nothing: the AppImage mounts itself (FUSE2 — `libfuse2` on
 # Ubuntu 23.04+/Mint 21.3+, or run with --appimage-extract-and-run) and
 # starts the GUI. Settings, transcripts and models still live in the
-# user's XDG directories, so the AppImage and a .deb install share them.
+# user's XDG directories, so the AppImage and a Flatpak install share them.
 #
-# Runtime libraries come from the host (X11, xkbcommon, libpulse, glibc) —
-# exactly like the .deb's Depends — so the image stays small and works on
-# any Debian/Ubuntu/Mint desktop. Building needs the same toolchain as
-# `install.sh` (cargo, cmake, C++, pkg-config, libpulse-dev, fonts-ubuntu)
-# plus appimagetool: the script downloads it once into target/ when it is
+# Runtime libraries come from the host (X11, Wayland, xkbcommon,
+# libpulse, glibc) — like the Flatpak runtime's set — so the image
+# stays small and works on any Debian/Ubuntu/Mint desktop. Building
+# needs cargo, cmake, a C++ toolchain, pkg-config, libpulse-dev and
+# libwayland-dev (the Ubuntu fonts are vendored in assets/fonts/), plus
+# appimagetool: the script downloads it once into target/ when it is
 # not on PATH.
 set -euo pipefail
 
@@ -61,7 +62,7 @@ if command -v desktop-file-validate >/dev/null 2>&1; then
 fi
 
 install -Dm644 packaging/asr24live.metainfo.xml \
-    "$APPDIR/usr/share/metainfo/$NAME.metainfo.xml"
+    "$APPDIR/usr/share/metainfo/io.github.bayu242.asr24live.metainfo.xml"
 
 # AppRun: set the same environment a normal install gets, then exec.
 cat > "$APPDIR/AppRun" <<'EOF'

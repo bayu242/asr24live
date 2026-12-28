@@ -6,11 +6,17 @@ rust-version.workspace = true
 license.workspace = true
 description = "asr24live entry point: bare invocation opens the GUI (Phase 10 — no subcommands)"
 
-# The single binary install.sh ships: `cargo build --release` → target/release/asr24live
+# The single binary the release packages ship: `cargo build --release`
+# → target/release/asr24live
 [[bin]]
 name = "asr24live"
 path = "src/main.rs"
 
 [dependencies]
 asr24live-gui = { path = "../asr24live-gui" }
+# Wayland plan Phase 0: `asr24live doctor` only — the GUI path is
+# unchanged until Phases 1–4 route through the platform crate.
+asr24live-platform = { path = "../asr24live-platform" }
+# Phase 2: `asr24live toggle` (D-Bus primary, socket fallback — §8 Q4).
+asr24live-core = { path = "../asr24live-core" }
 clap = { version = "4", features = ["derive"] }

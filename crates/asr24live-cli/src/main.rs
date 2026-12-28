@@ -1,15 +1,21 @@
-//! asr24live entry point — one binary, GUI-only since Phase 10.
+//! asr24live entry point — GUI by default, `doctor` and `toggle` for
+//! the command line.
 //!
-//! No subcommands: bare `asr24live` opens the GUI (the app's only
-//! interactive surface — the Python `r`/`q` loop was dropped earlier,
-//! and the `start`/`stop`/`status`/`daemon`/`hud`/`gui` plumbing went
-//! away in Phase 10 when the service and HUD moved in-process). The
-//! only flag left is `--hidden`, which login autostart uses to boot
-//! with the tray icon only.
+//! Bare `asr24live` still opens the GUI (the app's only interactive
+//! surface; `--hidden` is what login autostart uses to boot with the
+//! tray icon only). The Wayland plan (`docs/wayland-support-plan.md`)
+//! added two subcommands:
+//!
+//! - `asr24live doctor` (Phase 0) — print the detected session and the
+//!   backend plan, no GUI.
+//! - `asr24live toggle` (Phase 2) — toggle recording from the outside:
+//!   compositor keybindings, the gsettings tier and remote/CLI use all
+//!   reach the daemon through it (D-Bus primary, control-socket
+//!   fallback — §8 Q4).
 
 use std::process::ExitCode;
 
-use clap::Parser;
+use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
 #[command(
@@ -21,9 +27,34 @@ struct Args {
     /// Start with only the tray icon (for login autostart)
     #[arg(long)]
     hidden: bool,
+
+    #[command(subcommand)]
+    command: Option<Command>,
+}
+
+#[derive(Subcommand)]
+enum Command {
+    /// Print session detection + backend plan diagnostics (no GUI)
+    Doctor,
+    /// Toggle recording (what compositor keybindings should run)
+    Toggle,
 }
 
 fn main() -> ExitCode {
     let args = Args::parse();
-    ExitCode::from(asr24live_gui::run(args.hidden) as u8)
+    match args.command {
+        Some(Command::Doctor) => {
+            print!("{}", asr24live_platform::doctor_report());
+            ExitCode::SUCCESS
+        }
+        Some(Command::Toggle) => match asr24live_core::send(asr24live_core::Command::Toggle) {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(e) => {
+                eprintln!("{e}");
+                ExitCode::FAILURE
+            }
+        },
+        // GUI runs in-process (daemon + HUD included) — unchanged.
+        None => ExitCode::from(asr24live_gui::run(args.hidden) as u8),
+    }
 }

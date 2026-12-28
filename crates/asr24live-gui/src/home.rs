@@ -7,11 +7,10 @@ use iced::{Alignment, Element, Length, Padding};
 
 use crate::theme::{self, BOLD, INK, MED, MUTED, REG, SECONDARY};
 use crate::widgets::{self, hint};
-use crate::{Gui, Message, statusvm};
+use crate::{statusvm, Gui, Message};
 
 /// The hero explanatory line (fig: 13 px `#424242`, wraps to two lines).
-const HOW_IT_WORKS: &str =
-    "The transcript is typed into whatever input field has focus.";
+const HOW_IT_WORKS: &str = "The transcript is typed into whatever input field has focus.";
 
 pub fn view(gui: &Gui) -> Element<'_, Message> {
     let status = statusvm::home_status(gui.running, gui.pid, &gui.daemon_hotkey);
@@ -27,14 +26,24 @@ pub fn view(gui: &Gui) -> Element<'_, Message> {
 
     // Title row: `Daemon running` + spacer + `pid N`.
     let mut title_row = row![
-        text(status.title.clone()).font(BOLD).line_height(1.165).size(20.0).color(INK),
+        text(status.title.clone())
+            .font(BOLD)
+            .line_height(1.165)
+            .size(20.0)
+            .color(INK),
         space().width(Length::Fill),
     ]
     .spacing(12)
     .align_y(Alignment::Center)
     .width(Length::Fill);
     if let Some(detail) = &status.detail {
-        title_row = title_row.push(text(detail.clone()).font(REG).line_height(1.165).size(13.0).color(MUTED));
+        title_row = title_row.push(
+            text(detail.clone())
+                .font(REG)
+                .line_height(1.165)
+                .size(13.0)
+                .color(MUTED),
+        );
     }
 
     let hero = container(
@@ -57,10 +66,16 @@ pub fn view(gui: &Gui) -> Element<'_, Message> {
 
     // Actions: quick mic test + open the log; status shown once run.
     let mic_btn = if gui.mic_busy {
-        button(text("Recording…").font(MED).line_height(1.165).size(15.0).color(INK))
-            .padding(Padding::from([12.0, 16.0]))
-            .style(|t, _s| theme::outline(t, iced::widget::button::Status::Disabled))
-            .into()
+        button(
+            text("Recording…")
+                .font(MED)
+                .line_height(1.165)
+                .size(15.0)
+                .color(INK),
+        )
+        .padding(Padding::from([12.0, 16.0]))
+        .style(|t, _s| theme::outline(t, iced::widget::button::Status::Disabled))
+        .into()
     } else {
         widgets::outline_padded(
             "Mic test (3 s)",
@@ -81,24 +96,42 @@ pub fn view(gui: &Gui) -> Element<'_, Message> {
     .align_y(Alignment::Center)
     .width(Length::Fill);
     if let Some(status_line) = &gui.mic_status {
-        actions = actions.push(text(status_line.clone()).font(REG).line_height(1.165).size(12.0).color(MUTED));
+        actions = actions.push(
+            text(status_line.clone())
+                .font(REG)
+                .line_height(1.165)
+                .size(12.0)
+                .color(MUTED),
+        );
     }
 
     let mut body = column![hero, transcripts_section(gui), actions].spacing(16);
     if let Some(out) = &gui.mic_output {
         body = body.push(
-            container(text(out.clone()).font(REG).line_height(1.165).size(13.0).color(INK).width(Length::Fill))
-                .style(theme::field_box)
-                .padding(12)
-                .width(Length::Fill),
+            container(
+                text(out.clone())
+                    .font(REG)
+                    .line_height(1.165)
+                    .size(13.0)
+                    .color(INK)
+                    .width(Length::Fill),
+            )
+            .style(theme::field_box)
+            .padding(12)
+            .width(Length::Fill),
         );
     }
 
     column![
         widgets::header(gui.screen, gui.running),
-        scrollable(container(body).padding(Padding { top: 0.0, right: 24.0, bottom: 24.0, left: 24.0 }))
-            .width(Length::Fill)
-            .height(Length::Fill),
+        scrollable(container(body).padding(Padding {
+            top: 0.0,
+            right: 24.0,
+            bottom: 24.0,
+            left: 24.0
+        }))
+        .width(Length::Fill)
+        .height(Length::Fill),
         widgets::footer(),
     ]
     .width(Length::Fill)
@@ -129,8 +162,16 @@ fn transcripts_section(gui: &Gui) -> Element<'_, Message> {
             col = col.push(
                 container(
                     column![
-                        text(entry.text.clone()).font(REG).line_height(1.165).size(15.0).color(INK),
-                        text(meta).font(REG).line_height(1.165).size(12.0).color(MUTED),
+                        text(entry.text.clone())
+                            .font(REG)
+                            .line_height(1.165)
+                            .size(15.0)
+                            .color(INK),
+                        text(meta)
+                            .font(REG)
+                            .line_height(1.165)
+                            .size(12.0)
+                            .color(MUTED),
                     ]
                     .spacing(4),
                 )

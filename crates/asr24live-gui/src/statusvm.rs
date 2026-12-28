@@ -96,10 +96,7 @@ mod tests {
         let home = home_status(true, Some(122604), "ctrl+shift+space");
         assert_eq!(home.title, "Daemon running");
         assert_eq!(home.detail.as_deref(), Some("pid 122604"));
-        assert_eq!(
-            home.hint,
-            Hint::Hotkey("Ctrl + Shift + Space".to_string())
-        );
+        assert_eq!(home.hint, Hint::Hotkey("Ctrl + Shift + Space".to_string()));
 
         let settings = settings_status(true, Some(122604), "ctrl+shift+space");
         assert_eq!(settings.title, "Running — pid 122604");

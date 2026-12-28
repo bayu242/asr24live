@@ -53,10 +53,18 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let log = dir.path().join("transcripts.log");
         asr24live_core::transcript::log_transcript_to(
-            &log, "older line", Some("en"), 1.4, "2026-12-08T14:45:01",
+            &log,
+            "older line",
+            Some("en"),
+            1.4,
+            "2026-12-08T14:45:01",
         );
         asr24live_core::transcript::log_transcript_to(
-            &log, "newer line", Some("en"), 0.9, "2026-12-08T14:47:31",
+            &log,
+            "newer line",
+            Some("en"),
+            0.9,
+            "2026-12-08T14:47:31",
         );
 
         let entries: Vec<Entry> = asr24live_core::transcript::read_transcripts_from(&log)

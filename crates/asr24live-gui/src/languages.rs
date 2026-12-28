@@ -102,9 +102,7 @@ pub fn supported(model: &str, code: &str) -> bool {
         return true;
     }
     match asr24live_models::variant_for_file(Path::new(model.trim())) {
-        Some(v) if v.is_asr() && !v.languages.is_empty() => {
-            v.languages.iter().any(|l| l == code)
-        }
+        Some(v) if v.is_asr() && !v.languages.is_empty() => v.languages.iter().any(|l| l == code),
         _ => true,
     }
 }
@@ -189,7 +187,10 @@ fn label_for(code: &str, siblings: &[String]) -> String {
 }
 
 fn base_name(base: &str) -> Option<&'static str> {
-    NAMES.iter().find(|(code, _)| *code == base).map(|(_, name)| *name)
+    NAMES
+        .iter()
+        .find(|(code, _)| *code == base)
+        .map(|(_, name)| *name)
 }
 
 fn region_name(region: &str) -> Option<&'static str> {
@@ -368,7 +369,10 @@ mod tests {
         assert_eq!(whisper.len(), 101, "{:?}", codes(&whisper));
         assert_eq!(whisper[0].code, AUTO);
         assert_eq!(whisper[0].label, "Auto-detect");
-        assert!(codes(&whisper).contains(&"sw"), "Swahili is in whisper's set");
+        assert!(
+            codes(&whisper).contains(&"sw"),
+            "Swahili is in whisper's set"
+        );
 
         // qwen3-asr: 30 — no Swahili, Indonesian yes.
         let qwen = options("Qwen3-ASR-0.6B-Q4_K_M.gguf");
@@ -479,8 +483,12 @@ mod tests {
         for lang in &opts[1..] {
             assert_ne!(lang.label, lang.code, "no name for {}", lang.code);
         }
-        assert!(opts.iter().any(|l| l.code == "id" && l.label == "Indonesian"));
-        assert!(opts.iter().any(|l| l.code == "yue" && l.label == "Cantonese"));
+        assert!(opts
+            .iter()
+            .any(|l| l.code == "id" && l.label == "Indonesian"));
+        assert!(opts
+            .iter()
+            .any(|l| l.code == "yue" && l.label == "Cantonese"));
         // `en` and `en-US` collapse to one English entry.
         assert_eq!(opts.iter().filter(|l| l.code == "en").count(), 1);
     }

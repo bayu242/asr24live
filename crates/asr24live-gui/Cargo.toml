@@ -13,6 +13,10 @@ asr24live-daemon = { path = "../asr24live-daemon" }
 asr24live-transcribe = { path = "../asr24live-transcribe" }
 asr24live-x11 = { path = "../asr24live-x11" }
 asr24live-models = { path = "../asr24live-models" }
+# Wayland plan: backend selection at boot + the overlay pill thread /
+# gsettings rebind (§5.2, §5.4).
+asr24live-platform = { path = "../asr24live-platform" }
+asr24live-wayland = { path = "../asr24live-wayland" }
 iced.workspace = true
 x11rb.workspace = true
 chrono.workspace = true

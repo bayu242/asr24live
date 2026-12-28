@@ -117,7 +117,7 @@ pub fn activate(variant: &Variant) -> Result<(), String> {
 /// The nine keys Python's `on_save` wrote, at their defaults — used only
 /// when `config.json` does not exist yet (mirrors `gui::Form::build_config`).
 fn default_config() -> asr24live_core::Config {
-    use asr24live_core::{Config, Overrides, resolve};
+    use asr24live_core::{resolve, Config, Overrides};
     let s = resolve(&Overrides::default(), &Config::default());
     let mut cfg = Config::default();
     cfg.set("hotkey", Value::String(s.hotkey));
@@ -189,7 +189,10 @@ mod tests {
     fn delete_refuses_the_in_use_model() {
         let v = variant("whisper-base");
         let err = delete(&v, &v.path()).unwrap_err();
-        assert!(err.ends_with("is in use — set another model first."), "{err}");
+        assert!(
+            err.ends_with("is in use — set another model first."),
+            "{err}"
+        );
     }
 
     #[test]

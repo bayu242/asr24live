@@ -1,0 +1,17 @@
+[package]
+name = "asr24live-platform"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Session detection + X11/Wayland backend selection for asr24live (Wayland plan Phase 0)"
+
+[dependencies]
+# Phase 0 probes: Wayland connect + one registry roundtrip (pure-Rust
+# backend — no system libwayland linkage, same dlopen story as winit).
+wayland-client.workspace = true
+# X-server reachability probe (already a workspace dep; pure Rust).
+x11rb.workspace = true
+# Portal `version` property reads on the session bus (the same bus
+# ksni/notify-rust already use; ashpd sits on zbus in Phase 2 too).
+zbus.workspace = true

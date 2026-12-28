@@ -8,7 +8,7 @@
 //! the thread), so the GUI always calls them from `smol::unblock`.
 
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex, mpsc};
+use std::sync::{mpsc, Arc, Mutex};
 use std::time::Duration;
 
 use asr24live_core::{load_config, resolve, Overrides, Settings};

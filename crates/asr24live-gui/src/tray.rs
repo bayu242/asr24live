@@ -108,7 +108,11 @@ pub struct TrayCtl {
 /// Show/hide the icon (the `tray` config toggle): Python hid the
 /// `QSystemTrayIcon` live — here the item goes `Passive`.
 pub fn set_visible(handle: &Handle<AsrTray>, visible: bool) {
-    let status = if visible { Status::Active } else { Status::Passive };
+    let status = if visible {
+        Status::Active
+    } else {
+        Status::Passive
+    };
     let _ = handle.update(|tray: &mut AsrTray| tray.status = status);
 }
 
@@ -125,8 +129,19 @@ pub fn spawn(
     daemon_running: bool,
     visible: bool,
 ) -> Option<(TrayCtl, async_channel::Receiver<TrayMsg>)> {
+    // No tray host (GNOME without an AppIndicator-style extension):
+    // decline — registering anyway would show nothing, and closing the
+    // window would then strand the app behind an invisible tray (the
+    // GUI falls back to window-only: close = quit).
+    if !asr24live_core::control::sni_watcher_present() {
+        return None;
+    }
     let (tx, rx) = async_channel::unbounded::<TrayMsg>();
-    let status = if visible { Status::Active } else { Status::Passive };
+    let status = if visible {
+        Status::Active
+    } else {
+        Status::Passive
+    };
 
     let first = AsrTray {
         tx: tx.clone(),
@@ -137,8 +152,9 @@ pub fn spawn(
     let handle = match first.spawn() {
         Ok(h) => h,
         Err(_) => {
-            // Started before the desktop finished registering its
-            // watcher: treat a late-appearing host as success.
+            // A host is on the bus (checked above) but ksni raced it —
+            // started before the desktop finished registering its
+            // watcher. Treat a late-appearing host as success.
             let retry = AsrTray {
                 tx,
                 argb: icon_argb()?,
@@ -155,11 +171,9 @@ pub fn spawn(
 /// pixels — ksni ships raw pixels, not PNG (its `menu` icons are the
 /// ones that take PNG bytes).
 fn icon_argb() -> Option<Vec<u8>> {
-    let icon = iced::window::icon::from_file_data(
-        include_bytes!("../../../assets/icon-32.png"),
-        None,
-    )
-    .ok()?;
+    let icon =
+        iced::window::icon::from_file_data(include_bytes!("../../../assets/icon-32.png"), None)
+            .ok()?;
     let (rgba, size) = icon.into_raw();
     let expected = (size.width as usize) * (size.height as usize) * 4;
     if rgba.len() != expected {

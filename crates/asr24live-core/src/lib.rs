@@ -8,9 +8,11 @@
 //! (the log keeps only the newest `MAX_TRANSCRIPTS` entries).
 
 pub mod config;
+pub mod control;
 pub mod notify;
 pub mod paths;
 pub mod pid;
+pub mod pill;
 pub mod pyjson;
 pub mod state;
 pub mod transcript;
@@ -19,8 +21,10 @@ pub use config::{
     load_config, load_config_from, resolve, resolve_with, save_config, save_config_to, Config,
     Overrides, Settings,
 };
+pub use control::{control_socket, send, send_command, Command};
 pub use notify::{notify, notify_always};
 pub use pid::{cleanup_pidfile, current_pid, pid_alive, read_pidfile, write_pidfile, PidInfo};
+pub use pill::{compute as compute_pill, Pill, PillIcon, Rgb8, AUTO_HIDE_SECONDS};
 pub use state::{read_state, set_state, DaemonState};
 pub use transcript::{
     log_transcript, parse_line, read_transcripts, recent_transcripts, Transcript, MAX_TRANSCRIPTS,
@@ -46,9 +50,9 @@ mod compat_tests {
         assert_eq!(s.hotkey, "ctrl+shift+space"); // DEFAULT_HOTKEY
         assert_eq!(s.source, "alsa_input.pci-0000_00_1f_3.analog-stereo"); // DEFAULT_SOURCE
         assert_eq!(s.language, None); // default language is auto-detect
-        // Deliberate deviation from Python's `whisper-large-v3-turbo-Q4_K_M`
-        // default (decided in the Phase 7 review): fresh configs start on
-        // Qwen3-ASR — the model this install actually ships with.
+                                      // Deliberate deviation from Python's `whisper-large-v3-turbo-Q4_K_M`
+                                      // default (decided in the Phase 7 review): fresh configs start on
+                                      // Qwen3-ASR — the model this install actually ships with.
         assert!(s
             .model
             .ends_with("repoClone/transcribe.cpp/models/Qwen3-ASR-0.6B-Q8_0.gguf"));

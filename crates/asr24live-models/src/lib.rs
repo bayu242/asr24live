@@ -18,8 +18,11 @@ pub mod download;
 pub mod store;
 
 pub use catalog::{
-    Catalog, Chip, FileSpec, Variant, all_languages, filter, fmt_size, load, recommended,
-    variant_for_file,
+    all_languages, filter, fmt_size, load, recommended, variant_for_file, Catalog, Chip, FileSpec,
+    Variant,
 };
-pub use download::{Cancel, Event, start};
-pub use store::{activate, activate_path, current_model, delete, ensure_models_dir, in_use, is_downloaded, local_files, models_dir, part_path};
+pub use download::{start, Cancel, Event};
+pub use store::{
+    activate, activate_path, current_model, delete, ensure_models_dir, in_use, is_downloaded,
+    local_files, models_dir, part_path,
+};

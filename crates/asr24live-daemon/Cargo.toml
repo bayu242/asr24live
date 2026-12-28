@@ -11,5 +11,12 @@ asr24live-core = { path = "../asr24live-core" }
 asr24live-audio = { path = "../asr24live-audio" }
 asr24live-transcribe = { path = "../asr24live-transcribe" }
 asr24live-x11 = { path = "../asr24live-x11" }
+# Wayland plan (§5.2–§5.3): backend selection + the Wayland hotkey /
+# injection tiers.
+asr24live-platform = { path = "../asr24live-platform" }
+asr24live-wayland = { path = "../asr24live-wayland" }
 x11rb.workspace = true
 chrono.workspace = true
+async-channel.workspace = true
+# The D-Bus half of the control IPC (§8 Q4).
+zbus.workspace = true

@@ -106,7 +106,12 @@ fn primary_monitor<C: Connection>(conn: &C, screen_num: usize) -> Option<WorkAre
 /// rectangle Python's panels would be subtracted from.
 fn net_workarea<C: Connection>(conn: &C, screen_num: usize) -> Option<WorkArea> {
     let root = conn.setup().roots[screen_num].root;
-    let atom = conn.intern_atom(false, b"_NET_WORKAREA").ok()?.reply().ok()?.atom;
+    let atom = conn
+        .intern_atom(false, b"_NET_WORKAREA")
+        .ok()?
+        .reply()
+        .ok()?
+        .atom;
     let cookie = conn
         .get_property(false, root, atom, AtomEnum::ATOM, 0, 8)
         .ok()?;
@@ -199,7 +204,12 @@ pub fn net_wm_state_has<C: Connection>(conn: &C, win: Window, atom: Atom) -> Res
 
 /// `map_window` + move — Python `QWidget.show()` (which also called
 /// `_place()` first, hence the coordinates).
-pub fn configure_position<C: Connection>(conn: &C, win: Window, x: i32, y: i32) -> Result<(), Error> {
+pub fn configure_position<C: Connection>(
+    conn: &C,
+    win: Window,
+    x: i32,
+    y: i32,
+) -> Result<(), Error> {
     conn.configure_window(win, &ConfigureWindowAux::new().x(x).y(y))?;
     conn.flush()?;
     Ok(())
@@ -229,7 +239,7 @@ fn send_net_wm_state<C: Connection>(
     const SOURCE_APPLICATION: u32 = 1;
     let event = ClientMessageEvent::new(
         32,
-        win, // the window the states apply to …
+        win,        // the window the states apply to …
         state_atom, // … under the `_NET_WM_STATE` message type
         [ADD, prop_a, prop_b, SOURCE_APPLICATION, 0],
     );

@@ -10,8 +10,8 @@
 use std::fs::OpenOptions;
 use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use async_channel::Sender;
@@ -92,7 +92,9 @@ fn download(
     for _ in 0..2 {
         // `Accept-Encoding: identity` — a transparently gzipped body
         // would corrupt byte ranges.
-        let mut req = client.get(url).header(reqwest::header::ACCEPT_ENCODING, "identity");
+        let mut req = client
+            .get(url)
+            .header(reqwest::header::ACCEPT_ENCODING, "identity");
         if offset > 0 {
             req = req.header(reqwest::header::RANGE, format!("bytes={offset}-"));
         }
@@ -161,7 +163,8 @@ fn download(
                 return Err(format!("download interrupted: {e}"));
             }
         };
-        file.write_all(&buf[..n]).map_err(|e| format!("{}: {e}", part.display()))?;
+        file.write_all(&buf[..n])
+            .map_err(|e| format!("{}: {e}", part.display()))?;
         done += n as u64;
         // Throttled to ~10 updates/s (and one final push) so the GUI is
         // not re-rendering per 64 KiB chunk.
@@ -183,7 +186,6 @@ fn download(
     std::fs::rename(&part, dest).map_err(|e| format!("{}: {e}", e))?;
     Ok(Some(dest.to_path_buf()))
 }
-
 
 #[cfg(test)]
 mod tests {

@@ -138,13 +138,19 @@ mod tests {
     fn long_device_names_stay_inside_the_field() {
         // Both shapes from the field screenshot — they used to spill
         // out of the popup.
-        let usb = Mic::new(
-            "alsa_input.usb-0c76_USB_PnP_Audio_Device_EEPROM_-00.analog-stereo",
+        let usb = Mic::new("alsa_input.usb-0c76_USB_PnP_Audio_Device_EEPROM_-00.analog-stereo");
+        assert!(
+            usb.label.chars().count() <= widgets::LABEL_MAX,
+            "{}",
+            usb.label
         );
-        assert!(usb.label.chars().count() <= widgets::LABEL_MAX, "{}", usb.label);
 
         let cam = Mic::new("alsa_input.usb-MACROSILICON_USB_Video-02.analog-stereo");
-        assert!(cam.label.chars().count() <= widgets::LABEL_MAX, "{}", cam.label);
+        assert!(
+            cam.label.chars().count() <= widgets::LABEL_MAX,
+            "{}",
+            cam.label
+        );
         // …and still name the device.
         assert!(cam.label.contains("MACROSILICON"), "{}", cam.label);
     }

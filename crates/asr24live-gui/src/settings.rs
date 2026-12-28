@@ -9,21 +9,31 @@ use iced::{Alignment, Element, Length, Padding};
 
 use crate::theme::{self, INK, MED, MUTED, RED, REG, SECONDARY};
 use crate::widgets::{self, hint};
-use crate::{Gui, Message, languages, micdev, models, statusvm};
+use crate::{languages, micdev, models, statusvm, Gui, Message};
 
 pub fn view(gui: &Gui) -> Element<'_, Message> {
     let status = statusvm::settings_status(gui.running, gui.pid, &gui.daemon_hotkey);
 
     // ------------------------------------------------------- status card
     let mut title_row = row![
-        text(status.title.clone()).font(MED).line_height(1.165).size(15.0).color(INK),
+        text(status.title.clone())
+            .font(MED)
+            .line_height(1.165)
+            .size(15.0)
+            .color(INK),
         space().width(Length::Fill),
     ]
     .spacing(12)
     .align_y(Alignment::Center)
     .width(Length::Fill);
     if let Some(detail) = &status.detail {
-        title_row = title_row.push(text(detail.clone()).font(REG).line_height(1.165).size(12.0).color(MUTED));
+        title_row = title_row.push(
+            text(detail.clone())
+                .font(REG)
+                .line_height(1.165)
+                .size(12.0)
+                .color(MUTED),
+        );
     }
     let card = container(column![title_row, hint(&status.hint)].spacing(12))
         .style(theme::soft_card(16.0))
@@ -33,14 +43,41 @@ pub fn view(gui: &Gui) -> Element<'_, Message> {
     // ------------------------------------------------------ hotkey row
     // Fig: `Label | Field (input only) | Change` — the Change button is
     // a *sibling* of the field (unlike Refresh/Manage…, which sit
-    // inside theirs).
+    // inside theirs). On the Wayland tiers (§8 Q3) the desktop's
+    // shortcut dialog owns the key: the field shows the bound label
+    // read-only and the button becomes Rebind.
+    let rebind = gui.plan.rebind_hotkey();
     let hotkey_field = if let Some(draft) = &gui.capture {
         let shown = if draft.is_empty() && gui.capture_error.is_none() {
-            text("Press shortcut… (Esc to cancel)").font(REG).line_height(1.165).size(15.0).color(MUTED)
+            text("Press shortcut… (Esc to cancel)")
+                .font(REG)
+                .line_height(1.165)
+                .size(15.0)
+                .color(MUTED)
         } else {
-            text(draft.clone()).font(REG).line_height(1.165).size(15.0).color(SECONDARY)
+            text(draft.clone())
+                .font(REG)
+                .line_height(1.165)
+                .size(15.0)
+                .color(SECONDARY)
         };
         widgets::field_box(shown.width(Length::Fill))
+    } else if rebind {
+        // The bound trigger (pid file) once running; the configured
+        // spec as a stand-in before that.
+        let shown = if gui.daemon_hotkey.is_empty() {
+            gui.form.hotkey.clone()
+        } else {
+            gui.daemon_hotkey.clone()
+        };
+        widgets::field_box(
+            text(shown)
+                .font(REG)
+                .line_height(1.165)
+                .size(15.0)
+                .color(SECONDARY)
+                .width(Length::Fill),
+        )
     } else {
         widgets::field_box(
             text_input("e.g. ctrl+shift+space", &gui.form.hotkey)
@@ -59,17 +96,41 @@ pub fn view(gui: &Gui) -> Element<'_, Message> {
             .color(SECONDARY)
             .width(140),
         hotkey_field,
-        widgets::field_btn("Change", Message::ChangeHotkey),
+        widgets::field_btn(
+            if rebind { "Rebind" } else { "Change" },
+            if rebind {
+                Message::RebindHotkey
+            } else {
+                Message::ChangeHotkey
+            },
+        ),
     ]
     .spacing(16)
     .align_y(Alignment::Center)
     .width(Length::Fill);
     let mut hotkey_col = column![hotkey_row].spacing(6);
+    if rebind {
+        hotkey_col = hotkey_col.push(
+            row![
+                space().width(156),
+                text("This desktop sets the key in its own shortcut dialog — press Rebind to open it.")
+                    .font(REG)
+                    .line_height(1.165)
+                    .size(13.0)
+                    .color(MUTED),
+            ]
+            .width(Length::Fill),
+        );
+    }
     if let Some(err) = &gui.capture_error {
         hotkey_col = hotkey_col.push(
             row![
                 space().width(156),
-                text(err.clone()).font(REG).line_height(1.165).size(13.0).color(RED),
+                text(err.clone())
+                    .font(REG)
+                    .line_height(1.165)
+                    .size(13.0)
+                    .color(RED),
             ]
             .width(Length::Fill),
         );
@@ -85,16 +146,18 @@ pub fn view(gui: &Gui) -> Element<'_, Message> {
     let mic_selected = micdev::selected(mic_options, &gui.form.source);
     let mic_field = field(
         row![
-            pick_list(mic_options, mic_selected, |mic| Message::SourcePicked(mic.name))
-                .placeholder("Select a microphone…")
-                .width(Length::Fill)
-                .padding(theme::pad_field())
-                .text_size(theme::FIELD_TEXT)
-                .style(theme::field_pick)
-                .menu_style(theme::pick_menu)
-                .handle(pick_list::Handle::Arrow {
-                    size: Some(iced::Pixels(15.0)),
-                }),
+            pick_list(mic_options, mic_selected, |mic| Message::SourcePicked(
+                mic.name
+            ))
+            .placeholder("Select a microphone…")
+            .width(Length::Fill)
+            .padding(theme::pad_field())
+            .text_size(theme::FIELD_TEXT)
+            .style(theme::field_pick)
+            .menu_style(theme::pick_menu)
+            .handle(pick_list::Handle::Arrow {
+                size: Some(iced::Pixels(15.0)),
+            }),
             trailing("Refresh", Message::RefreshMics),
         ]
         .spacing(0)
@@ -114,15 +177,15 @@ pub fn view(gui: &Gui) -> Element<'_, Message> {
             pick_list(model_options, model_selected, |model| {
                 Message::ModelPicked(model.name)
             })
-                .placeholder("No model downloaded yet")
-                .width(Length::Fill)
-                .padding(theme::pad_field())
-                .text_size(theme::FIELD_TEXT)
-                .style(theme::field_pick)
-                .menu_style(theme::pick_menu)
-                .handle(pick_list::Handle::Arrow {
-                    size: Some(iced::Pixels(15.0)),
-                }),
+            .placeholder("No model downloaded yet")
+            .width(Length::Fill)
+            .padding(theme::pad_field())
+            .text_size(theme::FIELD_TEXT)
+            .style(theme::field_pick)
+            .menu_style(theme::pick_menu)
+            .handle(pick_list::Handle::Arrow {
+                size: Some(iced::Pixels(15.0)),
+            }),
             trailing("Manage…", Message::BrowseModel),
         ]
         .spacing(0)
@@ -197,6 +260,20 @@ pub fn view(gui: &Gui) -> Element<'_, Message> {
     ]
     .spacing(16);
 
+    // The typing toggle only makes sense where the plan's default is
+    // "ready to paste" (Wayland sessions; on X11 typing is always used
+    // and on exotic compositors the toggle is a no-op — still shown,
+    // it documents the choice).
+    let toggles = if gui.plan.rebind_hotkey() {
+        toggles.push(toggle_row(
+            "Type into the focused window instead of copying (one-time permission prompt)",
+            gui.form.typed,
+            Message::ToggleTyped,
+        ))
+    } else {
+        toggles
+    };
+
     // ------------------------------------------------------- actions
     let actions = row![
         widgets::outline("Save settings", Message::Save { restart: false }),
@@ -206,7 +283,11 @@ pub fn view(gui: &Gui) -> Element<'_, Message> {
 
     // ---------------------------------------------------- mic test card
     let record = button(
-        text("Record 3 s and transcribe").font(MED).line_height(1.165).size(15.0).color(theme::ON_INK),
+        text("Record 3 s and transcribe")
+            .font(MED)
+            .line_height(1.165)
+            .size(15.0)
+            .color(theme::ON_INK),
     )
     .padding(Padding::from([12.0, 20.0]))
     .on_press_maybe((!gui.mic_busy).then_some(Message::MicTest))
@@ -216,7 +297,11 @@ pub fn view(gui: &Gui) -> Element<'_, Message> {
         .clone()
         .unwrap_or_else(|| "Not run yet".to_string());
     let output_text = match &gui.mic_output {
-        Some(out) => text(out.clone()).font(REG).line_height(1.165).size(13.0).color(INK),
+        Some(out) => text(out.clone())
+            .font(REG)
+            .line_height(1.165)
+            .size(13.0)
+            .color(INK),
         None => text("Transcription appears here…")
             .font(REG)
             .size(13.0)
@@ -224,7 +309,11 @@ pub fn view(gui: &Gui) -> Element<'_, Message> {
     };
     let mic_panel = container(
         column![
-            text("Test your microphone").font(MED).line_height(1.165).size(15.0).color(INK),
+            text("Test your microphone")
+                .font(MED)
+                .line_height(1.165)
+                .size(15.0)
+                .color(INK),
             text("Records 3 seconds and transcribes it with your current settings.")
                 .font(REG)
                 .size(13.0)
@@ -234,7 +323,11 @@ pub fn view(gui: &Gui) -> Element<'_, Message> {
             row![
                 record,
                 space().width(Length::Fill),
-                text(mic_status).font(REG).line_height(1.165).size(12.0).color(MUTED),
+                text(mic_status)
+                    .font(REG)
+                    .line_height(1.165)
+                    .size(12.0)
+                    .color(MUTED),
             ]
             .spacing(12)
             .align_y(Alignment::Center)
@@ -265,9 +358,12 @@ pub fn view(gui: &Gui) -> Element<'_, Message> {
 
     column![
         widgets::header(gui.screen, gui.running),
-        iced::widget::scrollable(
-            container(body).padding(Padding { top: 0.0, right: 24.0, bottom: 24.0, left: 24.0 })
-        )
+        iced::widget::scrollable(container(body).padding(Padding {
+            top: 0.0,
+            right: 24.0,
+            bottom: 24.0,
+            left: 24.0
+        }))
         .width(Length::Fill)
         .height(Length::Fill),
         widgets::footer(),
@@ -304,22 +400,16 @@ fn trailing(label: &str, msg: Message) -> Element<'static, Message> {
 }
 
 /// One toggle: 16×16 round checkbox + 15 px label (fig `Option`).
-fn toggle_row(
-    label: &str,
-    checked: bool,
-    f: fn(bool) -> Message,
-) -> Element<'static, Message> {
-    row![
-        checkbox(checked)
-            .label(label.to_string())
-            .size(16)
-            .spacing(10)
-            .text_size(theme::FIELD_TEXT)
-            .text_line_height(1.165)
-            .font(theme::REG)
-            .on_toggle(f)
-            .style(theme::check),
-    ]
+fn toggle_row(label: &str, checked: bool, f: fn(bool) -> Message) -> Element<'static, Message> {
+    row![checkbox(checked)
+        .label(label.to_string())
+        .size(16)
+        .spacing(10)
+        .text_size(theme::FIELD_TEXT)
+        .text_line_height(1.165)
+        .font(theme::REG)
+        .on_toggle(f)
+        .style(theme::check),]
     .align_y(Alignment::Center)
     .width(Length::Fill)
     .into()

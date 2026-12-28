@@ -17,8 +17,8 @@
 use iced::widget::{container, row, text};
 use iced::{window, Alignment, Border, Color, Element, Font, Length, Padding, Point, Size};
 
-use crate::Message;
 use crate::pill::Pill;
+use crate::Message;
 
 /// Window title (Python `setWindowTitle("asr24live-hud")`) — also how
 /// tests find the window.
@@ -91,14 +91,10 @@ pub fn view(pill: Option<&Pill>) -> Element<'_, Message> {
                 .size(STATUS_SIZE)
                 .font(font)
                 .color(status_color);
-            container(
-                row![icon, status]
-                    .spacing(8)
-                    .align_y(Alignment::Center),
-            )
-            .padding(PADDING)
-            .style(|_| pill_style(p))
-            .into()
+            container(row![icon, status].spacing(8).align_y(Alignment::Center))
+                .padding(PADDING)
+                .style(|_| pill_style(p))
+                .into()
         }
     };
 
@@ -149,7 +145,10 @@ fn pill_style(p: &Pill) -> container::Style {
         border: Border {
             color: border,
             width: 1.0,
-            radius: 999.0.into(), // Qt: border-radius: 999px
+            // r12 rounded rectangle — matches the Wayland pill
+            // (pilldraw.rs); the old Qt-era 999-px stadium read as an
+            // ellipse.
+            radius: 12.0.into(),
         },
         text_color: Some(text_color),
         ..Default::default()

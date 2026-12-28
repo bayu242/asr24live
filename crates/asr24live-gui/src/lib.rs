@@ -48,11 +48,15 @@ pub mod widgets;
 use iced::futures::SinkExt;
 use iced::keyboard::{Key, Modifiers};
 use iced::widget::stack;
-use iced::{Color, Element, Size, Subscription, Task, event, time, window};
+use iced::{event, time, window, Color, Element, Size, Subscription, Task};
 
 use std::path::PathBuf;
 
 use asr24live_daemon::Service;
+use asr24live_platform::{
+    probe_system, BackendPlan, EnvOverrides, HotkeyKind, OverlayKind as PlanOverlay,
+};
+use asr24live_wayland::overlay::{spawn_overlay, OverlayHandle, OverlayKind};
 use form::Form;
 use pill::Pill;
 use tray::TrayMsg;
@@ -121,10 +125,19 @@ pub enum Message {
     ToggleNotifications(bool),
     ToggleTray(bool),
     ToggleAutostart(bool),
-    Save { restart: bool },
+    /// Opt-in typing (§8 Q2): prefer libei over the clipboard floor.
+    ToggleTyped(bool),
+    Save {
+        restart: bool,
+    },
     SaveDone(Box<SaveOutcome>),
     ChangeHotkey,
     CaptureKey(Key, Modifiers),
+    /// Settings ▸ Rebind (Wayland tiers, §8 Q3): re-open the portal
+    /// binding dialog (via the daemon) or rewrite the gsettings
+    /// binding.
+    RebindHotkey,
+    RebindDone(Result<(), String>),
 
     // model library (Phase 8 — Settings ▸ Manage… opens the modal)
     BrowseModel,
@@ -188,11 +201,53 @@ pub struct SaveOutcome {
     pub start_result: Option<Result<String, String>>,
 }
 
+/// What the GUI needs from the backend plan (§4) — resolved once at
+/// boot; the daemon re-probes at its start and `doctor` prints the
+/// full picture.
+#[derive(Clone, Copy, Debug)]
+pub struct HudPlan {
+    /// The hotkey tier — drives the Settings hotkey UX (§8 Q3).
+    pub hotkey: HotkeyKind,
+    /// The HUD backend — the iced window on X11, the overlay pill on
+    /// Wayland (§5.4).
+    pub hud: HudBackend,
+}
+
+/// The HUD implementation for this session.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum HudBackend {
+    /// The iced toplevel + EWMH hints (X11 sessions — Phase 5's path,
+    /// unchanged).
+    IcedWindow,
+    /// wlr-layer-shell pill (Wayland tier 1).
+    LayerShell,
+    /// XWayland override-redirect pill (Wayland tier 2 — GNOME).
+    XWayland,
+    /// No pill (headless / neither protocol reachable).
+    Noop,
+}
+
+impl HudPlan {
+    /// Settings' hotkey row is rebind-driven on the Wayland tiers
+    /// (§8 Q3: the desktop's shortcut dialog owns the key).
+    pub fn rebind_hotkey(&self) -> bool {
+        matches!(self.hotkey, HotkeyKind::Portal | HotkeyKind::Gsettings)
+    }
+}
+
 pub struct Gui {
     window: Option<window::Id>,
     /// The overlay HUD window (Phase 10: second iced window of this
-    /// process instead of a spawned `asr24live hud` child).
+    /// process instead of a spawned `asr24live hud` child) — X11
+    /// sessions only: on Wayland the HUD is the overlay thread below
+    /// (plan §5.4), so this stays `None`.
     hud_window: Option<window::Id>,
+    /// The Wayland overlay pill (layer-shell or XWayland), when the
+    /// plan routed the HUD off the iced window.
+    overlay: Option<OverlayHandle>,
+    /// The backend plan, resolved once at boot (§4). Drives the HUD
+    /// shape and the Settings hotkey UX (§8 Q3).
+    plan: HudPlan,
     screen: Screen,
     /// `--hidden`: boot with the window unmapped (autostart).
     hidden: bool,
@@ -272,10 +327,17 @@ impl Gui {
         let running = info
             .as_ref()
             .is_some_and(|i| asr24live_core::pid_alive(i.pid, true));
-        if info.as_ref().is_some_and(|i| !asr24live_core::pid_alive(i.pid, true)) {
+        if info
+            .as_ref()
+            .is_some_and(|i| !asr24live_core::pid_alive(i.pid, true))
+        {
             asr24live_core::cleanup_pidfile();
         }
-        let pid = if running { info.as_ref().map(|i| i.pid) } else { None };
+        let pid = if running {
+            info.as_ref().map(|i| i.pid)
+        } else {
+            None
+        };
         let daemon_hotkey = if running {
             info.map(|i| i.hotkey).unwrap_or_default()
         } else {
@@ -283,6 +345,20 @@ impl Gui {
         };
 
         let mut tasks = Vec::new();
+
+        // ---- Backend plan (§4): one probe at boot shapes the HUD and
+        // the Settings hotkey UX. The daemon re-probes at its start;
+        // both agree because both probe the same session.
+        let plan = BackendPlan::select(&probe_system(), &EnvOverrides::from_env());
+        let hud_plan = HudPlan {
+            hotkey: plan.hotkey.backend,
+            hud: match plan.overlay.backend {
+                PlanOverlay::Ewmh => HudBackend::IcedWindow,
+                PlanOverlay::LayerShell => HudBackend::LayerShell,
+                PlanOverlay::XWayland => HudBackend::XWayland,
+                PlanOverlay::Noop => HudBackend::Noop,
+            },
+        };
 
         // Tray: always created (the `tray` toggle only drives its
         // visibility); in `--hidden` mode it is forced visible. Decided
@@ -293,41 +369,60 @@ impl Gui {
         let tray = tray::spawn(running, tray_visible);
         let show_main = !hidden || tray.is_none();
 
-        // The HUD's placement and our own X connection for the overlay
-        // hints — both before the first frame (Phase 5's ordering).
-        let hud_conn = x11rb::connect(None).ok();
-        let hud_pos = hud_conn
-            .as_ref()
-            .map(|(conn, screen)| {
-                let area = asr24live_x11::hud::work_area(conn, *screen);
-                asr24live_x11::hud::window_position(&area, hud::WINDOW_WIDTH)
-            })
-            .unwrap_or((0, 0));
+        // ---- The HUD. X11: the iced toplevel window (Phase 5's EWMH
+        // path — placement, hints, passthrough all need the X ids).
+        // Wayland: no iced HUD window at all (`raw_id`/passthrough/
+        // AlwaysOnTop are X11 semantics, §5.1) — the overlay thread
+        // owns the pill instead (§5.4), sharing `pill::compute` via
+        // `asr24live-core`.
+        let (hud_conn, hud_pos, hud_window, overlay) = match hud_plan.hud {
+            HudBackend::IcedWindow => {
+                let hud_conn = x11rb::connect(None).ok();
+                let hud_pos = hud_conn
+                    .as_ref()
+                    .map(|(conn, screen)| {
+                        let area = asr24live_x11::hud::work_area(conn, *screen);
+                        asr24live_x11::hud::window_position(&area, hud::WINDOW_WIDTH)
+                    })
+                    .unwrap_or((0, 0));
+                let (hud_id, hud_task) = window::open(hud::window_settings(hud_pos));
+                tasks.push(hud_task.map(Message::Opened));
+                (hud_conn, hud_pos, Some(hud_id), None)
+            }
+            hud_backend => {
+                let overlay = match hud_backend {
+                    HudBackend::LayerShell => {
+                        Some(spawn_overlay(OverlayKind::LayerShell, form.hud))
+                    }
+                    HudBackend::XWayland => Some(spawn_overlay(OverlayKind::XWayland, form.hud)),
+                    HudBackend::Noop => None,
+                    HudBackend::IcedWindow => unreachable!("handled above"),
+                };
+                if let Some(overlay) = &overlay {
+                    let _ = overlay; // spawned; joined on quit
+                }
+                (None, (0, 0), None, overlay)
+            }
+        };
 
-        // Both windows up front — a daemon opens none by itself.
-        let (main_id, main_task) = window::open(window::Settings {
-            size: Screen::Home.size(),
-            min_size: Some(Size::new(640.0, 400.0)),
-            icon: theme::window_icon(),
-            // The close button must not kill the app directly —
-            // `CloseRequested` decides tray-vs-exit.
-            exit_on_close_request: false,
-            visible: show_main,
-            ..Default::default()
-        });
-        let (hud_id, hud_task) = window::open(hud::window_settings(hud_pos));
+        // The main window — every session opens it (`--hidden` may
+        // leave it unmapped when a tray exists).
+        let (main_id, main_task) = window::open(main_window_settings(Screen::Home, show_main));
 
         let mut gui = Gui {
             window: Some(main_id),
-            hud_window: Some(hud_id),
+            hud_window,
             screen: Screen::Home,
+            overlay,
+            plan: hud_plan,
             hidden,
             service: Service::new(),
             pill: None,
             blink_on: true,
             // Created mapped (see `hud::window_settings`); the first
-            // `HudTick` hides it outright when there is no pill.
-            hud_visible: true,
+            // `HudTick` hides it outright when there is no pill. No
+            // window on Wayland — nothing to track.
+            hud_visible: hud_window.is_some(),
             hud_conn,
             hud_xid: None,
             hints_attempts: 0,
@@ -357,18 +452,16 @@ impl Gui {
         gui.entries = transcripts::recent(3);
 
         // Materialize the windows; `open_events` also reports them, but
-        // the Task must run for them to exist at all.
+        // the Task must run for them to exist at all. (The HUD task was
+        // pushed inside the boot branch — Wayland opens none.)
         tasks.push(main_task.map(Message::Opened));
-        tasks.push(hud_task.map(Message::Opened));
 
         if let Some((ctl, rx)) = tray {
             gui.tray_running = running;
             gui.tray = Some(ctl);
             tasks.push(Task::stream(iced::stream::channel(
                 8,
-                move |mut sender: iced::futures::channel::mpsc::Sender<
-                    Message,
-                >| async move {
+                move |mut sender: iced::futures::channel::mpsc::Sender<Message>| async move {
                     while let Ok(msg) = rx.recv().await {
                         if sender.send(Message::Tray(msg)).await.is_err() {
                             break;
@@ -556,8 +649,8 @@ impl Gui {
                     // the raw X id for the overlay hints, and the first
                     // visibility pass (hide until there is a pill).
                     let passthrough = window::enable_mouse_passthrough(id);
-                    let raw = window::raw_id::<Message>(id)
-                        .then(|xid| Task::done(Message::RawId(xid)));
+                    let raw =
+                        window::raw_id::<Message>(id).then(|xid| Task::done(Message::RawId(xid)));
                     let visibility = self.visibility_task();
                     return Task::batch([passthrough, raw, visibility]);
                 }
@@ -584,10 +677,21 @@ impl Gui {
                         self.close_hint_shown = true;
                         asr24live_core::notify_always(
                             "asr24live",
-                            "Still running in the tray — right-click to quit",
+                            "Still running in the tray — click the icon to reopen",
                         );
                     }
-                    window::set_mode(id, window::Mode::Hidden)
+                    // Wayland has no "hide a toplevel" (winit's
+                    // set_visible is a no-op there — the close button
+                    // did nothing at all), so hiding to the tray
+                    // *destroys* the window and the tray's Open
+                    // re-opens it: the standard pattern for Wayland
+                    // tray apps. iced runs in daemon mode, so an empty
+                    // window set does not exit the app; the daemon
+                    // thread and the overlay pill keep running. X11
+                    // gets the same path — close + re-open works
+                    // everywhere.
+                    self.window = None;
+                    window::close(id)
                 } else {
                     // No tray: closing the window *is* quitting.
                     self.quit()
@@ -661,6 +765,11 @@ impl Gui {
             }
             Message::ToggleHud(v) => {
                 self.form.hud = v;
+                // The Wayland overlay pill follows the toggle live (the
+                // iced HUD reads it each `HudTick`).
+                if let Some(overlay) = &self.overlay {
+                    overlay.set_enabled(v);
+                }
                 Task::none()
             }
             Message::ToggleNotifications(v) => {
@@ -673,6 +782,11 @@ impl Gui {
             }
             Message::ToggleAutostart(v) => {
                 self.form.autostart = v;
+                Task::none()
+            }
+
+            Message::ToggleTyped(v) => {
+                self.form.typed = v;
                 Task::none()
             }
 
@@ -709,9 +823,9 @@ impl Gui {
                             }
                             // Autostart side effect (Python ran it on
                             // every save, success or restart).
-                            let autostart_err = autostart::launch_path()
+                            let autostart_err = autostart::launch_command()
                                 .map_err(|e| e.to_string())
-                                .and_then(|exe| autostart::set_enabled(form.autostart, &exe))
+                                .and_then(|cmd| autostart::set_enabled(form.autostart, &cmd))
                                 .err();
                             // Save & restart on a *running* service:
                             // `start` stops the old loop first and
@@ -768,10 +882,35 @@ impl Gui {
 
             // ------------------------------------- hotkey capture
             Message::ChangeHotkey => {
+                // (X11 path; the Wayland tiers never offer capture.)
                 self.capture = Some(String::new());
                 self.capture_error = None;
                 Task::none()
             }
+
+            Message::RebindHotkey => {
+                let kind = self.plan.hotkey;
+                let spec = self.form.hotkey.clone();
+                Task::perform(
+                    async move { smol::unblock(move || rebind_hotkey(kind, &spec)).await },
+                    Message::RebindDone,
+                )
+            }
+
+            Message::RebindDone(result) => match result {
+                Ok(()) => self.dialog(match self.plan.hotkey {
+                    // Tier 1: the portal dialog re-opens — but closing
+                    // it still leaves a working key (the GNOME
+                    // keybinding fallback binds the configured spec).
+                    HotkeyKind::Portal => format!(
+                        "Pick a key in your desktop's shortcut dialog — or \
+                         simply close it: {} is bound automatically.",
+                        self.form.hotkey
+                    ),
+                    _ => format!("{} is bound as the global hotkey.", self.form.hotkey),
+                }),
+                Err(e) => self.dialog(e),
+            },
 
             Message::CaptureKey(key, modifiers) => {
                 if self.capture.is_none() {
@@ -838,9 +977,7 @@ impl Gui {
 
             // Backdrop clicks are swallowed (QMessageBox parity — only
             // the ✕ closes the modal).
-            Message::ModalDismiss => {
-                Task::none()
-            }
+            Message::ModalDismiss => Task::none(),
 
             Message::LibrarySearch(query) => {
                 if let Some(m) = &mut self.modal {
@@ -880,18 +1017,12 @@ impl Gui {
                     return Task::none();
                 };
                 if let Err(e) = asr24live_models::ensure_models_dir() {
-                    return self.dialog(format!(
-                        "{}: {e}",
-                        asr24live_models::models_dir().display()
-                    ));
+                    return self
+                        .dialog(format!("{}: {e}", asr24live_models::models_dir().display()));
                 }
                 let (tx, rx) = async_channel::unbounded();
-                let cancel = asr24live_models::download::start(
-                    &v.url(),
-                    v.path(),
-                    v.pick.size_bytes,
-                    tx,
-                );
+                let cancel =
+                    asr24live_models::download::start(&v.url(), v.path(), v.pick.size_bytes, tx);
                 self.dl = Some(models::Active {
                     variant: id.clone(),
                     done: 0,
@@ -902,9 +1033,7 @@ impl Gui {
                 // loop (same shape as the tray's stream Task).
                 Task::stream(iced::stream::channel(
                     16,
-                    move |mut sender: iced::futures::channel::mpsc::Sender<
-                        Message,
-                    >| async move {
+                    move |mut sender: iced::futures::channel::mpsc::Sender<Message>| async move {
                         while let Ok(ev) = rx.recv().await {
                             let terminal = matches!(
                                 ev,
@@ -970,9 +1099,7 @@ impl Gui {
                 };
                 let path = v.path();
                 Task::perform(
-                    async move {
-                        smol::unblock(move || asr24live_models::activate_path(&path)).await
-                    },
+                    async move { smol::unblock(move || asr24live_models::activate_path(&path)).await },
                     Message::UseDone,
                 )
             }
@@ -1127,7 +1254,13 @@ impl Gui {
                         window::set_mode(id, window::Mode::Windowed),
                         window::gain_focus(id),
                     ]),
-                    None => Task::none(),
+                    // The window was closed to the tray (Wayland) or
+                    // never opened (`--hidden` autostart): open it
+                    // fresh on the current screen.
+                    None => {
+                        let (_, task) = window::open(main_window_settings(self.screen, true));
+                        task.map(Message::Opened)
+                    }
                 },
                 TrayMsg::ToggleDaemon => {
                     if self.running {
@@ -1140,7 +1273,13 @@ impl Gui {
             },
 
             // Cleanup (service stop) finished — terminate.
-            Message::Quit => iced::exit(),
+            Message::Quit => {
+                // Join the overlay pill first (≤ one poll tick), then exit.
+                if let Some(overlay) = &mut self.overlay {
+                    overlay.stop();
+                }
+                iced::exit()
+            }
         }
     }
 
@@ -1159,9 +1298,7 @@ impl Gui {
             // ignores it outside a capture).
             event::listen_with(|event, _status, _id| match event {
                 iced::Event::Keyboard(iced::keyboard::Event::KeyPressed {
-                    key,
-                    modifiers,
-                    ..
+                    key, modifiers, ..
                 }) => Some(Message::CaptureKey(key, modifiers)),
                 _ => None,
             }),
@@ -1193,6 +1330,39 @@ impl Gui {
             Some(message) => stack![layered, widgets::dialog(message)].into(),
             None => layered,
         }
+    }
+}
+
+/// The Rebind action per tier (§8 Q3): the portal binding dialog via
+/// the daemon's control IPC (the daemon owns the portal session), or a
+/// fresh gsettings write on GNOME ≤46.
+fn rebind_hotkey(kind: HotkeyKind, spec: &str) -> Result<(), String> {
+    match kind {
+        HotkeyKind::Portal => asr24live_core::control::send(asr24live_core::Command::Rebind),
+        HotkeyKind::Gsettings => {
+            asr24live_wayland::hotkey::ensure_gsettings_binding(spec).map(|_| ())
+        }
+        HotkeyKind::X11 | HotkeyKind::Cli | HotkeyKind::Disabled => Err(
+            "This desktop binds global keys in its own settings — add a \
+             keybinding that runs `asr24live toggle`."
+                .into(),
+        ),
+    }
+}
+
+/// The main window's settings — shared by boot and the tray's Open
+/// (Wayland has no "hide a toplevel", so close-to-tray *destroys* the
+/// window and Open re-opens it; see `CloseRequested`).
+fn main_window_settings(screen: Screen, visible: bool) -> window::Settings {
+    window::Settings {
+        size: screen.size(),
+        min_size: Some(Size::new(640.0, 400.0)),
+        icon: theme::window_icon(),
+        // The close button must not kill the app directly —
+        // `CloseRequested` decides tray-vs-exit.
+        exit_on_close_request: false,
+        visible,
+        ..Default::default()
     }
 }
 

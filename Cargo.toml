@@ -2,6 +2,8 @@
 resolver = "2"
 members = [
     "crates/asr24live-core",
+    "crates/asr24live-platform",
+    "crates/asr24live-wayland",
     "crates/asr24live-transcribe",
     "crates/asr24live-audio",
     "crates/asr24live-x11",
@@ -12,7 +14,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.1"
+version = "1.0.0"
 edition = "2021"
 rust-version = "1.85"
 license = "MIT"
@@ -29,11 +31,62 @@ tempfile = "3"
 x11rb = { version = "0.14", features = ["xtest", "shape", "randr"] }
 x11-keysymdef = "0.2"
 nix = { version = "0.30", features = ["poll"] }
-# HUD + Phase 7/8 GUI: software renderer (`tiny-skia`, no GPU needed), X11
-# only (plan scope), `smol` executor — it is the one that provides
-# `iced::time::every` (the thread-pool backend ships no timers), `image`
-# for the logo widget + `window::icon::from_file_data` (window icon).
-iced = { version = "0.14", default-features = false, features = ["tiny-skia", "x11", "smol", "image"] }
+# Wayland plan Phase 0 (docs/wayland-support-plan.md §4): session
+# detection + backend selection. `wayland-client` uses its pure-Rust
+# backend (no system libwayland linkage); `zbus` reads portal interface
+# versions on the session bus (the same D-Bus world ksni/notify-rust
+# already use — ashpd sits on it in Phase 2).
+wayland-client = "0.31"
+zbus = "5"
+# Wayland plan Phases 2–4 (`asr24live-wayland`):
+# - portal hotkey + libei injection sessions (ashpd rides zbus 6,
+#   futures driven with smol on the listener thread)
+ashpd = { version = "0.14", default-features = false, features = [
+    "async-io",
+    "global_shortcuts",
+    "remote_desktop",
+    "screencast",
+] }
+reis = "0.7"
+xkbcommon = "0.9"
+# - injection tiers: clipboard floor (arboard covers wayland-data-control
+#   and the X11 clipboard with one call) and the vkbd/overlay protocols
+arboard = "3"
+wayland-protocols-wlr = { version = "0.3", default-features = false, features = [
+    "client",
+] }
+wayland-protocols-misc = { version = "0.3", default-features = false, features = [
+    "client",
+] }
+# - overlay pill rendering (shared by layer-shell and XWayland tiers)
+tiny-skia = "0.12"
+fontdue = "0.9"
+memmap2 = "0.9"
+futures-lite = "2"
+# select! for the portal listener's stream+channel race (ashpd already
+# rides futures-util)
+futures-util = { version = "0.3", default-features = false, features = [
+    "async-await",
+    "std",
+] }
+# memfd for the keymap/SHM pools (rustix already in the tree via
+# wayland-client; nix 0.30 dropped its memfd feature)
+rustix = { version = "1", features = ["std", "fs"] }
+# Phase 7 GUI + Wayland plan Phase 1: software renderer (`tiny-skia`, no
+# GPU needed) with **both** window-system backends — winit picks at
+# runtime (X11 on Mint, Wayland on modern GNOME/KDE/Hyprland). iced
+# 0.14's `wayland` feature links libwayland-client (a deb `Depends`,
+# not a dlopen — Phase 5 lists it).
+# `smol` executor — it is the one that provides `iced::time::every`
+# (the thread-pool backend ships no timers), `image` for the logo
+# widget + `window::icon::from_file_data` (window icon).
+iced = { version = "0.14", default-features = false, features = [
+    "tiny-skia",
+    "x11",
+    "wayland",
+    "smol",
+    "image",
+] }
 # Phase 7 GUI: system tray (StatusNotifierItem, blocking API — runs on
 # its own thread, no async runtime needed in the app) + native file
 # dialogs (xdg-portal backend, no GTK) + a channel for tray → GUI msgs.
@@ -66,6 +119,19 @@ reqwest = { version = "0.12", default-features = false, features = [
 #    and below it (nothing repaints outside the layer). Text is now
 #    always clipped to damage ∩ layer ∩ widget clip.
 #
-# Drop this patch when iced ships fixes for both.
+# `.iced-patch/iced_winit/src/lib.rs` carries one more fix (the rest of
+# that crate is byte-identical to the 0.14.1 tarball):
+#
+# 3. `window::Action::Resize` only called winit's `request_inner_size`.
+#    On Wayland winit never emits `WindowEvent::Resized` for a
+#    client-initiated resize (it does so only from compositor-driven
+#    configures), so iced kept drawing at the old size into the resized
+#    window — the Home ↔ Settings switch stretched the UI until the
+#    user manually resized. The patch feeds iced's per-window state the
+#    synthetic `Resized` event; the next redraw relayouts and
+#    reconfigures the surface.
+#
+# Drop each patch when iced ships fixes.
 [patch.crates-io]
 iced_tiny_skia = { path = ".iced-patch/iced_tiny_skia" }
+iced_winit = { path = ".iced-patch/iced_winit" }

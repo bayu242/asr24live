@@ -112,6 +112,10 @@ pub struct Settings {
     pub source: String,
     pub language: Option<String>,
     pub hotkey: String,
+    /// Opt-in "type instead of copy" (Wayland plan §5.3, decision §8
+    /// Q2): `true` prefers libei typing where the plan's default is the
+    /// clipboard floor (GNOME). Config key `typed`, default `false`.
+    pub typed: bool,
 }
 
 /// Resolve with the real environment (Python `resolve_args`).
@@ -202,6 +206,8 @@ pub fn resolve_with(
             Some("ctrl+shift+space"),
         )
         .unwrap_or_else(|| "ctrl+shift+space".to_string()),
+        // Bool, config-only: the opt-in typing preference (§8 Q2).
+        typed: cfg.get_bool("typed", false),
     }
 }
 
