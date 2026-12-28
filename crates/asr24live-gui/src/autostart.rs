@@ -12,6 +12,79 @@ pub fn path() -> PathBuf {
     base.join("autostart").join("asr24live.desktop")
 }
 
+/// The desktop entry id used by the host portal and desktop launchers.
+const DESKTOP_ID: &str = "asr24live";
+
+/// Install/refresh the `.desktop` entry and icons for an AppImage run so
+/// the host xdg-desktop-portal can resolve our app id for GlobalShortcuts.
+/// No-op outside an AppImage. Best-effort: failures are returned for the
+/// caller to report without blocking startup.
+pub fn integrate_appimage() -> Result<(), String> {
+    let Some(appimage) = std::env::var_os("APPIMAGE").filter(|v| !v.is_empty()) else {
+        return Ok(());
+    };
+    let data = dirs::data_dir().unwrap_or_else(|| PathBuf::from(".local/share"));
+    let exec = format!("\"{}\"", appimage.to_string_lossy());
+    write_if_changed(
+        &data
+            .join("applications")
+            .join(format!("{DESKTOP_ID}.desktop")),
+        desktop_launcher_entry(&exec).as_bytes(),
+    )?;
+    for (dir, bytes) in [
+        ("16x16", &include_bytes!("../../../assets/icon-16.png")[..]),
+        ("32x32", &include_bytes!("../../../assets/icon-32.png")[..]),
+        ("64x64", &include_bytes!("../../../assets/icon-64.png")[..]),
+        (
+            "128x128",
+            &include_bytes!("../../../assets/icon-128.png")[..],
+        ),
+        (
+            "256x256",
+            &include_bytes!("../../../assets/icon-256.png")[..],
+        ),
+        ("scalable", &include_bytes!("../../../assets/icon.svg")[..]),
+    ] {
+        let ext = if dir == "scalable" { "svg" } else { "png" };
+        let path = data
+            .join("icons")
+            .join("hicolor")
+            .join(dir)
+            .join("apps")
+            .join(format!("{DESKTOP_ID}.{ext}"));
+        write_if_changed(&path, bytes)?;
+    }
+    Ok(())
+}
+
+fn desktop_launcher_entry(exec: &str) -> String {
+    format!(
+        "[Desktop Entry]\n\
+         Type=Application\n\
+         Name=asr24live\n\
+         GenericName=Speech to text\n\
+         Comment=Push-to-talk speech to text with a global hotkey\n\
+         Exec={exec}\n\
+         Icon={DESKTOP_ID}\n\
+         Terminal=false\n\
+         Categories=AudioVideo;Recorder;\n\
+         Keywords=speech;transcribe;asr;asr24live;voice;whisper;dictation;\n\
+         StartupNotify=true\n\
+         StartupWMClass=asr24live\n"
+    )
+}
+
+fn write_if_changed(path: &Path, bytes: &[u8]) -> Result<(), String> {
+    if fs::read(path).is_ok_and(|old| old == bytes) {
+        return Ok(());
+    }
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)
+            .map_err(|e| format!("cannot create {}: {e}", parent.display()))?;
+    }
+    fs::write(path, bytes).map_err(|e| format!("cannot write {}: {e}", path.display()))
+}
+
 /// The command line "Start on login" should run.
 ///
 /// - Inside an **AppImage** the executable is the temporary squashfs
@@ -124,5 +197,13 @@ mod tests {
         // Outside an AppImage it is the running binary (absolute, quoted).
         let exe = launch_command().unwrap();
         assert!(exe.starts_with("\"/"), "{exe}");
+    }
+
+    #[test]
+    fn appimage_launcher_entry_points_at_the_appimage() {
+        let text = desktop_launcher_entry("\"/opt/apps/asr24live.AppImage\"");
+        assert!(text.contains("Exec=\"/opt/apps/asr24live.AppImage\"\n"));
+        assert!(text.contains("Icon=asr24live\n"));
+        assert!(text.contains("StartupWMClass=asr24live\n"));
     }
 }

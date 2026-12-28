@@ -42,6 +42,9 @@ enum Command {
 
 fn main() -> ExitCode {
     let args = Args::parse();
+    if let Err(e) = asr24live_gui::autostart::integrate_appimage() {
+        eprintln!("asr24live: desktop integration: {e}");
+    }
     match args.command {
         Some(Command::Doctor) => {
             print!("{}", asr24live_platform::doctor_report());

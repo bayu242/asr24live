@@ -85,6 +85,10 @@ Debian 12+ and every newer distro. Needs FUSE2 to self-mount
 (`libfuse2` on Ubuntu 23.04+/Mint 21.3+); without FUSE, run it with
 `--appimage-extract-and-run`.
 
+On first launch the AppImage installs its `.desktop` entry and icons
+under `~/.local/share` so the GlobalShortcuts portal can identify the
+app for the desktop shortcut dialog.
+
 Uninstall by removing the AppImage — your settings, transcripts and
 downloaded models stay in their XDG directories.
 
