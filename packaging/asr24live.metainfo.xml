@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- AppStream metadata for the packaged builds (Flatpak / AppImage).
-     The component id is reverse-DNS and matches the Flathub app id
-     (io.github.bayu242.asr24live — the GitHub namespace Flathub
-     verifies) and the app's D-Bus control name. The Flatpak desktop
-     entry is <id>.desktop; the AppImage keeps asr24live.desktop.
-     Screenshots are served from the repo via raw.githubusercontent
-     (Flathub proxies them at build time). -->
+<!-- AppStream metadata for the AppImage build.
+     The component id is reverse-DNS and matches the app's D-Bus
+     control name. The AppImage keeps asr24live.desktop.
+     Screenshots are served from the repository via raw.githubusercontent. -->
 <component type="desktop-application">
   <id>io.github.bayu242.asr24live</id>
   <metadata_license>MIT</metadata_license>
@@ -79,12 +76,11 @@
         shows only the status (REC timer, transcribing, finished) — the
         transcript text no longer stretches it. Closing the window
         minimizes to the tray on Wayland; window resizing no longer
-        stretches the UI; start-on-login works from AppImage and
-        Flatpak.</p>
-        <p>Distribution is now Flatpak (Flathub) and AppImage (built on a
-        glibc 2.35 baseline, runs on every modern distro). New:
-        asr24live doctor (session and backend diagnostics) and
-        asr24live toggle (for compositor keybindings).</p>
+        stretches the UI; start-on-login works from the AppImage.</p>
+        <p>Distribution is a single AppImage (built on a glibc 2.35
+        baseline, runs on every modern distro). New: asr24live doctor
+        (session and backend diagnostics) and asr24live toggle (for
+        compositor keybindings).</p>
       </description>
     </release>
     <release version="0.1.1" date="2026-12-12"/>

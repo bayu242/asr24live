@@ -53,9 +53,9 @@ Everything picks its backend automatically at startup; run
 - **Hotkey** — on Wayland the key is bound through the desktop's own
   shortcut dialog (XDG GlobalShortcuts portal; KDE, GNOME 47+, sway,
   Hyprland). The portal requires the app's desktop entry to be
-  installed (the packages ship one) — running without it (a bare
-  checkout, an AppImage without desktop integration) the app writes a
-  GNOME custom keybinding for the configured hotkey instead. On GNOME
+  installed — running without one (a bare checkout, an AppImage
+  without desktop integration) the app writes a GNOME custom keybinding
+  for the configured hotkey instead. On GNOME
   ≤46 the custom keybinding is written directly; elsewhere bind
   `asr24live toggle` to a key in your compositor settings.
 - **Where the text goes** — typed directly into the focused window via
@@ -69,16 +69,6 @@ Everything picks its backend automatically at startup; run
   package must be installed).
 
 ## Install
-
-### Flathub (recommended)
-
-```bash
-flatpak install flathub io.github.bayu242.asr24live
-```
-
-Works on every distro with flatpak (Fedora, Ubuntu, Mint, Arch,
-openSUSE …), with automatic updates. *(Submission in progress — until
-it lands, use the AppImage below.)*
 
 ### AppImage — single file, no installation
 
@@ -95,8 +85,8 @@ Debian 12+ and every newer distro. Needs FUSE2 to self-mount
 (`libfuse2` on Ubuntu 23.04+/Mint 21.3+); without FUSE, run it with
 `--appimage-extract-and-run`.
 
-Uninstall either way by removing the Flatpak/AppImage — your settings,
-transcripts and downloaded models stay in their XDG directories.
+Uninstall by removing the AppImage — your settings, transcripts and
+downloaded models stay in their XDG directories.
 
 ### From source (development only)
 

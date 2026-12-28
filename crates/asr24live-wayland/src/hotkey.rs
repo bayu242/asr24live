@@ -103,13 +103,10 @@ async fn portal_loop(
     let conn = zbus::Connection::session()
         .await
         .map_err(|e| format!("session bus: {e}"))?;
-    if !sandboxed() {
-        if let Err(e) = register_app_id(&conn).await {
-            // Older portals (< 1.20) lack the Registry interface
-            // entirely and never required an app id — do not give up
-            // here.
-            eprintln!("asr24live hotkey: app-id registration: {e}");
-        }
+    if let Err(e) = register_app_id(&conn).await {
+        // Older portals (< 1.20) lack the Registry interface entirely
+        // and never required an app id — do not give up here.
+        eprintln!("asr24live hotkey: app-id registration: {e}");
     }
 
     let portal = GlobalShortcuts::with_connection(conn)
@@ -287,14 +284,6 @@ async fn register_app_id(conn: &zbus::Connection) -> Result<(), String> {
         .call::<_, _, ()>("Register", &(APP_ID, options))
         .await
         .map_err(|e| e.to_string())
-}
-
-/// A sandbox (Flatpak/Snap) provides its app id to the portal by
-/// itself — the host Registry is not for us there.
-fn sandboxed() -> bool {
-    std::env::var_os("FLATPAK_ID").is_some()
-        || std::env::var_os("SNAP").is_some()
-        || std::path::Path::new("/.flatpak-info").exists()
 }
 
 /// The portal refused us — most often because no `asr24live.desktop`

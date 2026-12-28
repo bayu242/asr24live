@@ -14,9 +14,6 @@ pub fn path() -> PathBuf {
 
 /// The command line "Start on login" should run.
 ///
-/// - Inside a **Flatpak** the sandbox binary's path (`/app/bin/…`) is
-///   meaningless to the host session — launch through `flatpak run`
-///   with the app id from `$FLATPAK_ID`.
 /// - Inside an **AppImage** the executable is the temporary squashfs
 ///   mount (`/tmp/.mount_…/usr/bin/asr24live`), which is gone after
 ///   the run — the `$APPIMAGE` file is the real, stable path.
@@ -24,9 +21,6 @@ pub fn path() -> PathBuf {
 ///   install's `~/.local/bin/asr24live`, a checkout's
 ///   `target/release/asr24live`).
 pub fn launch_command() -> Result<String, std::io::Error> {
-    if let Some(id) = std::env::var_os("FLATPAK_ID") {
-        return Ok(format!("flatpak run {}", id.to_string_lossy()));
-    }
     match std::env::var_os("APPIMAGE") {
         Some(appimage) => Ok(format!("\"{}\"", appimage.to_string_lossy())),
         None => Ok(format!("\"{}\"", std::env::current_exe()?.display())),
@@ -56,9 +50,8 @@ pub fn set_enabled(on: bool, command: &str) -> Result<(), String> {
             Err(e) => return Err(format!("cannot remove {}: {e}", file.display())),
         }
     }
-    // A file-backed launcher must exist (AppImage, installed binary);
-    // the flatpak form cannot be stat'd, and we are *running* from it.
-    if !command.starts_with("flatpak run") && !Path::new(command.trim_matches('"')).exists() {
+    // A file-backed launcher must exist (AppImage, installed binary).
+    if !Path::new(command.trim_matches('"')).exists() {
         return Err("no asr24live launcher found — install it from a release first".to_string());
     }
     if let Some(parent) = file.parent() {
@@ -108,13 +101,6 @@ mod tests {
     }
 
     #[test]
-    fn flatpak_launches_through_flatpak_run() {
-        // The sandbox binary's path is meaningless to the host session.
-        let text = desktop_entry("flatpak run io.github.bayu242.asr24live");
-        assert!(text.contains("Exec=flatpak run io.github.bayu242.asr24live --hidden"));
-    }
-
-    #[test]
     fn enabled_reads_the_file() {
         // The real home directory's autostart file must not be touched by
         // tests — only exercise the pure content/substring logic here.
@@ -123,13 +109,11 @@ mod tests {
         assert!(!"unrelated entry".contains("asr24live"));
     }
 
-    /// One serial test: these probe process-global environment
-    /// variables, so parallel `set_var`/`remove_var` from separate
+    /// One serial test: this probes a process-global environment
+    /// variable, so parallel `set_var`/`remove_var` from separate
     /// tests would race. An AppImage must put its own file into the
     /// autostart entry (the binary runs from a temporary squashfs
-    /// mount that is gone after the run); a Flatpak must launch
-    /// through `flatpak run` (the sandbox path means nothing to the
-    /// host session).
+    /// mount that is gone after the run).
     #[test]
     fn launch_command_picks_the_right_launcher_per_environment() {
         std::env::set_var("APPIMAGE", "/opt/apps/asr24live.AppImage");
@@ -137,12 +121,7 @@ mod tests {
         std::env::remove_var("APPIMAGE");
         assert_eq!(from_image, "\"/opt/apps/asr24live.AppImage\"");
 
-        std::env::set_var("FLATPAK_ID", "io.github.bayu242.asr24live");
-        let in_flatpak = launch_command().unwrap();
-        std::env::remove_var("FLATPAK_ID");
-        assert_eq!(in_flatpak, "flatpak run io.github.bayu242.asr24live");
-
-        // Outside both it is the running binary (absolute, quoted).
+        // Outside an AppImage it is the running binary (absolute, quoted).
         let exe = launch_command().unwrap();
         assert!(exe.starts_with("\"/"), "{exe}");
     }

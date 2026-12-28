@@ -6,12 +6,12 @@
 #
 # The package installs nothing: the AppImage mounts itself (FUSE2 — `libfuse2` on
 # Ubuntu 23.04+/Mint 21.3+, or run with --appimage-extract-and-run) and
-# starts the GUI. Settings, transcripts and models still live in the
-# user's XDG directories, so the AppImage and a Flatpak install share them.
+# starts the GUI. Settings, transcripts and models live in the user's
+# XDG directories.
 #
 # Runtime libraries come from the host (X11, Wayland, xkbcommon,
-# libpulse, glibc) — like the Flatpak runtime's set — so the image
-# stays small and works on any Debian/Ubuntu/Mint desktop. Building
+# libpulse, glibc), so the image stays small and works on any
+# Debian/Ubuntu/Mint desktop. Building
 # needs cargo, cmake, a C++ toolchain, pkg-config, libpulse-dev and
 # libwayland-dev (the Ubuntu fonts are vendored in assets/fonts/), plus
 # appimagetool: the script downloads it once into target/ when it is
