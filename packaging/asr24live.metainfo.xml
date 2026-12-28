@@ -67,17 +67,24 @@
   <releases>
     <release version="1.0.0" date="2026-12-28">
       <description>
-        <p>First stable release. Full Wayland support: the hotkey binds
-        through the XDG GlobalShortcuts portal (with an automatic GNOME
-        keybinding fallback), transcripts deliver via libei / the
-        virtual-keyboard protocol / the clipboard depending on the
-        desktop, and the recording pill renders as a layer-shell or
+        <p>First stable release: native Wayland support, a redesigned
+        recording overlay, and distribution on every Linux distro.</p>
+        <p>Wayland: the global hotkey binds through the XDG
+        GlobalShortcuts portal (with an automatic GNOME custom-keybinding
+        fallback), transcripts are delivered via libei, the
+        virtual-keyboard protocol, ydotool or the clipboard depending on
+        the desktop, and the recording pill renders as a layer-shell or
         XWayland overlay. X11 sessions are unchanged.</p>
-        <p>Distribution is now Flatpak and AppImage (the AppImage is
-        built on a glibc 2.35 baseline and runs on every modern
-        distro). New: `asr24live doctor` (session and backend
-        diagnostics) and `asr24live toggle` (for compositor
-        keybindings).</p>
+        <p>The overlay is now a rounded rectangle with centered text and
+        shows only the status (REC timer, transcribing, finished) — the
+        transcript text no longer stretches it. Closing the window
+        minimizes to the tray on Wayland; window resizing no longer
+        stretches the UI; start-on-login works from AppImage and
+        Flatpak.</p>
+        <p>Distribution is now Flatpak (Flathub) and AppImage (built on a
+        glibc 2.35 baseline, runs on every modern distro). New:
+        asr24live doctor (session and backend diagnostics) and
+        asr24live toggle (for compositor keybindings).</p>
       </description>
     </release>
     <release version="0.1.1" date="2026-12-12"/>
