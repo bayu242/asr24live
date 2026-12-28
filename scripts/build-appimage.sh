@@ -39,10 +39,24 @@ esac
 
 # transcribe-cpp-sys defaults to GGML_NATIVE=ON on Linux, tuning ggml's
 # CPU kernels to the build machine. The GitHub runner has AVX-512, so a
-# native build SIGILLs on machines without it. Build AppImages with the
-# conservative x86-64 baseline unless the caller overrides it.
+# native build SIGILLs on machines without it, while disabling every SIMD
+# tier is unnecessarily slow. Pin the common desktop floor instead:
+# SSE4.2/AVX/AVX2/FMA/F16C/BMI2 (Haswell 2013+ / Zen 2015+), no AVX-VNNI
+# and no AVX-512. Explicit -D flags also override any stale CMake cache.
 if [ -z "${TRANSCRIBE_CMAKE_ARGS:-}" ]; then
-    export TRANSCRIBE_CMAKE_ARGS="-DTRANSCRIBE_X86_CONSERVATIVE=ON"
+    export TRANSCRIBE_CMAKE_ARGS="\
+-DGGML_NATIVE=OFF \
+-DGGML_SSE42=ON \
+-DGGML_AVX=ON \
+-DGGML_AVX2=ON \
+-DGGML_FMA=ON \
+-DGGML_F16C=ON \
+-DGGML_BMI2=ON \
+-DGGML_AVX_VNNI=OFF \
+-DGGML_AVX512=OFF \
+-DGGML_AVX512_VBMI=OFF \
+-DGGML_AVX512_VNNI=OFF \
+-DGGML_AVX512_BF16=OFF"
 fi
 
 echo "==> release build ($NAME $VERSION, $ARCH)"
