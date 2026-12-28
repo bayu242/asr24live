@@ -1,9 +1,9 @@
-# Flathub manifest for asr24live.
+# Flathub manifest for asr24live — push-to-talk speech to text for
+# Linux (Wayland and X11), runs entirely on-device.
 #
-# Local test:  see packaging/flatpak/README.md (the archive source is
-# swapped for a local git-archive tarball while the tag does not exist
-# yet, and the sha256 below must be filled from the pushed v1.0.0 tag
-# before submitting to Flathub).
+# Upstream: https://github.com/bayu242/asr24live
+# Flathub test instructions live in the upstream repository under
+# packaging/flatpak/.
 app-id: io.github.bayu242.asr24live
 runtime: org.freedesktop.Platform
 runtime-version: "25.08"
