@@ -37,6 +37,14 @@ case "$(uname -m)" in
     *) fail "unsupported architecture: $(uname -m) (the AppImage runtime ships x86_64/aarch64)" ;;
 esac
 
+# transcribe-cpp-sys defaults to GGML_NATIVE=ON on Linux, tuning ggml's
+# CPU kernels to the build machine. The GitHub runner has AVX-512, so a
+# native build SIGILLs on machines without it. Build AppImages with the
+# conservative x86-64 baseline unless the caller overrides it.
+if [ -z "${TRANSCRIBE_CMAKE_ARGS:-}" ]; then
+    export TRANSCRIBE_CMAKE_ARGS="-DTRANSCRIBE_X86_CONSERVATIVE=ON"
+fi
+
 echo "==> release build ($NAME $VERSION, $ARCH)"
 cargo build --release --locked
 [ -x target/release/$NAME ] || fail "target/release/$NAME was not built"
