@@ -71,6 +71,18 @@ if command -v strip >/dev/null 2>&1; then
     strip --strip-unneeded "$APPDIR/usr/bin/$NAME"
 fi
 
+# Libraries the app (or winit's dlopen'd X11 backend) needs that are not
+# installed on every system. libxkbcommon-x11.so.0 is loaded with dlopen,
+# so it never shows up in ldd; without it the app panics on X11 startup.
+# libxcb.so.1 itself must stay on the host (it is on the exclude list):
+# libxcb-xkb only calls into the host's libxcb.
+for LIB in libxkbcommon-x11.so.0 libxkbcommon.so.0 libxcb-xkb.so.1; do
+    # (No early exit in awk — under `pipefail`, that would SIGPIPE ldconfig.)
+    SRC="$(ldconfig -p | awk -v lib="$LIB" '$1 == lib && !found { print $NF; found = 1 }')"
+    [ -n "$SRC" ] || fail "cannot find $LIB — install libxkbcommon-x11-0 and libxcb-xkb1"
+    install -Dm755 "$(readlink -f "$SRC")" "$APPDIR/usr/lib/$LIB"
+done
+
 # Icon: top-level <name>.png + .DirIcon (appimagetool requires both).
 install -Dm644 assets/icon-256.png "$APPDIR/$NAME.png"
 ln -sf "$NAME.png" "$APPDIR/.DirIcon"
@@ -93,11 +105,13 @@ install -Dm644 packaging/asr24live.metainfo.xml \
     "$APPDIR/usr/share/metainfo/$APP_ID.metainfo.xml"
 
 # AppRun: set the same environment a normal install gets, then exec.
+# usr/lib carries the bundled dlopen'd libraries (libxkbcommon-x11 etc.).
 cat > "$APPDIR/AppRun" <<'EOF'
 #!/bin/sh
 # AppImage entry point for asr24live.
 HERE="$(dirname "$(readlink -f "$0")")"
 export PATH="$HERE/usr/bin:$PATH"
+export LD_LIBRARY_PATH="$HERE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 exec "$HERE/usr/bin/asr24live" "$@"
 EOF
 chmod +x "$APPDIR/AppRun"

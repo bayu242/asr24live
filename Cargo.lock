@@ -242,7 +242,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-audio"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "asr24live-core",
  "asr24live-transcribe",
@@ -252,7 +252,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-cli"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "asr24live-core",
  "asr24live-gui",
@@ -262,7 +262,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-core"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "chrono",
  "dirs",
@@ -274,7 +274,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-daemon"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "asr24live-audio",
  "asr24live-core",
@@ -290,7 +290,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-gui"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "asr24live-audio",
  "asr24live-core",
@@ -313,7 +313,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-models"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "asr24live-core",
  "async-channel",
@@ -325,7 +325,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-platform"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "wayland-client",
  "x11rb 0.14.0",
@@ -334,7 +334,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-transcribe"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "hound",
  "tempfile",
@@ -343,7 +343,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-wayland"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "arboard",
  "ashpd",
@@ -368,7 +368,7 @@ dependencies = [
 
 [[package]]
 name = "asr24live-x11"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "nix",
  "x11-keysymdef",
