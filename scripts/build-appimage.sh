@@ -22,6 +22,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
 
 NAME="asr24live"
+APP_ID="io.github.bayu242.asr24live"
 APPDIR="$REPO/target/AppDir"
 DIST="$REPO/dist"
 
@@ -76,15 +77,20 @@ ln -sf "$NAME.png" "$APPDIR/.DirIcon"
 install -Dm644 assets/icon.svg "$APPDIR/$NAME.svg"
 
 # Desktop entry (Exec = the bare name: the AppRun wrapper resolves it).
+# The file must be named after the AppStream component id so that
+# appstreamcli validate-tree can pair it with the metainfo file; the same
+# file also goes into usr/share/applications where AppStream looks for it.
 sed "s|@ASR@|$NAME|g" packaging/asr24live.desktop.in \
-    > "$APPDIR/$NAME.desktop"
+    > "$APPDIR/$APP_ID.desktop"
 if command -v desktop-file-validate >/dev/null 2>&1; then
-    desktop-file-validate "$APPDIR/$NAME.desktop" \
+    desktop-file-validate "$APPDIR/$APP_ID.desktop" \
         || fail "generated desktop file is invalid"
 fi
+install -Dm644 "$APPDIR/$APP_ID.desktop" \
+    "$APPDIR/usr/share/applications/$APP_ID.desktop"
 
 install -Dm644 packaging/asr24live.metainfo.xml \
-    "$APPDIR/usr/share/metainfo/io.github.bayu242.asr24live.metainfo.xml"
+    "$APPDIR/usr/share/metainfo/$APP_ID.metainfo.xml"
 
 # AppRun: set the same environment a normal install gets, then exec.
 cat > "$APPDIR/AppRun" <<'EOF'

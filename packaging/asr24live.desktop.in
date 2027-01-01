@@ -7,5 +7,5 @@ Exec="@ASR@"
 Icon=asr24live
 Terminal=false
 Categories=AudioVideo;Recorder;
-Keywords=speech;transcribe;asr;asr24live;voice;whisper;dictation;
+Keywords=speech;transcribe;asr;voice;whisper;dictation;
 StartupNotify=true
